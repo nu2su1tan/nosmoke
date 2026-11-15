@@ -9,12 +9,16 @@ import 'package:shelf/shelf_io.dart' as io;
 Future<void> main() async {
   final env = Platform.environment;
   final key = env['ANTHROPIC_API_KEY'];
-  final handler = buildHandler(
-    Db.load(env['DATA_FILE']),
-    coach: key == null || key.isEmpty
-        ? null
-        : AnthropicCoachBackend(apiKey: key),
-  );
+  final geminiKey = env['GEMINI_API_KEY'];
+  final CoachBackend? backend = key != null && key.isNotEmpty
+      ? AnthropicCoachBackend(apiKey: key)
+      : geminiKey != null && geminiKey.isNotEmpty
+      ? GeminiCoachBackend(
+          apiKey: geminiKey,
+          model: env['GEMINI_MODEL'] ?? 'gemini-3.8-flash',
+        )
+      : null;
+  final handler = buildHandler(Db.load(env['DATA_FILE']), coach: backend);
   final server = await io.serve(
     handler,
     InternetAddress.anyIPv4,
@@ -22,6 +26,6 @@ Future<void> main() async {
   );
   stdout.writeln(
     'NoSmoke server: http://${server.address.host}:${server.port} '
-    '(коуч: ${key == null || key.isEmpty ? 'выключен, нет ANTHROPIC_API_KEY' : 'включён'})',
+    '(коуч: ${backend == null ? 'выключен, нет GEMINI_API_KEY/ANTHROPIC_API_KEY' : backend.runtimeType})',
   );
 }

@@ -1,3 +1,5 @@
+import '../../../l10n/tr.dart';
+
 class FeedPost {
   const FeedPost({
     required this.id,
@@ -68,11 +70,11 @@ class FeedComment {
 
 /// Понятный пользователю текст по коду ошибки сервера.
 String feedErrorText(String code) => switch (code) {
-  'empty' => 'Напиши хотя бы пару слов.',
-  'too_long' => 'Слишком длинно, сократи текст.',
-  'links_not_allowed' => 'Ссылки в сообщениях запрещены.',
-  'inappropriate' => 'Сообщение нарушает правила сообщества.',
-  'rate_limited' => 'Слишком часто. Подожди немного.',
-  'network' || 'timeout' => 'Нет связи с сервером.',
-  _ => 'Что-то пошло не так. Попробуй ещё раз.',
+  'empty' => tr.errEmpty,
+  'too_long' => tr.errTooLong,
+  'links_not_allowed' => tr.errLinks,
+  'inappropriate' => tr.errInappropriate,
+  'rate_limited' => tr.errRateLimited,
+  'network' || 'timeout' => tr.errNetwork,
+  _ => tr.errGeneric,
 };

@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../core/theme/app_theme.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/tr.dart';
 import '../core/ui/app_button.dart';
 import '../core/ui/app_type.dart';
 import '../features/home/presentation/home_shell.dart';
@@ -66,11 +67,19 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     _bootstrap();
   }
 
-  Future<void> _onboardingDone(Profile p) async {
+  Future<void> _onboardingDone(Profile p, bool reminders) async {
     await _store.save(p);
     final session = await Session.start(p, _services);
     if (!mounted) return;
     setState(() => _session = session);
+    // Разрешение просим здесь, когда человек только что сам составил план.
+    if (reminders) {
+      try {
+        await session.settings.setNotificationsEnabled(true);
+      } catch (e) {
+        debugPrint('Reminders opt-in failed: $e');
+      }
+    }
   }
 
   /// Меняет валюту: сохраняет профиль и пересоздаёт сессию с новым профилем.
@@ -110,20 +119,29 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   Widget build(BuildContext context) {
     final session = _session;
     return MaterialApp(
-      title: 'NoSmoke',
+      onGenerateTitle: (c) => AppL10n.of(c).appTitle,
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(Brightness.light),
       darkTheme: buildAppTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      locale: const Locale('ru'),
-      supportedLocales: const [Locale('ru')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      // Язык берём с устройства; если его нет в списке, будет английский.
+      supportedLocales: AppL10n.supportedLocales,
+      localizationsDelegates: AppL10n.localizationsDelegates,
+      builder: (context, child) {
+        // Строки для кода без BuildContext (домен, форматтеры).
+        setCurrentL10n(AppL10n.of(context));
+        return child!;
+      },
       home: _loading
           ? const Scaffold(body: Center(child: CupertinoActivityIndicator()))
           : _failed
           ? _StartupError(onRetry: _retry)
           : session == null
-          ? OnboardingScreen(onDone: _onboardingDone)
+          ? OnboardingScreen(
+              onDone: _onboardingDone,
+              sharer: _services.sharer,
+              analytics: _services.analytics,
+            )
           : HomeShell(
               session: session,
               onReset: _reset,
@@ -141,6 +159,7 @@ class _StartupError extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.type;
+    final l = AppL10n.of(context);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -149,11 +168,11 @@ class _StartupError extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text('Не удалось\nзагрузить данные', style: t.title),
+              Text(l.startupFailedTitle, style: t.title),
               const SizedBox(height: 12),
-              Text('Твой прогресс не потерян.', style: t.callout),
+              Text(l.startupFailedBody, style: t.callout),
               const SizedBox(height: 32),
-              AppButton(label: 'Повторить', onPressed: onRetry),
+              AppButton(label: l.retry, onPressed: onRetry),
             ],
           ),
         ),

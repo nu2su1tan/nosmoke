@@ -11,26 +11,43 @@ import '../../../core/ui/app_text_field.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/number_parsing.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/tr.dart';
+import '../../../l10n/enum_labels.dart';
+import '../../../core/services/analytics_service.dart';
+import '../../../core/services/share_service.dart';
+import '../../helper/presentation/helper_screen.dart';
 import '../../profile/domain/currencies.dart';
 import '../../profile/domain/profile.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, required this.onDone});
+  const OnboardingScreen({
+    super.key,
+    required this.onDone,
+    this.sharer = const SharePlusService(),
+    this.analytics = const NoAnalytics(),
+  });
 
-  final ValueChanged<Profile> onDone;
+  /// [reminders] — пользователь согласен на напоминания.
+  final void Function(Profile profile, bool reminders) onDone;
+  final ShareService sharer;
+  final AnalyticsService analytics;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const _totalSteps = 8;
+  static const _totalSteps = 6;
   final _page = PageController();
   int _step = 0;
 
   // Ответы с разумными значениями по умолчанию.
   int _cigsPerDay = 15;
   final _priceCtrl = TextEditingController(text: '2000');
+  bool _reminders = true;
+  bool _priceTouched = false;
+  bool _currencyInited = false;
   int _cigsPerPack = 20;
   int _years = 5;
   String? _currency; // выбранный чип
@@ -50,6 +67,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _motivationCtrl.dispose();
     super.dispose();
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_currencyInited) return;
+    _currencyInited = true;
+    // Валюту и цену пачки подставляем по стране устройства: меньше ввода.
+    final cur = currencyForCountry(deviceCountryCode());
+    if (cur != null) _selectCurrency(cur);
+  }
+
+  void _selectCurrency(String cur) {
+    _customCurrency = false;
+    _currency = cur;
+    if (!_priceTouched) {
+      _priceCtrl.text = defaultPackPrice(cur).round().toString();
+    }
+  }
+
+  AppL10n get l => AppL10n.of(context);
 
   double get _price => parseDecimal(_priceCtrl.text) ?? 0;
 
@@ -78,7 +115,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _next() {
     FocusScope.of(context).unfocus();
     if (_step == _totalSteps - 1) {
-      widget.onDone(_buildProfile());
+      widget.analytics.log(Ev.onboardingDone, {'reminders': _reminders});
+      widget.onDone(_buildProfile(), _reminders);
       return;
     }
     _page.nextPage(
@@ -93,14 +131,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   );
 
   String get _buttonLabel {
-    if (_step == 0) return 'Начать';
-    if (_step == _totalSteps - 1) return 'Я готов';
-    final skippable = _step == 4
-        ? _triggers.isEmpty
-        : _step == 5
-        ? _motivations.isEmpty && _motivationCtrl.text.isEmpty
-        : false;
-    return skippable ? 'Пропустить' : 'Дальше';
+    if (_step == 0) return l.onbStart;
+    if (_step == _totalSteps - 1) return l.onbReady;
+    final skippable =
+        _step == 3 &&
+        _triggers.isEmpty &&
+        _motivations.isEmpty &&
+        _motivationCtrl.text.isEmpty;
+    return skippable ? l.onbSkip : l.onbNext;
   }
 
   @override
@@ -151,14 +189,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: PageView(
                 controller: _page,
                 physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => setState(() => _step = i),
+                onPageChanged: (i) {
+                  widget.analytics.log(Ev.onboardingStep, {'step': i});
+                  setState(() => _step = i);
+                },
                 children: [
                   _welcome(),
-                  _cigsStep(),
+                  _habitStep(),
                   _priceStep(),
-                  _yearsStep(),
-                  _triggersStep(),
-                  _motivationStep(),
+                  _whyStep(),
                   _modeStep(),
                   _summaryStep(),
                 ],
@@ -204,29 +243,54 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _welcome() {
     final t = context.type;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text('NOSMOKE', style: t.label),
-          const SizedBox(height: 16),
-          Text(
-            'Ты уже сделал первый шаг',
-            style: t.display.copyWith(
-              fontSize: 52,
-              letterSpacing: -2.4,
-              height: 1,
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: ConstrainedBox(
+          // Текст прижат к низу, а если не помещается, экран прокручивается.
+          constraints: BoxConstraints(minHeight: box.maxHeight - 24),
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text('NOSMOKE', style: t.label),
+                const SizedBox(height: 16),
+                Text(
+                  l.onbWelcomeTitle,
+                  style: t.display.copyWith(
+                    fontSize: 52,
+                    letterSpacing: -2.4,
+                    height: 1,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(l.onbWelcomeBody, style: t.callout),
+                const SizedBox(height: 8),
+                // Не AppButton: на экране должна быть одна главная кнопка.
+                CupertinoButton(
+                  key: const Key('helper-link'),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  onPressed: () {
+                    widget.analytics.log(Ev.helperOpened);
+                    Navigator.of(context).push(
+                      CupertinoPageRoute<void>(
+                        builder: (_) => HelperScreen(
+                          sharer: widget.sharer,
+                          analytics: widget.analytics,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Text(
+                    l.helperLink,
+                    style: t.callout.copyWith(color: context.colors.ink),
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 20),
-          Text(
-            'Ответь на несколько вопросов, и мы составим план именно для '
-            'тебя. Это займёт пару минут.',
-            style: t.callout,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -247,9 +311,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            Text('$value', style: t.display),
+            // Гигантское число сжимается, если не помещается (крупный шрифт).
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text('$value', style: t.display),
+              ),
+            ),
             const SizedBox(width: 12),
-            Text(unit, style: t.headline.copyWith(fontWeight: FontWeight.w500)),
+            Flexible(
+              child: Text(
+                unit,
+                style: t.headline.copyWith(fontWeight: FontWeight.w500),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 24),
@@ -268,32 +344,47 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _cigsStep() => _stepPage(
-    title: 'Сколько сигарет в день ты куришь?',
-    child: _bigNumber(
-      unit: 'в день',
-      value: _cigsPerDay,
-      min: 1,
-      max: 60,
-      onChanged: (v) => _cigsPerDay = v,
+  Widget _habitStep() => _stepPage(
+    title: l.onbCigsTitle,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _bigNumber(
+          unit: l.onbPerDay,
+          value: _cigsPerDay,
+          min: 1,
+          max: 60,
+          onChanged: (v) => _cigsPerDay = v,
+        ),
+        const SizedBox(height: 32),
+        Text(l.onbYearsTitle, style: context.type.headline),
+        const SizedBox(height: 16),
+        _bigNumber(
+          unit: l.onbYears,
+          value: _years,
+          min: 0,
+          max: 50,
+          onChanged: (v) => _years = v,
+        ),
+      ],
     ),
   );
 
   Widget _priceStep() => _stepPage(
-    title: 'Сколько стоит пачка?',
-    subtitle: 'Так мы посчитаем, сколько денег ты сэкономишь.',
+    title: l.onbPriceTitle,
+    subtitle: l.onbPriceSubtitle,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppTextField(
           fieldKey: const Key('price-field'),
           controller: _priceCtrl,
-          label: 'Цена пачки',
+          label: l.onbPackPrice,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: (_) => setState(() {}),
+          onChanged: (_) => setState(() => _priceTouched = true),
         ),
         const SizedBox(height: 24),
-        Text('ВАЛЮТА', style: context.type.label),
+        Text(l.onbCurrencyLabel, style: context.type.label),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -303,13 +394,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               AppChip(
                 label: cur,
                 selected: !_customCurrency && _currency == cur,
-                onTap: () => setState(() {
-                  _customCurrency = false;
-                  _currency = cur;
-                }),
+                onTap: () => setState(() => _selectCurrency(cur)),
               ),
             AppChip(
-              label: 'Другая',
+              label: l.onbOtherCurrency,
               selected: _customCurrency,
               onTap: () => setState(() => _customCurrency = true),
             ),
@@ -320,32 +408,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           AppTextField(
             fieldKey: const Key('custom-currency'),
             controller: _customCurrencyCtrl,
-            label: 'Своя валюта',
-            placeholder: 'Например, сом',
+            label: l.onbCustomCurrency,
+            placeholder: l.onbCustomCurrencyHint,
             maxLength: 5,
             onChanged: (_) => setState(() {}),
           ),
         ],
         const SizedBox(height: 32),
         _bigNumber(
-          unit: 'сигарет в пачке',
+          unit: l.onbCigsPerPack,
           value: _cigsPerPack,
           min: 10,
           max: 30,
           onChanged: (v) => _cigsPerPack = v,
         ),
       ],
-    ),
-  );
-
-  Widget _yearsStep() => _stepPage(
-    title: 'Сколько лет ты куришь?',
-    child: _bigNumber(
-      unit: 'лет',
-      value: _years,
-      min: 0,
-      max: 50,
-      onChanged: (v) => _years = v,
     ),
   );
 
@@ -366,60 +443,61 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       );
 
-  Widget _triggersStep() => _stepPage(
-    title: 'Когда тянет сильнее всего?',
-    subtitle:
-        'Выбери всё, что подходит. Это можно пропустить и дополнить позже.',
-    child: _chips(Trigger.values, _triggers, (t) => t.label),
-  );
-
-  Widget _motivationStep() => _stepPage(
-    title: 'Почему ты хочешь бросить?',
-    subtitle: 'Мы покажем это в трудную минуту.',
+  Widget _whyStep() => _stepPage(
+    title: l.onbMotivationTitle,
+    subtitle: l.onbMotivationSubtitle,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _chips(Motivation.values, _motivations, (m) => m.label),
-        const SizedBox(height: 24),
+        _chips(Motivation.values, _motivations, (m) => m.text(l)),
+        const SizedBox(height: 16),
         AppTextField(
           controller: _motivationCtrl,
-          label: 'Своими словами',
-          placeholder: 'Необязательно',
-          maxLines: 3,
+          label: l.onbOwnWords,
+          placeholder: l.onbOptional,
+          maxLines: 2,
           maxLength: 200,
           onChanged: (_) => setState(() {}),
         ),
+        const SizedBox(height: 24),
+        Text(l.onbTriggersTitle, style: context.type.headline),
+        const SizedBox(height: 6),
+        Text(l.onbTriggersSubtitle, style: context.type.callout),
+        const SizedBox(height: 14),
+        _chips(Trigger.values, _triggers, (t) => t.text(l)),
       ],
     ),
   );
 
   Widget _modeStep() => _stepPage(
-    title: 'Как будем бросать?',
+    title: l.onbModeTitle,
     child: Column(
       children: [
         _ChoiceRow(
-          title: 'Сразу',
-          subtitle: 'С выбранной даты ни одной сигареты',
+          title: l.onbModeCold,
+          subtitle: l.onbModeColdSub,
           selected: _mode == QuitMode.cold,
           onTap: () => setState(() => _mode = QuitMode.cold),
         ),
         const Hairline(),
         _ChoiceRow(
-          title: 'Постепенно',
-          subtitle: 'Каждую неделю меньше, пока не дойдём до нуля',
+          title: l.onbModeGradual,
+          subtitle: l.onbModeGradualSub,
           selected: _mode == QuitMode.gradual,
           onTap: () => setState(() => _mode = QuitMode.gradual),
         ),
         const Hairline(),
         AppRow(
-          title: 'Дата старта',
+          title: l.onbStartDate,
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                formatDate(_quitDate),
-                style: context.type.body.copyWith(
-                  color: context.colors.inkSecondary,
+              Flexible(
+                child: Text(
+                  formatDate(_quitDate),
+                  style: context.type.body.copyWith(
+                    color: context.colors.inkSecondary,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),
@@ -446,7 +524,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
         child: Column(
           children: [
-            const SheetTitle('Дата старта'),
+            SheetTitle(l.onbStartDate),
             SizedBox(
               height: 200,
               child: CupertinoDatePicker(
@@ -459,7 +537,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             const SizedBox(height: 8),
             AppButton(
-              label: 'Готово',
+              label: l.onbDone,
               onPressed: () => Navigator.pop(ctx, picked),
             ),
           ],
@@ -474,40 +552,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final t = context.type;
     final why = p.motivationText.isNotEmpty
         ? p.motivationText
-        : p.motivations.map((m) => m.label).join(', ');
+        : p.motivations.map((m) => m.text(l)).join(', ');
     return _stepPage(
-      title: 'Твой план готов',
+      title: l.onbSummaryTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AppSection(
             padding: EdgeInsets.zero,
             children: [
-              _SummaryRow('Старт', formatDate(p.quitDate)),
+              _SummaryRow(l.onbSumStart, formatDate(p.quitDate)),
               _SummaryRow(
-                'Способ',
-                p.quitMode == QuitMode.cold ? 'Сразу' : 'Постепенно',
+                l.onbSumMode,
+                p.quitMode == QuitMode.cold ? l.onbModeCold : l.onbModeGradual,
               ),
               if (p.quitMode == QuitMode.gradual)
-                _SummaryRow('По неделям', p.gradualSchedule.join(' → ')),
-              _SummaryRow('Сэкономишь за месяц', p.money(p.monthlySavings)),
-              _SummaryRow('Сэкономишь за год', p.money(p.yearlySavings)),
-              if (why.isNotEmpty) _SummaryRow('Твоя причина', why),
+                _SummaryRow(l.onbSumByWeek, p.gradualSchedule.join(' → ')),
+              _SummaryRow(l.onbSumMonth, p.money(p.monthlySavings)),
+              _SummaryRow(l.onbSumYear, p.money(p.yearlySavings)),
+              if (why.isNotEmpty) _SummaryRow(l.onbSumReason, why),
+            ],
+          ),
+          AppSection(
+            padding: const EdgeInsets.only(top: 24),
+            children: [
+              AppRow(
+                title: l.onbRemindersTitle,
+                subtitle: l.onbRemindersBody,
+                trailing: CupertinoSwitch(
+                  key: const Key('onb-reminders'),
+                  value: _reminders,
+                  activeTrackColor: context.colors.positive,
+                  onChanged: (v) => setState(() => _reminders = v),
+                ),
+              ),
             ],
           ),
           if (p.suggestDoctor)
             AppSection(
               padding: const EdgeInsets.only(top: 24),
-              header: 'Совет',
+              header: l.onbAdvice,
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  child: Text(
-                    'При таком стаже и количестве сигарет стоит обсудить с '
-                    'врачом никотинзаместительную терапию. '
-                    'Это повышает шансы на успех.',
-                    style: t.callout,
-                  ),
+                  child: Text(l.onbDoctor, style: t.callout),
                 ),
               ],
             ),

@@ -1,4 +1,4 @@
-package com.example.nosmoke
+package kz.nosmoke.app
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

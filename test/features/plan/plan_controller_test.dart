@@ -65,7 +65,6 @@ void main() {
   test('a free core is never gated', () {
     // SOS, счётчик, дневник, срывы, челленджи и напоминания не входят в подписку.
     expect(PremiumFeature.values.map((f) => f.name).toSet(), {
-      'coachAi',
       'weeklyReport',
       'widgets',
       'healthMetrics',

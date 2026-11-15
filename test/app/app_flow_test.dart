@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
+import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:nosmoke/features/sos/presentation/sos_screen.dart';
@@ -9,6 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/fakes.dart';
 
 /// Высокий экран, чтобы все элементы помещались без прокрутки.
+/// Вкладка с челленджами: без сообщества она называется «Челленджи».
+final _challengesTab = communityEnabled ? 'Сообщество' : 'Челленджи';
+
 void _tallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(900, 2600);
   tester.view.devicePixelRatio = 1;
@@ -79,6 +83,7 @@ Future<void> _dispose(WidgetTester tester) async {
 }
 
 void main() {
+  useRussianLocale();
   testWidgets('onboarding: currency is required, then home shows it', (
     tester,
   ) async {
@@ -105,7 +110,7 @@ void main() {
     await tester.tap(find.byType(AppButton));
     await tester.pumpAndSettle();
 
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 2; i++) {
       await tester.tap(find.byType(AppButton));
       await tester.pumpAndSettle();
     }
@@ -115,7 +120,7 @@ void main() {
     await tester.tap(find.byType(AppButton));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('БЕЗ СИГАРЕТ'), findsOneWidget);
+    expect(find.text('Без сигарет'), findsOneWidget);
     await _dispose(tester);
   });
 
@@ -143,12 +148,12 @@ void main() {
 
   testWidgets('home shows progress stats', (tester) async {
     await _pumpHome(tester);
-    expect(find.text('БЕЗ СИГАРЕТ'), findsOneWidget);
-    expect(find.text('СЭКОНОМЛЕНО'), findsOneWidget);
+    expect(find.text('Без сигарет'), findsOneWidget);
+    expect(find.text('Сэкономлено'), findsOneWidget);
     expect(find.textContaining('₸'), findsWidgets); // валюта пользователя
-    expect(find.text('НЕ ВЫКУРЕНО'), findsOneWidget);
-    expect(find.textContaining('Дней в программе: 3'), findsOneWidget);
-    expect(find.textContaining('СЛЕДУЮЩАЯ ВЕХА'), findsOneWidget);
+    expect(find.text('Не выкурено'), findsOneWidget);
+    expect(find.textContaining('День программы: 4'), findsOneWidget);
+    expect(find.textContaining('Следующая веха'), findsOneWidget);
     await _dispose(tester);
   });
 
@@ -156,7 +161,7 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    await tester.tap(find.text('Хочу курить'));
+    await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
 
     expect(find.text('Тяга пройдёт'), findsOneWidget);
@@ -187,7 +192,7 @@ void main() {
 
   testWidgets('SOS: relapse path opens the relapse sheet', (tester) async {
     await _pumpHome(tester);
-    await tester.tap(find.text('Хочу курить'));
+    await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
     await tester.ensureVisible(find.text('Всё же закурил(а)'));
     await tester.tap(find.text('Всё же закурил(а)'));
@@ -208,7 +213,7 @@ void main() {
     await _settle(tester);
 
     expect(find.textContaining('Это часть пути'), findsOneWidget);
-    expect(find.textContaining('Дней в программе: 3'), findsOneWidget);
+    expect(find.textContaining('День программы: 4'), findsOneWidget);
     expect(find.textContaining('срывов: 1'), findsOneWidget);
     await _dispose(tester);
   });
@@ -317,7 +322,7 @@ void main() {
     tester,
   ) async {
     final env = await _pumpHome(tester);
-    await tester.tap(find.text('Хочу курить'));
+    await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
 
     await tester.ensureVisible(find.text('Позвонить другу'));
@@ -360,7 +365,7 @@ void main() {
         'friend_phone_v1': '+77001112233',
       },
     );
-    await tester.tap(find.text('Хочу курить'));
+    await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
     await tester.ensureVisible(find.text('Позвонить: Аружан'));
     await tester.tap(find.text('Позвонить: Аружан'));
@@ -411,7 +416,7 @@ void main() {
 
   testWidgets('community: join a challenge, then leave', (tester) async {
     await _pumpHome(tester);
-    await _openTab(tester, 'Сообщество');
+    await _openTab(tester, _challengesTab);
     expect(find.text('Неделя без срывов'), findsOneWidget);
 
     await tester.tap(find.text('Принять вызов').first);
@@ -429,7 +434,7 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    await _openTab(tester, 'Сообщество');
+    await _openTab(tester, _challengesTab);
     // «10 побед над тягой» — четвёртая карточка.
     await tester.ensureVisible(find.text('10 побед над тягой'));
     await tester.tap(find.text('Принять вызов').at(3));
@@ -437,13 +442,13 @@ void main() {
     expect(find.text('0 из 10 раз'), findsOneWidget);
 
     await _openTab(tester, 'Главная');
-    await tester.tap(find.text('Хочу курить'));
+    await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
     await tester.ensureVisible(find.text('Справился(ась)'));
     await tester.tap(find.text('Справился(ась)'));
     await _settle(tester);
 
-    await _openTab(tester, 'Сообщество');
+    await _openTab(tester, _challengesTab);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('1 из 10 раз'), findsOneWidget);
     await _dispose(tester);
@@ -451,7 +456,7 @@ void main() {
 
   testWidgets('community: share progress and tips', (tester) async {
     final env = await _pumpHome(tester);
-    await _openTab(tester, 'Сообщество');
+    await _openTab(tester, _challengesTab);
     await tester.tap(find.text('Поддержка'));
     await _settle(tester);
 
@@ -462,5 +467,5 @@ void main() {
     expect(env.sharer.shared.single, contains('Я не курю уже 3 дня'));
     expect(env.sharer.shared.single, contains('₸'));
     await _dispose(tester);
-  });
+  }, skip: !communityEnabled);
 }

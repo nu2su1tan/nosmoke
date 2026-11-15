@@ -5,6 +5,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../domain/reminder.dart';
+import '../../../l10n/tr.dart';
 
 abstract class NotificationService {
   /// Запрашивает разрешение у пользователя. true — разрешено.
@@ -106,11 +107,11 @@ class LocalNotificationService implements NotificationService {
           title: r.title,
           body: r.body,
           scheduledDate: _nextInstance(r.hour, r.minute, r.weekday),
-          notificationDetails: const NotificationDetails(
+          notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               'daily_support',
-              'Ежедневная поддержка',
-              channelDescription: 'Напоминания и поддержка в трудные моменты',
+              tr.notifChannel,
+              channelDescription: tr.notifChannelDesc,
               importance: Importance.defaultImportance,
             ),
             iOS: DarwinNotificationDetails(),

@@ -1,6 +1,9 @@
 import '../../profile/domain/profile.dart';
+import '../../../l10n/tr.dart';
 
 /// Чем пользователь справлялся с тягой (быстрый выбор в SOS и дневнике).
+/// Хранится по-русски (так записаны старые записи дневника), а на экране
+/// показывается через [copingLabel].
 const copingActions = [
   'Вода',
   'Прогулка',
@@ -10,6 +13,17 @@ const copingActions = [
   'Приседания',
   'Умывание',
 ];
+
+String copingLabel(String stored) => switch (stored) {
+  'Вода' => tr.coWater,
+  'Прогулка' => tr.coWalk,
+  'Дыхание' => tr.coBreath,
+  'Жвачка' => tr.coGum,
+  'Звонок другу' => tr.coCall,
+  'Приседания' => tr.coSquats,
+  'Умывание' => tr.coWash,
+  _ => stored,
+};
 
 class CravingEntry {
   const CravingEntry({

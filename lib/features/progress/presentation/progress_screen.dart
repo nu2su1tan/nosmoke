@@ -12,7 +12,6 @@ import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/plural.dart';
 import '../../../core/widgets/tick_builder.dart';
-import '../../coach/presentation/coach_screen.dart';
 import '../../diary/domain/diary_insights.dart';
 import '../../goals/domain/savings_goal.dart';
 import '../../goals/presentation/goal_sheet.dart';
@@ -20,11 +19,12 @@ import '../../health/domain/health_milestones.dart';
 import '../../plan/domain/maintenance.dart';
 import '../../profile/domain/profile.dart';
 import '../../relapse/presentation/relapse_sheet.dart';
-import '../../smoked/domain/smoked_entry.dart';
 import '../../sos/presentation/sos_screen.dart';
 import '../../weekly_report/presentation/weekly_report_screen.dart';
 import '../domain/progress.dart';
 import '../domain/week.dart';
+import '../../../l10n/tr.dart';
+import 'share_card.dart';
 
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key, required this.session});
@@ -41,6 +41,7 @@ class ProgressScreen extends StatelessWidget {
         s.diary,
         s.goals,
         s.supporters,
+        s.settings,
       ]),
       builder: (context, _) => TickBuilder(
         builder: (context, now) {
@@ -51,7 +52,7 @@ class ProgressScreen extends StatelessWidget {
           final unread = s.supporters.unread;
           final inRamp = snap.started && !snap.streakActive;
           return LargeTitlePage(
-            title: 'Сегодня',
+            title: tr.progToday,
             bottomPadding: 24,
             slivers: [
               SliverToBoxAdapter(
@@ -62,7 +63,13 @@ class ProgressScreen extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                       child: Text(formatLongDate(now), style: t.label),
                     ),
-                    _Hero(profile: profile, s: snap, now: now),
+                    _Hero(
+                      profile: profile,
+                      s: snap,
+                      now: now,
+                      smoked: s.smoked.countOn(now),
+                      limit: s.settings.dailyLimit,
+                    ),
                     if (risk != null)
                       AppBanner(
                         accent: true,
@@ -74,13 +81,13 @@ class ProgressScreen extends StatelessWidget {
                       AppBanner(
                         title: '${unread.first.nick}: «${unread.first.text}»',
                         body: unread.length > 1
-                            ? 'И ещё сообщений: ${unread.length - 1}'
-                            : 'Сообщение от близкого',
+                            ? tr.progMoreMessages(unread.length - 1)
+                            : tr.progMessageFromLoved,
                         onClose: s.supporters.markRead,
                       ),
                     if (isMaintenance(snap)) _MaintenanceCard(now: now),
                     if (snap.started) _Stats(s: snap, profile: profile),
-                    if (inRamp) _TodayLimit(session: s, now: now),
+                    if (inRamp) _SmokedButton(session: s, now: now),
                     _WeekStrip(
                       days: computeWeek(profile, s.relapses.items, now),
                     ),
@@ -89,7 +96,7 @@ class ProgressScreen extends StatelessWidget {
                     if (snap.started) _GoalSection(session: s, saved: snap),
                     if (profile.motivationText.isNotEmpty)
                       AppSection(
-                        header: 'Твоя причина',
+                        header: tr.yourReason,
                         children: [
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -101,28 +108,27 @@ class ProgressScreen extends StatelessWidget {
                         ],
                       ),
                     AppSection(
-                      header: 'Поддержка',
+                      header: tr.support,
                       children: [
-                        AppRow(
-                          title: 'Поговорить с коучем',
-                          subtitle: 'Подскажет, что делать прямо сейчас',
-                          leading: const Icon(
-                            CupertinoIcons.chat_bubble_2,
-                            size: 22,
-                          ),
-                          trailing: const _Chevron(),
-                          onTap: () => openCoach(context, s),
-                        ),
                         if (snap.started)
                           AppRow(
-                            title: 'Итоги недели',
-                            subtitle: 'Победы, триггеры, экономия',
+                            title: tr.progWeeklyTitle,
+                            subtitle: tr.progWeeklySub,
                             leading: const Icon(
                               CupertinoIcons.chart_bar,
                               size: 22,
                             ),
                             trailing: const _Chevron(),
                             onTap: () => openWeeklyReport(context, s),
+                          ),
+                        if (snap.started && snap.streakActive)
+                          AppRow(
+                            key: const Key('share-card-row'),
+                            title: tr.shCardRow,
+                            subtitle: tr.shCardRowSub,
+                            leading: const Icon(CupertinoIcons.share, size: 22),
+                            trailing: const _Chevron(),
+                            onTap: () => showShareCard(context, s),
                           ),
                       ],
                     ),
@@ -131,7 +137,7 @@ class ProgressScreen extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 16),
                         child: Center(
                           child: AppButton(
-                            label: 'Я сорвался(ась)',
+                            label: tr.progRelapseBtn,
                             style: AppButtonStyle.text,
                             expand: false,
                             onPressed: () => showRelapseSheet(
@@ -179,13 +185,14 @@ class _MaintenanceCard extends StatelessWidget {
     final tip =
         maintenanceTips[daysBetween(DateTime(2026), now) %
             maintenanceTips.length];
-    return AppBanner(title: 'Режим закрепления · ${tip.title}', body: tip.body);
+    return AppBanner(title: tr.progMaintenance(tip.title), body: tip.body);
   }
 }
 
-/// «Выкурено сегодня» в режиме постепенного отказа.
-class _TodayLimit extends StatelessWidget {
-  const _TodayLimit({required this.session, required this.now});
+/// Кнопка «Я выкурил(а) ещё одну» в режиме постепенного отказа: уменьшает
+/// число в блоке «Лимит на сегодня».
+class _SmokedButton extends StatelessWidget {
+  const _SmokedButton({required this.session, required this.now});
 
   final Session session;
   final DateTime now;
@@ -193,83 +200,27 @@ class _TodayLimit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.type;
-    final c = context.colors;
-    final limit = session.profile.dailyLimit(now);
-    final count = session.smoked.countOn(now);
-    final state = limitState(count, limit);
-    return AppSection(
-      header: 'Выкурено сегодня',
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    '$count',
-                    key: const Key('smoked-count'),
-                    style: t.numeral.copyWith(
-                      color: state == LimitState.reached ? c.accent : c.ink,
-                    ),
-                  ),
-                  Text(
-                    ' / $limit',
-                    style: t.headline.copyWith(color: c.inkSecondary),
-                  ),
-                  const Spacer(),
-                  if (count > 0)
-                    CupertinoButton(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      onPressed: () => session.smoked.undoLastOn(now),
-                      child: Text('Отменить', style: t.callout),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              AppProgressBar(
-                value: limit == 0 ? 1 : count / limit,
-                color: state == LimitState.reached ? c.accent : null,
-              ),
-              const SizedBox(height: 8),
-              Text(switch (state) {
-                LimitState.ok => 'Всё по плану. Так держать!',
-                LimitState.last =>
-                  'Осталась последняя на сегодня. Попробуй оттянуть её.',
-                LimitState.reached =>
-                  'Лимит на сегодня закончился. Ещё одна сигарета считается срывом.',
-              }, style: t.callout),
-              const SizedBox(height: 12),
-              AppButton(
-                label: state == LimitState.reached
-                    ? 'Я выкурил(а) ещё одну'
-                    : 'Записать сигарету',
-                style: state == LimitState.reached
-                    ? AppButtonStyle.outlined
-                    : AppButtonStyle.filled,
-                compact: true,
-                expand: false,
-                onPressed: () async {
-                  if (state == LimitState.reached) {
-                    // Сверх лимита: это срыв, обрабатываем мягко.
-                    await showRelapseSheet(
-                      context,
-                      profile: session.profile,
-                      relapses: session.relapses,
-                    );
-                  } else {
-                    await session.smoked.add();
-                  }
-                },
-              ),
-            ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+      child: Row(
+        children: [
+          AppButton(
+            label: tr.progSmokedOne,
+            style: AppButtonStyle.outlined,
+            compact: true,
+            expand: false,
+            onPressed: () => session.smoked.add(),
           ),
-        ),
-      ],
+          const Spacer(),
+          if (session.smoked.countOn(now) > 0)
+            CupertinoButton(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              onPressed: () => session.smoked.undoLastOn(now),
+              child: Text(tr.undo, style: t.callout),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -289,11 +240,11 @@ class _GoalSection extends StatelessWidget {
     final profile = session.profile;
     if (goal == null) {
       return AppSection(
-        header: 'Цель',
+        header: tr.goalHeader,
         children: [
           AppRow(
-            title: 'Поставить цель',
-            subtitle: 'На что копишь? Деньги станут ближе',
+            title: tr.goalSet,
+            subtitle: tr.goalSetSub,
             leading: const Icon(CupertinoIcons.flag, size: 22),
             trailing: const _Chevron(),
             onTap: () => showGoalSheet(context, session),
@@ -307,7 +258,7 @@ class _GoalSection extends StatelessWidget {
       saved.streakActive ? profile.dailyCost : 0,
     );
     return AppSection(
-      header: 'Цель',
+      header: tr.goalHeader,
       children: [
         AppRow(
           title: goal.title,
@@ -326,9 +277,17 @@ class _GoalSection extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 status.reached
-                    ? 'Цель достигнута! ${profile.money(goal.target)} накоплено.'
-                    : '${profile.money(saved.moneySaved)} из ${profile.money(goal.target)}'
-                          '${status.daysLeft == null ? '' : ' · осталось примерно ${status.daysLeft} ${daysWord(status.daysLeft!)}'}',
+                    ? tr.goalReached(profile.money(goal.target))
+                    : tr.goalProgress(
+                            profile.money(saved.moneySaved),
+                            profile.money(goal.target),
+                          ) +
+                          (status.daysLeft == null
+                              ? ''
+                              : tr.goalDaysLeft(
+                                  status.daysLeft!,
+                                  daysWord(status.daysLeft!),
+                                )),
                 style: t.callout,
               ),
             ],
@@ -357,7 +316,7 @@ class _SosBar extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
         child: AppButton(
           height: 48,
-          label: 'Хочу курить — помогите',
+          label: tr.sosButton,
           icon: CupertinoIcons.exclamationmark_circle_fill,
           style: AppButtonStyle.danger,
           onPressed: onPressed,
@@ -368,15 +327,29 @@ class _SosBar extends StatelessWidget {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.profile, required this.s, required this.now});
+  const _Hero({
+    required this.profile,
+    required this.s,
+    required this.now,
+    required this.smoked,
+    this.limit,
+  });
 
   final Profile profile;
   final ProgressSnapshot s;
   final DateTime now;
 
+  /// Сколько выкурено сегодня (режим постепенного отказа).
+  final int smoked;
+
+  /// Свой лимит пользователя; null — по плану.
+  final int? limit;
+
   @override
   Widget build(BuildContext context) {
     final t = context.type;
+    final c = context.colors;
+    var over = false;
 
     late final String caption;
     late final String big;
@@ -384,28 +357,31 @@ class _Hero extends StatelessWidget {
     String? clock;
     late final String small;
     if (!s.started) {
-      caption = 'До старта';
+      caption = tr.progBeforeStart;
       final left = daysBetween(now, profile.quitDate);
       big = '$left';
       unit = daysWord(left);
-      small = 'Старт: ${formatDate(profile.quitDate)}';
+      small = tr.progStartOn(formatDate(profile.quitDate));
     } else if (s.streakActive) {
-      caption = 'Без сигарет';
+      caption = tr.progSmokeFree;
       final d = s.smokeFree.inDays;
       big = '$d';
       unit = daysWord(d);
       clock = formatDuration(s.smokeFree, withDays: false);
       small =
-          'День программы: ${s.daysInProgram + 1}'
-          '${s.relapseCount > 0 ? ' · срывов: ${s.relapseCount}' : ''}';
+          tr.progDay(s.daysInProgram + 1) +
+          (s.relapseCount > 0 ? tr.progRelapses(s.relapseCount) : '');
     } else {
-      caption = 'Лимит на сегодня';
-      final limit = profile.dailyLimit(now);
-      big = '$limit';
-      unit = pluralRu(limit, 'сигарета', 'сигареты', 'сигарет');
-      small =
-          'День программы: ${s.daysInProgram + 1}. '
-          'Совсем бросаешь ${formatDate(profile.fullQuitDate)}.';
+      caption = tr.progLimitToday;
+      // Остаток лимита: уменьшается с каждой сигаретой, ниже нуля — красный.
+      final left = (limit ?? profile.dailyLimit(now)) - smoked;
+      over = left < 0;
+      big = '$left';
+      unit = tr.cigsUnit(left.abs());
+      small = tr.progDayQuitOn(
+        s.daysInProgram + 1,
+        formatDate(profile.fullQuitDate),
+      );
     }
 
     return Padding(
@@ -423,7 +399,11 @@ class _Hero extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(big, style: t.display),
+                  child: Text(
+                    big,
+                    key: const Key('smoked-count'),
+                    style: t.display.copyWith(color: over ? c.accent : null),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -475,9 +455,9 @@ class _WeekStrip extends StatelessWidget {
                   child: Semantics(
                     label:
                         '${formatLongDate(d.date)}: ${switch (d.state) {
-                          DayState.clean => 'без срывов',
-                          DayState.relapse => 'срыв',
-                          DayState.notStarted => 'до старта',
+                          DayState.clean => tr.dayClean,
+                          DayState.relapse => tr.dayRelapse,
+                          DayState.notStarted => tr.dayNotStarted,
                         }}',
                     child: Column(
                       children: [
@@ -543,8 +523,8 @@ class _Stats extends StatelessWidget {
     final c = context.colors;
     final life = s.lifeRegained;
     final lifeText = life.inDays >= 1
-        ? '${life.inDays}д ${life.inHours % 24}ч'
-        : '${life.inHours}ч ${life.inMinutes % 60}м';
+        ? tr.durDH(life.inDays, life.inHours % 24)
+        : tr.durHM(life.inHours, life.inMinutes % 60);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
       child: Column(
@@ -554,11 +534,11 @@ class _Stats extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Stat(value: profile.money(s.moneySaved), label: 'Сэкономлено'),
+                _Stat(value: profile.money(s.moneySaved), label: tr.statSaved),
                 VerticalDivider(width: 1, thickness: 0.5, color: c.hairline),
-                _Stat(value: '${s.cigsAvoided}', label: 'Не выкурено'),
+                _Stat(value: '${s.cigsAvoided}', label: tr.statAvoided),
                 VerticalDivider(width: 1, thickness: 0.5, color: c.hairline),
-                _Stat(value: lifeText, label: 'Жизни вернулось'),
+                _Stat(value: lifeText, label: tr.statLife),
               ],
             ),
           ),
@@ -615,8 +595,8 @@ class _NextMilestone extends StatelessWidget {
     final next = nextMilestone(s.smokeFree);
     return AppSection(
       header: next == null
-          ? 'Все вехи здоровья пройдены'
-          : 'Следующая веха · ${next.title}',
+          ? tr.progAllMilestones
+          : tr.progNextMilestone(next.title),
       children: [
         if (next != null)
           Padding(

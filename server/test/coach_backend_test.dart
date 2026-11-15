@@ -6,6 +6,7 @@ import 'package:nosmoke_server/coach_backend.dart';
 import 'package:test/test.dart';
 
 void main() {
+  geminiTests();
   late http.Request captured;
 
   AnthropicCoachBackend backend(
@@ -96,5 +97,47 @@ void main() {
     expect(coachSystemPrompt, contains('не врач'));
     expect(coachSystemPrompt, contains('экстренную службу'));
     expect(coachSystemPrompt, contains('Срыв — не провал'));
+  });
+}
+
+void geminiTests() {
+  test('Gemini backend maps roles and parses reply', () async {
+    late http.Request req;
+    final b = GeminiCoachBackend(
+      apiKey: 'k',
+      client: MockClient((r) async {
+        req = r;
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'candidates': [
+                {
+                  'content': {
+                    'parts': [
+                      {'text': 'Держись.'},
+                    ],
+                  },
+                },
+              ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    final out = await b.reply([
+      {'role': 'user', 'content': 'Тянет'},
+      {'role': 'assistant', 'content': 'Дыши'},
+      {'role': 'user', 'content': 'Ещё'},
+    ], 'ctx');
+    expect(out, 'Держись.');
+    expect(req.headers['x-goog-api-key'], 'k');
+    final body = jsonDecode(req.body) as Map<String, dynamic>;
+    expect((body['contents'] as List).map((c) => c['role']), [
+      'user',
+      'model',
+      'user',
+    ]);
+    expect(jsonEncode(body['systemInstruction']), contains('ctx'));
   });
 }

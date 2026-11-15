@@ -88,6 +88,71 @@ class AnthropicCoachBackend implements CoachBackend {
   }
 }
 
+/// Бесплатный вариант: Gemini API (есть бесплатный лимит, ключ берётся в
+/// Google AI Studio).
+class GeminiCoachBackend implements CoachBackend {
+  GeminiCoachBackend({
+    required this.apiKey,
+    this.model = 'gemini-3.8-flash',
+    http.Client? client,
+  }) : _client = client ?? http.Client();
+
+  final String apiKey;
+  final String model;
+  final http.Client _client;
+
+  @override
+  Future<String> reply(
+    List<Map<String, String>> messages,
+    String context,
+  ) async {
+    final res = await _client
+        .post(
+          Uri.parse(
+            'https://generativelanguage.googleapis.com/v1beta/models/'
+            '$model:generateContent',
+          ),
+          headers: {
+            'content-type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: jsonEncode({
+            'systemInstruction': {
+              'parts': [
+                {'text': '$coachSystemPrompt\n\nКОНТЕКСТ:\n$context'},
+              ],
+            },
+            'contents': [
+              for (final m in messages)
+                {
+                  'role': m['role'] == 'assistant' ? 'model' : 'user',
+                  'parts': [
+                    {'text': m['content']},
+                  ],
+                },
+            ],
+            'generationConfig': {'maxOutputTokens': 1024},
+          }),
+        )
+        .timeout(const Duration(seconds: 45));
+    if (res.statusCode != 200) {
+      throw CoachUnavailable('upstream_${res.statusCode}');
+    }
+    final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    final candidates = body['candidates'] as List? ?? [];
+    final parts = candidates.isEmpty
+        ? const []
+        : ((candidates.first as Map)['content'] as Map?)?['parts'] as List? ??
+              const [];
+    final text = [
+      for (final p in parts)
+        if (p is Map && p['text'] is String) p['text'] as String,
+    ].join('\n').trim();
+    if (text.isEmpty) throw CoachUnavailable('empty');
+    return text;
+  }
+}
+
 class CoachUnavailable implements Exception {
   CoachUnavailable(this.reason);
 

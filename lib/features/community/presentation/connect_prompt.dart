@@ -4,6 +4,7 @@ import '../../../app/session.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_type.dart';
 import '../../account/presentation/server_dialog.dart';
+import '../../../l10n/tr.dart';
 
 /// Заглушка для разделов, которым нужен сервер.
 class ConnectPrompt extends StatelessWidget {
@@ -32,7 +33,7 @@ class ConnectPrompt extends StatelessWidget {
           const SizedBox(height: 16),
           AppButton(
             key: const Key('connect-server'),
-            label: 'Подключить сервер',
+            label: tr.cmConnectServer,
             style: AppButtonStyle.outlined,
             compact: true,
             expand: false,

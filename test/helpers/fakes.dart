@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'dart:async';
 
 import 'package:http/http.dart' as http;
@@ -10,6 +13,7 @@ import 'package:nosmoke/features/home_widget/domain/widget_snapshot.dart';
 import 'package:nosmoke/features/plan/data/purchase_service.dart';
 import 'package:nosmoke/features/plan/domain/entitlements.dart';
 import 'package:nosmoke/core/services/phone_dialer.dart';
+import 'package:nosmoke/core/services/analytics_service.dart';
 import 'package:nosmoke/core/services/share_service.dart';
 import 'package:nosmoke/features/notifications/data/notification_service.dart';
 import 'package:nosmoke/features/notifications/domain/reminder.dart';
@@ -60,11 +64,37 @@ class FakeDialer implements PhoneDialer {
   }
 }
 
+class FakeAnalytics implements AnalyticsService {
+  FakeAnalytics({this.available = false});
+
+  final List<String> events = [];
+  bool _enabled = true;
+
+  @override
+  final bool available;
+
+  @override
+  bool get enabled => _enabled;
+
+  @override
+  Future<void> setEnabled(bool value) async => _enabled = value;
+
+  @override
+  void log(String event, [Map<String, Object> params = const {}]) =>
+      events.add(params.isEmpty ? event : '$event $params');
+}
+
 class FakeSharer implements ShareService {
   final List<String> shared = [];
 
+  final List<int> images = [];
+
   @override
   Future<void> shareText(String text) async => shared.add(text);
+
+  @override
+  Future<void> shareImage(Uint8List png, {String text = ''}) async =>
+      images.add(png.length);
 }
 
 class FakeWidgetService implements WidgetService {
@@ -143,6 +173,7 @@ Services makeServices({
   FakeNotificationService? notifications,
   FakeDialer? dialer,
   FakeSharer? sharer,
+  FakeAnalytics? analytics,
   FakePurchaseService? purchases,
   FakeHealthSource? health,
   FakeWidgetService? widgets,
@@ -152,6 +183,7 @@ Services makeServices({
   notifications: notifications ?? FakeNotificationService(),
   dialer: dialer ?? FakeDialer(),
   sharer: sharer ?? FakeSharer(),
+  analytics: analytics ?? FakeAnalytics(),
   purchases: purchases ?? FakePurchaseService(),
   health: health ?? FakeHealthSource(),
   widgets: widgets ?? FakeWidgetService(),
@@ -179,3 +211,10 @@ Profile makeProfile({
   quitDate: quitDate ?? DateTime(2026, 1, 1),
   currency: currency,
 );
+
+/// Тесты проверяют русские тексты, поэтому язык устройства фиксируем как «ru».
+void useRussianLocale() {
+  final b = TestWidgetsFlutterBinding.ensureInitialized();
+  b.platformDispatcher.localesTestValue = const [Locale('ru')];
+  b.platformDispatcher.localeTestValue = const Locale('ru');
+}

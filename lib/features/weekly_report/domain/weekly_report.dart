@@ -6,15 +6,16 @@ import '../../progress/domain/progress.dart';
 import '../../progress/domain/week.dart';
 import '../../relapse/domain/relapse.dart';
 import '../../smoked/domain/smoked_entry.dart';
+import '../../../l10n/tr.dart';
 
-const _weekdayNames = [
-  'понедельник',
-  'вторник',
-  'среду',
-  'четверг',
-  'пятницу',
-  'субботу',
-  'воскресенье',
+List<String> get _weekdayNames => [
+  tr.wd1,
+  tr.wd2,
+  tr.wd3,
+  tr.wd4,
+  tr.wd5,
+  tr.wd6,
+  tr.wd7,
 ];
 
 class WeeklyReport {
@@ -146,31 +147,28 @@ String _suggest({
   required String? topHelper,
 }) {
   if (relapses > 0) {
-    return 'Срыв на этой неделе — не провал. Запиши, что его спровоцировало, '
-        'и заранее подготовь замену на этот момент.';
+    return tr.wrAdviceRelapse;
   }
   if (topTrigger != null) {
     final helper = topHelper == null
-        ? 'Придумай, чем заменить этот момент.'
-        : 'В такие моменты помогало: ${topHelper.toLowerCase()}.';
-    return 'Главный триггер недели — ${topTrigger.label.toLowerCase()}. $helper';
+        ? tr.wrAdviceNoHelper
+        : tr.wrAdviceHelper(copingLabel(topHelper).toLowerCase());
+    return tr.wrAdviceTrigger(topTrigger.label.toLowerCase(), helper);
   }
   if (cravings == 0) {
-    return 'Спокойная неделя. Так держать. Если тяга вернётся, '
-        'отметь её в дневнике.';
+    return tr.wrAdviceCalm;
   }
-  return 'Отмечай, что вызывает тягу: через пару недель приложение '
-      'покажет твои закономерности.';
+  return tr.wrAdviceTrack;
 }
 
 /// Текст итогов для отправки друзьям.
 String buildWeeklyShareText(Profile p, WeeklyReport r) {
   final lines = <String>[
-    'Моя неделя без сигарет:',
-    'Дней без срывов: ${r.cleanDays} из ${r.daysInWindow}',
-    'Не выкурено: ${r.cigsAvoided}',
-    'Сэкономлено: ${p.money(r.moneySaved)}',
-    if (r.cravings > 0) 'Тяга пережита: ${r.overcame} из ${r.cravings}',
+    tr.wrShareTitle,
+    tr.wrShareClean(r.cleanDays, r.daysInWindow),
+    tr.wrShareAvoided(r.cigsAvoided),
+    tr.wrShareSaved(p.money(r.moneySaved)),
+    if (r.cravings > 0) tr.wrShareCravings(r.overcame, r.cravings),
     '#NoSmoke',
   ];
   return lines.join('\n');

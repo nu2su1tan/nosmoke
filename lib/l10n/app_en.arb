@@ -1,0 +1,993 @@
+{
+  "@@locale": "en",
+  "appTitle": "NoSmoke",
+  "tabHome": "Home",
+  "tabDiary": "Diary",
+  "tabHealth": "Health",
+  "tabCommunity": "Community",
+  "tabChallenges": "Challenges",
+  "tabSettings": "Settings",
+  "startupFailedTitle": "Couldn't load\nyour data",
+  "startupFailedBody": "Your progress is not lost.",
+  "retry": "Try again",
+  "onbWelcomeTitle": "You've already taken the first step",
+  "onbWelcomeBody": "Answer a few questions and we'll build a plan just for you. It takes a couple of minutes.",
+  "onbStart": "Start",
+  "onbReady": "I'm ready",
+  "onbSkip": "Skip",
+  "onbNext": "Next",
+  "onbCigsTitle": "How many cigarettes do you smoke a day?",
+  "onbPerDay": "per day",
+  "onbPriceTitle": "How much does a pack cost?",
+  "onbPriceSubtitle": "This is how we calculate how much money you'll save.",
+  "onbPackPrice": "Pack price",
+  "onbCurrencyLabel": "CURRENCY",
+  "onbOtherCurrency": "Other",
+  "onbCustomCurrency": "Your currency",
+  "onbCustomCurrencyHint": "For example, CHF",
+  "onbCigsPerPack": "cigarettes per pack",
+  "onbYearsTitle": "How many years have you smoked?",
+  "onbYears": "years",
+  "onbTriggersTitle": "When is the craving strongest?",
+  "onbTriggersSubtitle": "Pick everything that applies. You can skip this and add it later.",
+  "onbMotivationTitle": "Why do you want to quit?",
+  "onbMotivationSubtitle": "We'll show this to you in a hard moment.",
+  "onbOwnWords": "In your own words",
+  "onbOptional": "Optional",
+  "onbModeTitle": "How will we quit?",
+  "onbModeCold": "Cold turkey",
+  "onbModeColdSub": "No cigarettes at all from the chosen date",
+  "onbModeGradual": "Gradually",
+  "onbModeGradualSub": "Fewer every week until we reach zero",
+  "onbStartDate": "Start date",
+  "onbDone": "Done",
+  "onbSummaryTitle": "Your plan is ready",
+  "onbSumStart": "Start",
+  "onbSumMode": "Method",
+  "onbSumByWeek": "By week",
+  "onbSumMonth": "You'll save in a month",
+  "onbSumYear": "You'll save in a year",
+  "onbSumReason": "Your reason",
+  "onbAdvice": "Tip",
+  "onbDoctor": "With this much smoking history, it's worth discussing nicotine replacement therapy with a doctor. It improves your chances of success.",
+  "trigCoffee": "Coffee",
+  "trigStress": "Stress",
+  "trigAlcohol": "Alcohol",
+  "trigAfterMeal": "After a meal",
+  "trigWorkBreak": "Work break",
+  "trigCompany": "Company",
+  "trigBoredom": "Boredom",
+  "motHealth": "Health",
+  "motFamily": "Family",
+  "motMoney": "Money",
+  "motSport": "Sport",
+  "motPregnancy": "Pregnancy",
+  "motFreedom": "Freedom from addiction",
+  "helperLink": "I want to help someone quit",
+  "helperTitle": "Help someone quit",
+  "helperIntro": "Pressure and guilt rarely work. Facts, patience and your support do. Start with the numbers: they're the easiest thing to talk about calmly.",
+  "helperCalcHeader": "What the cigarettes cost them",
+  "helperCigsPerDay": "Cigarettes per day",
+  "helperPackPrice": "Pack price",
+  "helperPerMonth": "Per month",
+  "helperPerYear": "Per year",
+  "helperPerTenYears": "In 10 years",
+  "helperTalkHeader": "How to talk about it",
+  "helperDo1": "Ask why they smoke and listen without judging.",
+  "helperDo2": "Say you care about them, not that smoking is bad.",
+  "helperDo3": "Offer concrete help: walk together, be the person they can call.",
+  "helperDo4": "Celebrate every smoke-free day, however small.",
+  "helperDont1": "Don't nag, shame or scare. It makes people smoke more.",
+  "helperDont2": "Don't take a slip as a failure. Most people need several tries.",
+  "helperDont3": "Don't hide their cigarettes or give ultimatums.",
+  "helperDoHeader": "What works",
+  "helperDontHeader": "What doesn't",
+  "helperShare": "Send them the numbers",
+  "helperShareText": "I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I'm not judging. I just want you healthy, and I'll help however I can. This app helps with quitting: NoSmoke.",
+  "helperBack": "Back",
+  "@helperShareText": {
+    "placeholders": {
+      "perYear": {
+        "type": "String"
+      },
+      "perTenYears": {
+        "type": "String"
+      }
+    }
+  },
+  "onbRemindersTitle": "Reminders",
+  "onbRemindersBody": "A morning boost, an evening check-in and a heads-up before your hardest hours. People who turn this on stay on track far more often.",
+  "cigsUnit": "{n, plural, one{cigarette} other{cigarettes}}",
+  "@cigsUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysUnit": "{n, plural, one{day} other{days}}",
+  "@daysUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durDays": "{d} d {hms}",
+  "@durDays": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "hms": {
+        "type": "String"
+      }
+    }
+  },
+  "agoJustNow": "just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n} h ago",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoYesterday": "yesterday",
+  "close": "Close",
+  "cancel": "Cancel",
+  "undo": "Undo",
+  "save": "Save",
+  "delete": "Delete",
+  "done": "Done",
+  "yourReason": "Your reason",
+  "support": "Support",
+  "progToday": "Today",
+  "progMoreMessages": "And {n} more messages",
+  "@progMoreMessages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progMessageFromLoved": "Message from someone close",
+  "progWeeklyTitle": "Weekly summary",
+  "progWeeklySub": "Wins, triggers, savings",
+  "progRelapseBtn": "I slipped",
+  "progMaintenance": "Maintenance mode · {title}",
+  "@progMaintenance": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "progSmokedOne": "I smoked one more",
+  "goalHeader": "Goal",
+  "goalSet": "Set a goal",
+  "goalSetSub": "What are you saving for? The money will feel closer",
+  "goalReached": "Goal reached! {amount} saved.",
+  "@goalReached": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProgress": "{saved} of {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDaysLeft": " · about {n} {unit} left",
+  "@goalDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sosButton": "I want to smoke — help",
+  "progBeforeStart": "Until start",
+  "progStartOn": "Start: {date}",
+  "@progStartOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progSmokeFree": "Smoke-free",
+  "progDay": "Program day: {n}",
+  "@progDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progRelapses": " · slips: {n}",
+  "@progRelapses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "progLimitToday": "Today's limit",
+  "progDayQuitOn": "Program day: {n}. You quit completely on {date}.",
+  "@progDayQuitOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayClean": "no slips",
+  "dayRelapse": "slip",
+  "dayNotStarted": "before start",
+  "durDH": "{d}d {h}h",
+  "@durDH": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "durHM": "{h}h {m}m",
+  "@durHM": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "statSaved": "Saved",
+  "statAvoided": "Not smoked",
+  "statLife": "Life regained",
+  "progAllMilestones": "All health milestones passed",
+  "progNextMilestone": "Next milestone · {title}",
+  "@progNextMilestone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sosTip1": "Drink a glass of cold water in small sips",
+  "sosTip2": "Take a walk or do 10 squats",
+  "sosTip3": "Chew gum or a carrot",
+  "sosTip4": "Wash your face with cold water",
+  "sosTip5": "Text a friend or someone close",
+  "sosFallbackWhy": "You've come a long way. Don't give up now.",
+  "sosPhoneFail": "Couldn't open the phone",
+  "sosOvercameSnack": "Well done! Another craving behind you.",
+  "sosTitle": "The craving will pass",
+  "sosTimeDone": "Five minutes passed",
+  "sosTimeLeft": "Remaining",
+  "sosWeakened": "The craving should fade. You did it.",
+  "sosLasts": "A craving usually lasts 3–5 minutes. Just ride it out.",
+  "sosInhale": "Inhale…",
+  "sosExhale": "Exhale…",
+  "sosDistract": "What to do instead",
+  "sosWhatTriggered": "WHAT TRIGGERED IT?",
+  "sosWhatHelped": "WHAT HELPED?",
+  "sosCallFriend": "Call a friend",
+  "sosCallName": "Call: {name}",
+  "@sosCallName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sosOvercame": "I made it",
+  "sosSmokedAnyway": "I smoked anyway",
+  "coWater": "Water",
+  "coWalk": "Walk",
+  "coBreath": "Breathing",
+  "coGum": "Gum",
+  "coCall": "Called a friend",
+  "coSquats": "Squats",
+  "coWash": "Washing face",
+  "setTitle": "Settings",
+  "setByPlan": "By plan",
+  "setReminders": "Reminders",
+  "setRemindersSub": "Morning motivation, evening check-in and a warning before risky times",
+  "setNoPermission": "No notification permission. Allow it in system settings.",
+  "setPlan": "Plan",
+  "setStartDate": "Start date",
+  "setMode": "Method",
+  "setLimit": "Daily limit",
+  "setLimitPlan": "Currently by plan",
+  "setLimitCustom": "Set by you",
+  "setCurrency": "Currency",
+  "setCurrencyNone": "Not set",
+  "setCommunity": "Community and AI",
+  "setServerFooter": "The server is needed for the feed and close ones. Connection is anonymous: the app gets a random nickname.",
+  "setServer": "Server",
+  "setConnectedAs": "Connected as {nick}",
+  "@setConnectedAs": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "setNotConnected": "Not connected",
+  "setDisconnect": "Disconnect and delete my data",
+  "setDisconnectSub": "Posts, links and summary will be deleted from the server",
+  "setDisconnectQ": "Disconnect the server?",
+  "setDisconnectMsg": "Your data on the server will be deleted.",
+  "setSubscription": "Subscription",
+  "setSubActive": "Active",
+  "setSubFeatures": "Weekly summary, widgets",
+  "setData": "Data",
+  "setReset": "Start over",
+  "setResetSub": "Deletes your profile, diary and slips",
+  "setResetQ": "Start over?",
+  "setResetMsg": "All data will be deleted.",
+  "setFriend": "Friend to call in SOS",
+  "setFriendNone": "Not set",
+  "setRemoveContact": "Remove contact",
+  "curTitle": "Currency",
+  "curCustom": "Your currency",
+  "friendTitle": "Who to call in a hard moment?",
+  "friendName": "Name",
+  "friendPhone": "Phone",
+  "friendBadPhone": "Enter a valid number",
+  "relMsg": "It's part of the journey. You're {days} days into the program and saved {money}. Keep going!",
+  "@relMsg": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "money": {
+        "type": "String"
+      }
+    }
+  },
+  "relTitle": "It happens. It's not the end",
+  "relBody": "A slip doesn't reset your progress. Your days, money and achievements stay with you. What matters is understanding what went wrong and moving on.",
+  "relHowMany": "How many cigarettes did you smoke?",
+  "relTrigger": "What triggered it?",
+  "relSave": "Log it and continue",
+  "goalNew": "New goal",
+  "goalSheetSub": "What do you want to spend the saved money on?",
+  "goalName": "Name",
+  "goalNameHint": "For example, sneakers",
+  "goalAmount": "Amount",
+  "goalAmountCur": "Amount, {cur}",
+  "@goalAmountCur": {
+    "placeholders": {
+      "cur": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDelete": "Delete goal",
+  "diaryTitle": "Diary",
+  "diaryAdd": "Add entry",
+  "diaryEntries": "Entries · {n}",
+  "@diaryEntries": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryNoTrigger": "No trigger",
+  "diaryStrength": " · strength {n}/5",
+  "@diaryStrength": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diaryHelped": " · helped: {what}",
+  "@diaryHelped": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryEmptyTitle": "Nothing here yet",
+  "diaryEmptyBody": "No entries yet. Note the moments when you crave a cigarette and the app will find your triggers.",
+  "diaryNeedMore": "Add a couple more entries and your patterns will appear here.",
+  "diaryMostOften": "Cravings are strongest with: {trigger}.",
+  "@diaryMostOften": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryPeak": "Craving peak is around {hour}:00. We'll send a reminder then.",
+  "@diaryPeak": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryPatterns": "Your patterns",
+  "diaryNewEntry": "New entry",
+  "diaryIntensity": "CRAVING STRENGTH",
+  "diaryNote": "Note",
+  "riskTitle": "Risky time ahead",
+  "riskUsually": "You usually crave a cigarette around this time.",
+  "riskUsuallyTrigger": "You usually crave a cigarette around this time ({trigger}).",
+  "@riskUsuallyTrigger": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "riskHelped": "Last time this helped: {what}.",
+  "@riskHelped": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "riskPlan": "Get a plan ready.",
+  "healthTitle": "Health",
+  "healthTabTimeline": "Timeline",
+  "healthTabAchievements": "Achievements",
+  "healthTabMetrics": "Metrics",
+  "healthTimelineLater": "The timeline starts when you fully quit.",
+  "healthUnlocked": "Unlocked {n} of {total}",
+  "@healthUnlocked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hm1t": "20 minutes",
+  "hm1d": "Heart rate and blood pressure return to normal.",
+  "hm2t": "8 hours",
+  "hm2d": "Carbon monoxide in your blood drops and oxygen levels rise.",
+  "hm3t": "24 hours",
+  "hm3d": "The risk of a heart attack starts to fall.",
+  "hm4t": "48 hours",
+  "hm4d": "Smell and taste noticeably improve, nicotine leaves your body.",
+  "hm5t": "72 hours",
+  "hm5d": "Breathing gets easier as your bronchi relax.",
+  "hm6t": "2 weeks",
+  "hm6d": "Circulation improves, walking and exercise get easier.",
+  "hm7t": "1 month",
+  "hm7d": "Coughing and shortness of breath ease, your lungs begin to clear.",
+  "hm8t": "3 months",
+  "hm8d": "Lung function noticeably improves.",
+  "hm9t": "1 year",
+  "hm9d": "The risk of coronary heart disease is half that of a smoker.",
+  "hdPlusTitle": "Health metrics in NoSmoke+",
+  "hdPlusBody": "See how your resting heart rate and activity changed after quitting.",
+  "learnMore": "Learn more",
+  "hdRealTitle": "We'll show real progress",
+  "hdRealBody": "Connect Apple Health or Health Connect: we only read resting heart rate and steps and compare the period before quitting with the last two weeks. Data stays on your device.",
+  "hdDenied": "Access not granted. Allow reading in your health settings.",
+  "hdUnavailable": "Health data isn't available on this device.",
+  "hdConnect": "Connect health data",
+  "hdTooLittle": "Not enough data yet. We need at least 3 days of heart rate or steps after quitting.",
+  "hdLast2Weeks": "Last 2 weeks",
+  "hdFooter": "Compared with the two weeks before quitting. This is not a medical assessment.",
+  "hdRestingHr": "Resting heart rate",
+  "hdBpm": "bpm",
+  "hdSteps": "Steps per day",
+  "hdDelta": "{sign}{value}{unit} vs. before quitting",
+  "@hdDelta": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "achSeed": "Seed",
+  "achSprout": "Sprout",
+  "achShoot": "Shoot",
+  "achBud": "Bud",
+  "achBloom": "Bloom",
+  "achTree": "Strong tree",
+  "achCrown": "Golden crown",
+  "achBreath": "First breath",
+  "achAir": "Clean air",
+  "achLungs": "Full lungs",
+  "achDaysTitle": "{n, plural, one{{n} day} other{{n} days}}",
+  "@achDaysTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achDaysDesc": "{n, plural, one{{n} day} other{{n} days}} smoke-free",
+  "@achDaysDesc": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achCigsTitle": "{n} cigarettes",
+  "@achCigsTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achCigsDesc": "{n} cigarettes not smoked",
+  "@achCigsDesc": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achPillDays": "{n, plural, one{{n} DAY} other{{n} DAYS}}",
+  "@achPillDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achPillCigs": "{n} PCS",
+  "@achPillCigs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "achProgDays": "{cur} of {val} days",
+  "@achProgDays": {
+    "placeholders": {
+      "cur": {
+        "type": "int"
+      },
+      "val": {
+        "type": "int"
+      }
+    }
+  },
+  "achProgCigs": "{cur} of {val} cigarettes",
+  "@achProgCigs": {
+    "placeholders": {
+      "cur": {
+        "type": "int"
+      },
+      "val": {
+        "type": "int"
+      }
+    }
+  },
+  "achNew": "NEW ACHIEVEMENT",
+  "achGreat": "Great!",
+  "wd1": "Monday",
+  "wd2": "Tuesday",
+  "wd3": "Wednesday",
+  "wd4": "Thursday",
+  "wd5": "Friday",
+  "wd6": "Saturday",
+  "wd7": "Sunday",
+  "weekLetters": "MTWTFSS",
+  "wrAdviceRelapse": "A slip this week is not a failure. Write down what triggered it and prepare a replacement for that moment.",
+  "wrAdviceNoHelper": "Think of something to replace that moment.",
+  "wrAdviceHelper": "What helped in such moments: {what}.",
+  "@wrAdviceHelper": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "wrAdviceTrigger": "Your main trigger this week is {trigger}. {helper}",
+  "@wrAdviceTrigger": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      },
+      "helper": {
+        "type": "String"
+      }
+    }
+  },
+  "wrAdviceCalm": "A calm week. Keep it up. If the craving returns, note it in the diary.",
+  "wrAdviceTrack": "Note what triggers your cravings: in a couple of weeks the app will show your patterns.",
+  "wrShareTitle": "My smoke-free week:",
+  "wrShareClean": "Days without slips: {n} of {total}",
+  "@wrShareClean": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wrShareAvoided": "Not smoked: {n}",
+  "@wrShareAvoided": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wrShareSaved": "Saved: {amount}",
+  "@wrShareSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wrShareCravings": "Cravings overcome: {n} of {total}",
+  "@wrShareCravings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wrTitle": "Weekly summary",
+  "wrOf": " of {n}",
+  "@wrOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wrCleanDays": "DAYS WITHOUT SLIPS",
+  "wrAvoided": "Not smoked",
+  "wrSaved": "Saved",
+  "wrCravings": "Cravings overcome",
+  "wrOfPair": "{n} of {total}",
+  "@wrOfPair": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "wrRelapses": "Slips",
+  "wrHardestDay": "Hardest day",
+  "wrTopTrigger": "Main trigger",
+  "wrTopHelper": "What helped most",
+  "wrNextWeek": "For next week",
+  "wrShareBtn": "Share summary",
+  "chUnitDays": "days",
+  "chUnitTimes": "times",
+  "ch1t": "A week without slips",
+  "ch1d": "7 days in a row without slips",
+  "ch2t": "Two weeks without slips",
+  "ch2d": "14 days in a row without slips",
+  "ch3t": "A month without slips",
+  "ch3d": "30 days in a row without slips",
+  "ch4t": "10 cravings beaten",
+  "ch4d": "Log 10 times in the diary that you made it",
+  "ch5t": "30 cravings beaten",
+  "ch5d": "Log 30 times in the diary that you made it",
+  "chHeader": "Challenges",
+  "chDone": "Completed!",
+  "chProgress": "{n} of {goal} {unit}",
+  "@chProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "chAccept": "Accept challenge",
+  "chRestart": "Start over",
+  "chLeave": "Leave",
+  "remMorningTitle": "Good morning!",
+  "remMorningBody": "Another smoke-free day. You've got this.",
+  "remMorningWhy": "Your reason: {why}. You'll make it today.",
+  "@remMorningWhy": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "remEveningTitle": "How was your day?",
+  "remEveningBody": "Note whether you had a craving. It takes half a minute.",
+  "remWeeklyTitle": "Your weekly summary is ready",
+  "remWeeklyBody": "See how your week went: wins, triggers and savings.",
+  "notifChannel": "Daily support",
+  "notifChannelDesc": "Reminders and support in hard moments",
+  "mt1t": "Stress is the main risk",
+  "mt1b": "After 3 months, slips most often happen because of stress. Have 2–3 safe ways to unwind: a walk, breathing, a call.",
+  "mt2t": "Not \"just one for the taste\"",
+  "mt2b": "One cigarette almost always brings the habit back. The decision \"I don't smoke\" is easier than \"how much is too much\".",
+  "mt3t": "Keep health milestones in sight",
+  "mt3b": "Open the Health section once a week: visible progress sustains motivation better than willpower.",
+  "mt4t": "Keep moving",
+  "mt4b": "Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.",
+  "pfWeekly": "Weekly summary",
+  "pfWidgets": "Widgets",
+  "pfHealth": "Health metrics",
+  "pwTitle": "More support when you need it",
+  "pwFreeForever": "SOS, the counter, the diary and reminders stay free forever.",
+  "pwFeatureIncluded": "\"{feature}\" is part of the subscription. SOS, the counter, the diary and reminders stay free.",
+  "@pwFeatureIncluded": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "pwIncluded": "What's included",
+  "pwStoreDown": "The store is unavailable right now. Try again later.",
+  "pwRestore": "Restore purchases",
+  "wgSoon": "Starting soon",
+  "wgSaved": "Saved: {amount}",
+  "@wgSaved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wgDays": "Days in the program: {n}",
+  "@wgDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cmAsk": "Ask for support",
+  "cmAskBody": "Share your progress with friends and family. Their support helps you stay on track.",
+  "cmShareProgress": "Share my progress",
+  "cmTips": "Tips",
+  "cmLovedTitle": "Close ones",
+  "cmLovedBody": "Invite someone close: they'll see your smoke-free days and can send encouragement. Or become a supporter for a friend. This needs a server.",
+  "cmSosAt": "{nick} pressed SOS {when}",
+  "@cmSosAt": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "cmSosBody": "A good time to send a few warm words.",
+  "cmMyLoved": "My close ones",
+  "cmPrivacy": "Close ones only see smoke-free days and days in the program. Money, slips and the diary are not shared.",
+  "cmNoOne": "No one yet. Invite someone with a code.",
+  "cmSince": "Since {date}",
+  "@cmSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cmDisconnect": "Disconnect {nick}",
+  "@cmDisconnect": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "cmInvite": "Invite someone close",
+  "cmISupport": "I support",
+  "cmFriendStats": "{free} smoke-free · {prog} in the program",
+  "@cmFriendStats": {
+    "placeholders": {
+      "free": {
+        "type": "String"
+      },
+      "prog": {
+        "type": "String"
+      }
+    }
+  },
+  "cmCheer": "Cheer on",
+  "cmEnterCode": "Enter a friend's code",
+  "cmInviteCode": "Invite code",
+  "cmInviteCodeSub": "Valid for 7 days and works for one person.",
+  "cmSendCode": "Send code",
+  "cmInviteText": "I'm quitting smoking and asking you to support me. Install NoSmoke, open \"Community → Support → Enter a friend's code\" and enter the code: {code}",
+  "@cmInviteText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cmNowSupporting": "You're now supporting: {nick}",
+  "@cmNowSupporting": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "cmFriendCode": "Friend's code",
+  "cmFriendCodeSub": "Enter the 6 characters from the invitation.",
+  "cmConnect": "Connect",
+  "cmSent": "Message sent",
+  "cmCheerTitle": "Cheer on: {nick}",
+  "@cmCheerTitle": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "cmDaysFree": "{n} smoke-free",
+  "@cmDaysFree": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "cmOrWrite": "OR WRITE YOUR OWN",
+  "cmSend": "Send",
+  "cmFeedTitle": "Community feed",
+  "cmFeedBody": "People here share wins anonymously and support each other. The feed works through a server: connect it and it will appear.",
+  "cmYouAre": "You: {nick}",
+  "@cmYouAre": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "cmWrite": "Write",
+  "cmRules": "Anonymous. No links or insults. Violations can be hidden with a report.",
+  "retry2": "Try again",
+  "cmQuiet": "Quiet so far. Be the first: share how your day is going.",
+  "cmFeed": "Feed",
+  "cmPostActions": "Post actions",
+  "cmReport": "Report",
+  "cmNewPost": "New post",
+  "cmNewPostSub": "Everyone will see it. Don't write personal data.",
+  "cmPostHint": "How is your smoke-free day going?",
+  "cmPublish": "Publish",
+  "cmComments": "Comments",
+  "cmNoComments": "No comments yet.",
+  "cmCommentHint": "Write a kind word",
+  "cmTitle": "Community",
+  "cmTabChallenges": "Challenges",
+  "cmTabFeed": "Feed",
+  "cmTabSupport": "Support",
+  "cmConnectServer": "Connect server",
+  "tip1t": "Cravings pass on their own",
+  "tip1b": "A sharp craving lasts 3–5 minutes. Wait it out: drink water, breathe, keep your hands busy. The SOS button on the home screen will help.",
+  "tip2t": "Tell the people close to you",
+  "tip2b": "People who share their plan with friends or family are more likely to see it through. Share your progress and ask for support.",
+  "tip3t": "Know your triggers",
+  "tip3b": "Coffee, stress, alcohol, smoke breaks with company. Keep the diary and the app will show when risky times are coming.",
+  "tip4t": "Replace the ritual",
+  "tip4b": "The habit lives on ritual. Where you'd smoke, do something else: a walk, tea, a few breaths by the window.",
+  "tip5t": "A slip is not a failure",
+  "tip5b": "Most people don't quit on the first try. Log the slip, understand the cause and keep going. Your progress is not reset.",
+  "tip6t": "Talk to a doctor",
+  "tip6b": "Nicotine replacement therapy and a doctor's advice noticeably improve your chances, especially after many years of smoking.",
+  "shSoon": "I've decided to quit smoking and I'm starting soon. Support me!",
+  "shDays": "I haven't smoked for {n, plural, one{{n} day} other{{n} days}}!",
+  "@shDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shOnWay": "I'm quitting smoking and I'm already {n, plural, one{{n} day} other{{n} days}} into the journey!",
+  "@shOnWay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shStats": "Cigarettes not smoked: {n}, saved: {amount}.",
+  "@shStats": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shAsk": "Support me, it matters to me.",
+  "anon": "Anonymous",
+  "cheer1": "You're doing great!",
+  "cheer2": "I believe in you",
+  "cheer3": "I'm proud of you",
+  "cheer4": "Hang in there, the craving will pass",
+  "cheer5": "Call me if it's hard",
+  "errInvalidCode": "Code not found or already used.",
+  "errExpired": "The code has expired. Ask for a new one.",
+  "errOwnCode": "That's your own code.",
+  "errAlreadyLinked": "You're already connected.",
+  "errTooManySupporters": "This person already has the maximum number of supporters.",
+  "errRateLimited": "Too often. Wait a moment.",
+  "errNetwork": "No connection to the server.",
+  "errGeneric": "Something went wrong. Try again.",
+  "errEmpty": "Write at least a few words.",
+  "errTooLong": "Too long, shorten the text.",
+  "errLinks": "Links are not allowed in messages.",
+  "errInappropriate": "The message breaks community rules.",
+  "srvBadUrl": "Invalid server address.",
+  "srvNetwork": "Couldn't reach the server.",
+  "srvError": "The server returned an error.",
+  "srvTitle": "Community server",
+  "srvBody": "Needed for the feed and close ones. The connection is anonymous.",
+  "srvHint": "https://server-address",
+  "srvConnect": "Connect",
+  "shCardTitle": "Your progress",
+  "shCardSend": "Share",
+  "shCardCaption": "Every smoke-free day counts. #NoSmoke",
+  "shCardRow": "Share a progress card",
+  "shCardRowSub": "A picture for your story or chat",
+  "setPrivacy": "Privacy",
+  "setAnalytics": "Anonymous usage statistics",
+  "setAnalyticsSub": "Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data."
+}

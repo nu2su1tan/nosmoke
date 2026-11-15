@@ -1,3 +1,6 @@
+import 'package:nosmoke/l10n/app_localizations_en.dart';
+import 'package:nosmoke/l10n/app_localizations_ru.dart';
+import 'package:nosmoke/l10n/tr.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -170,6 +173,15 @@ void main() {
 
   _progressBarTests();
 
+  test('english plurals', () {
+    setCurrentL10n(AppL10nEn());
+    addTearDown(() => setCurrentL10n(AppL10nRu()));
+    expect(daysWord(1), 'day');
+    expect(daysWord(2), 'days');
+    expect(tr.cigsUnit(1), 'cigarette');
+    expect(tr.cigsUnit(0), 'cigarettes');
+  });
+
   test('russian plurals', () {
     expect(daysWord(1), 'день');
     expect(daysWord(2), 'дня');
@@ -177,7 +189,7 @@ void main() {
     expect(daysWord(11), 'дней');
     expect(daysWord(21), 'день');
     expect(daysWord(112), 'дней');
-    expect(pluralRu(0, 'сигарета', 'сигареты', 'сигарет'), 'сигарет');
+    expect(tr.cigsUnit(0), 'сигарет');
   });
 }
 

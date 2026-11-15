@@ -13,6 +13,7 @@ import '../../../core/utils/formatters.dart';
 import '../../profile/domain/profile.dart';
 import '../domain/craving_entry.dart';
 import 'diary_controller.dart';
+import '../../../l10n/tr.dart';
 
 class DiaryScreen extends StatelessWidget {
   const DiaryScreen({super.key, required this.diary});
@@ -23,9 +24,9 @@ class DiaryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return LargeTitlePage(
-      title: 'Дневник',
+      title: tr.diaryTitle,
       trailing: Tooltip(
-        message: 'Добавить запись',
+        message: tr.diaryAdd,
         child: CupertinoButton(
           padding: EdgeInsets.zero,
           minimumSize: Size.zero,
@@ -44,7 +45,7 @@ class DiaryScreen extends StatelessWidget {
                 children: [
                   _Insights(diary: diary),
                   AppSection(
-                    header: 'Записи · ${entries.length}',
+                    header: tr.diaryEntries(entries.length),
                     children: [
                       for (final e in entries)
                         Dismissible(
@@ -66,11 +67,11 @@ class DiaryScreen extends StatelessWidget {
                               leading: StatusDot(
                                 color: e.overcame ? c.positive : c.accent,
                               ),
-                              title: e.trigger?.label ?? 'Без триггера',
+                              title: e.trigger?.label ?? tr.diaryNoTrigger,
                               subtitle:
                                   '${formatDate(e.at)} ${two(e.at.hour)}:${two(e.at.minute)}'
-                                  ' · сила ${e.intensity}/5'
-                                  '${e.helped.isEmpty ? '' : ' · помогло: ${e.helped.toLowerCase()}'}'
+                                  '${tr.diaryStrength(e.intensity)}'
+                                  '${e.helped.isEmpty ? '' : tr.diaryHelped(copingLabel(e.helped).toLowerCase())}'
                                   '${e.note.isEmpty ? '' : '\n${e.note}'}',
                             ),
                           ),
@@ -106,13 +107,9 @@ class _Empty extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Пока пусто', style: t.headline),
+          Text(tr.diaryEmptyTitle, style: t.headline),
           const SizedBox(height: 8),
-          Text(
-            'Записей пока нет. Отмечай моменты, когда тянет курить, и '
-            'приложение найдёт твои триггеры.',
-            style: t.callout,
-          ),
+          Text(tr.diaryEmptyBody, style: t.callout),
         ],
       ),
     );
@@ -130,19 +127,18 @@ class _Insights extends StatelessWidget {
     final i = diary.insights;
     final String text;
     if (i.topTrigger == null && i.peakHour == null) {
-      text = 'Добавь ещё пару записей, и здесь появятся твои закономерности.';
+      text = tr.diaryNeedMore;
     } else {
       final parts = <String>[
         if (i.topTrigger != null)
-          'Чаще всего тянет: ${i.topTrigger!.label.toLowerCase()}.',
-        if (i.peakHour != null)
-          'Пик тяги около ${two(i.peakHour!)}:00. В это время пришлём напоминание.',
+          tr.diaryMostOften(i.topTrigger!.label.toLowerCase()),
+        if (i.peakHour != null) tr.diaryPeak(two(i.peakHour!)),
       ];
       text = parts.join('\n');
     }
     return AppSection(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-      header: 'Твои закономерности',
+      header: tr.diaryPatterns,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -182,9 +178,9 @@ class _EntrySheetState extends State<_EntrySheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SheetTitle('Новая запись'),
+          SheetTitle(tr.diaryNewEntry),
           const SizedBox(height: 8),
-          Text('ЧТО ВЫЗВАЛО ТЯГУ?', style: t.label),
+          Text(tr.sosWhatTriggered, style: t.label),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -202,7 +198,7 @@ class _EntrySheetState extends State<_EntrySheet> {
           const SizedBox(height: 24),
           Row(
             children: [
-              Text('СИЛА ТЯГИ', style: t.label),
+              Text(tr.diaryIntensity, style: t.label),
               const Spacer(),
               Text('${_intensity.round()}/5', style: t.bodyStrong),
             ],
@@ -220,7 +216,7 @@ class _EntrySheetState extends State<_EntrySheet> {
           ),
           Row(
             children: [
-              Expanded(child: Text('Справился(ась)', style: t.body)),
+              Expanded(child: Text(tr.sosOvercame, style: t.body)),
               CupertinoSwitch(
                 value: _overcame,
                 activeTrackColor: c.positive,
@@ -230,7 +226,7 @@ class _EntrySheetState extends State<_EntrySheet> {
           ),
           if (_overcame) ...[
             const SizedBox(height: 16),
-            Text('ЧТО ПОМОГЛО?', style: t.label),
+            Text(tr.sosWhatHelped, style: t.label),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -238,7 +234,7 @@ class _EntrySheetState extends State<_EntrySheet> {
               children: [
                 for (final a in copingActions)
                   AppChip(
-                    label: a,
+                    label: copingLabel(a),
                     selected: _helped == a,
                     onTap: () =>
                         setState(() => _helped = _helped == a ? '' : a),
@@ -249,12 +245,12 @@ class _EntrySheetState extends State<_EntrySheet> {
           const SizedBox(height: 16),
           AppTextField(
             controller: _note,
-            label: 'Заметка',
-            placeholder: 'Необязательно',
+            label: tr.diaryNote,
+            placeholder: tr.onbOptional,
           ),
           const SizedBox(height: 24),
           AppButton(
-            label: 'Сохранить',
+            label: tr.save,
             onPressed: () => Navigator.pop(
               context,
               CravingEntry(

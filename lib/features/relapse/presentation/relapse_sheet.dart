@@ -10,6 +10,7 @@ import '../../profile/domain/profile.dart';
 import '../../progress/domain/progress.dart';
 import '../domain/relapse.dart';
 import 'relapse_controller.dart';
+import '../../../l10n/tr.dart';
 
 /// Мягкий сценарий срыва: без стыда, прогресс не обнуляется.
 Future<void> showRelapseSheet(
@@ -27,10 +28,7 @@ Future<void> showRelapseSheet(
   final s = computeProgress(profile, relapses.items, DateTime.now());
   messenger.showSnackBar(
     SnackBar(
-      content: Text(
-        'Это часть пути. Ты уже ${s.daysInProgram} дн. в программе, '
-        'сэкономлено ${profile.money(s.moneySaved)}. Продолжаем!',
-      ),
+      content: Text(tr.relMsg(s.daysInProgram, profile.money(s.moneySaved))),
     ),
   );
 }
@@ -61,18 +59,13 @@ class _RelapseSheetState extends State<_RelapseSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 20),
-          Text('Бывает. Это не конец', style: t.title.copyWith(fontSize: 28)),
+          Text(tr.relTitle, style: t.title.copyWith(fontSize: 28)),
           const SizedBox(height: 12),
-          Text(
-            'Срыв не обнуляет твой прогресс. Дни в программе, деньги и '
-            'достижения остаются с тобой. Важно понять, что пошло не так, '
-            'и продолжить.',
-            style: t.callout,
-          ),
+          Text(tr.relBody, style: t.callout),
           const SizedBox(height: 24),
           Row(
             children: [
-              Expanded(child: Text('Сколько сигарет выкурено?', style: t.body)),
+              Expanded(child: Text(tr.relHowMany, style: t.body)),
               _RoundIconButton(
                 icon: CupertinoIcons.minus,
                 onPressed: _count > 1 ? () => setState(() => _count--) : null,
@@ -94,13 +87,13 @@ class _RelapseSheetState extends State<_RelapseSheet> {
           const SizedBox(height: 20),
           AppTextField(
             controller: _note,
-            label: 'Что спровоцировало?',
-            placeholder: 'Необязательно',
+            label: tr.relTrigger,
+            placeholder: tr.onbOptional,
             maxLines: 2,
           ),
           const SizedBox(height: 24),
           AppButton(
-            label: 'Записать и продолжить',
+            label: tr.relSave,
             onPressed: () => Navigator.pop(
               context,
               Relapse(

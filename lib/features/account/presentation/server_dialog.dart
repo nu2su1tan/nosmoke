@@ -3,11 +3,12 @@ import 'package:flutter/cupertino.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_type.dart';
 import 'account_controller.dart';
+import '../../../l10n/tr.dart';
 
 String connectErrorText(ConnectError e) => switch (e) {
-  ConnectError.invalidUrl => 'Неверный адрес сервера.',
-  ConnectError.network => 'Не удалось связаться с сервером.',
-  ConnectError.server => 'Сервер ответил ошибкой.',
+  ConnectError.invalidUrl => tr.srvBadUrl,
+  ConnectError.network => tr.srvNetwork,
+  ConnectError.server => tr.srvError,
 };
 
 /// Диалог подключения к серверу сообщества. Возвращает true при успехе.
@@ -66,19 +67,17 @@ class _ServerDialogState extends State<_ServerDialog> {
     final c = context.colors;
     final t = context.type;
     return CupertinoAlertDialog(
-      title: const Text('Сервер сообщества'),
+      title: Text(tr.srvTitle),
       content: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: Column(
           children: [
-            const Text(
-              'Нужен для ленты, близких и ИИ-коуча. Подключение анонимное.',
-            ),
+            Text(tr.srvBody),
             const SizedBox(height: 12),
             CupertinoTextField(
               key: const Key('server-url'),
               controller: _url,
-              placeholder: 'https://адрес-сервера',
+              placeholder: tr.srvHint,
               keyboardType: TextInputType.url,
               autocorrect: false,
             ),
@@ -96,12 +95,12 @@ class _ServerDialogState extends State<_ServerDialog> {
       actions: [
         CupertinoDialogAction(
           onPressed: _busy ? null : () => Navigator.pop(context, false),
-          child: const Text('Отмена'),
+          child: Text(tr.cancel),
         ),
         CupertinoDialogAction(
           isDefaultAction: true,
           onPressed: _busy ? null : _connect,
-          child: const Text('Подключить'),
+          child: Text(tr.srvConnect),
         ),
       ],
     );

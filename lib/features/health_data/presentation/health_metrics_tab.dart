@@ -9,6 +9,7 @@ import '../../../core/ui/app_type.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
 import '../data/health_source.dart';
+import '../../../l10n/tr.dart';
 
 /// Вкладка «Показатели»: реальные изменения пульса покоя и активности.
 class HealthMetricsTab extends StatelessWidget {
@@ -28,16 +29,15 @@ class HealthMetricsTab extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AppBanner(
+              AppBanner(
                 padding: EdgeInsets.fromLTRB(20, 24, 20, 0),
-                title: 'Показатели здоровья в NoSmoke+',
-                body:
-                    'Смотри, как менялся твой пульс покоя и активность после отказа от курения.',
+                title: tr.hdPlusTitle,
+                body: tr.hdPlusBody,
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                 child: AppButton(
-                  label: 'Подробнее',
+                  label: tr.learnMore,
                   style: AppButtonStyle.outlined,
                   compact: true,
                   expand: false,
@@ -57,32 +57,27 @@ class HealthMetricsTab extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Покажем реальный прогресс', style: t.headline),
+                Text(tr.hdRealTitle, style: t.headline),
                 const SizedBox(height: 8),
-                Text(
-                  'Подключи Apple Health или Health Connect: мы только читаем '
-                  'пульс покоя и шаги и сравниваем период до отказа с последними '
-                  'двумя неделями. Данные остаются на устройстве.',
-                  style: t.callout,
-                ),
+                Text(tr.hdRealBody, style: t.callout),
                 if (h.access == HealthAccess.denied) ...[
                   const SizedBox(height: 12),
                   Text(
-                    'Доступ не выдан. Разреши чтение в настройках здоровья.',
+                    tr.hdDenied,
                     style: t.caption.copyWith(color: context.colors.accent),
                   ),
                 ],
                 if (h.access == HealthAccess.unavailable) ...[
                   const SizedBox(height: 12),
                   Text(
-                    'На этом устройстве данные о здоровье недоступны.',
+                    tr.hdUnavailable,
                     style: t.caption.copyWith(color: context.colors.accent),
                   ),
                 ],
                 const SizedBox(height: 16),
                 AppButton(
                   key: const Key('health-connect'),
-                  label: 'Подключить здоровье',
+                  label: tr.hdConnect,
                   icon: CupertinoIcons.heart_fill,
                   onPressed: () => h.connect(s.profile.quitDate),
                 ),
@@ -96,36 +91,31 @@ class HealthMetricsTab extends StatelessWidget {
             child: Center(child: CupertinoActivityIndicator()),
           );
         }
-        final tr = h.trend;
-        if (tr.isEmpty) {
+        final hd = h.trend;
+        if (hd.isEmpty) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-            child: Text(
-              'Пока мало данных. Нужно хотя бы 3 дня с пульсом или шагами '
-              'после отказа от курения.',
-              style: t.callout,
-            ),
+            child: Text(tr.hdTooLittle, style: t.callout),
           );
         }
         return AppSection(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          header: 'За последние 2 недели',
-          footer:
-              'Сравнение с двумя неделями до отказа. Это не медицинская оценка.',
+          header: tr.hdLast2Weeks,
+          footer: tr.hdFooter,
           children: [
-            if (tr.hasHeartRate)
+            if (hd.hasHeartRate)
               _Metric(
-                title: 'Пульс покоя',
-                value: '${tr.restingHrAfter!.round()} уд/мин',
-                delta: tr.heartRateDelta,
-                unit: 'уд/мин',
+                title: tr.hdRestingHr,
+                value: '${hd.restingHrAfter!.round()} ${tr.hdBpm}',
+                delta: hd.heartRateDelta,
+                unit: tr.hdBpm,
                 lowerIsBetter: true,
               ),
-            if (tr.hasSteps)
+            if (hd.hasSteps)
               _Metric(
-                title: 'Шагов в день',
-                value: '${tr.stepsAfter!.round()}',
-                delta: tr.stepsDelta,
+                title: tr.hdSteps,
+                value: '${hd.stepsAfter!.round()}',
+                delta: hd.stepsDelta,
                 unit: '',
                 lowerIsBetter: false,
               ),
@@ -168,7 +158,11 @@ class _Metric extends StatelessWidget {
           if (d != null && d.abs() >= 1) ...[
             const SizedBox(height: 6),
             Text(
-              '${d > 0 ? '+' : '−'}${d.abs().round()}${unit.isEmpty ? '' : ' $unit'} к периоду до отказа',
+              tr.hdDelta(
+                d > 0 ? '+' : '−',
+                d.abs().round(),
+                unit.isEmpty ? '' : ' $unit',
+              ),
               style: t.callout.copyWith(
                 color: good == true ? c.ink : c.inkSecondary,
                 fontWeight: FontWeight.w600,

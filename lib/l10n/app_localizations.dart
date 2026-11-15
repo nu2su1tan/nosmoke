@@ -1,0 +1,2992 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_kk.dart';
+import 'app_localizations_ru.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppL10n
+/// returned by `AppL10n.of(context)`.
+///
+/// Applications need to include `AppL10n.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppL10n.localizationsDelegates,
+///   supportedLocales: AppL10n.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppL10n.supportedLocales
+/// property.
+abstract class AppL10n {
+  AppL10n(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppL10n of(BuildContext context) {
+    return Localizations.of<AppL10n>(context, AppL10n)!;
+  }
+
+  static const LocalizationsDelegate<AppL10n> delegate = _AppL10nDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('kk'),
+    Locale('ru'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NoSmoke'**
+  String get appTitle;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get tabDiary;
+
+  /// No description provided for @tabHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get tabHealth;
+
+  /// No description provided for @tabCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get tabCommunity;
+
+  /// No description provided for @tabChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get tabChallenges;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
+  /// No description provided for @startupFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load\nyour data'**
+  String get startupFailedTitle;
+
+  /// No description provided for @startupFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is not lost.'**
+  String get startupFailedBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @onbWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already taken the first step'**
+  String get onbWelcomeTitle;
+
+  /// No description provided for @onbWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions and we\'ll build a plan just for you. It takes a couple of minutes.'**
+  String get onbWelcomeBody;
+
+  /// No description provided for @onbStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onbStart;
+
+  /// No description provided for @onbReady.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m ready'**
+  String get onbReady;
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbCigsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many cigarettes do you smoke a day?'**
+  String get onbCigsTitle;
+
+  /// No description provided for @onbPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'per day'**
+  String get onbPerDay;
+
+  /// No description provided for @onbPriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much does a pack cost?'**
+  String get onbPriceTitle;
+
+  /// No description provided for @onbPriceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how we calculate how much money you\'ll save.'**
+  String get onbPriceSubtitle;
+
+  /// No description provided for @onbPackPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack price'**
+  String get onbPackPrice;
+
+  /// No description provided for @onbCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENCY'**
+  String get onbCurrencyLabel;
+
+  /// No description provided for @onbOtherCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get onbOtherCurrency;
+
+  /// No description provided for @onbCustomCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Your currency'**
+  String get onbCustomCurrency;
+
+  /// No description provided for @onbCustomCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, CHF'**
+  String get onbCustomCurrencyHint;
+
+  /// No description provided for @onbCigsPerPack.
+  ///
+  /// In en, this message translates to:
+  /// **'cigarettes per pack'**
+  String get onbCigsPerPack;
+
+  /// No description provided for @onbYearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How many years have you smoked?'**
+  String get onbYearsTitle;
+
+  /// No description provided for @onbYears.
+  ///
+  /// In en, this message translates to:
+  /// **'years'**
+  String get onbYears;
+
+  /// No description provided for @onbTriggersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When is the craving strongest?'**
+  String get onbTriggersTitle;
+
+  /// No description provided for @onbTriggersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick everything that applies. You can skip this and add it later.'**
+  String get onbTriggersSubtitle;
+
+  /// No description provided for @onbMotivationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you want to quit?'**
+  String get onbMotivationTitle;
+
+  /// No description provided for @onbMotivationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll show this to you in a hard moment.'**
+  String get onbMotivationSubtitle;
+
+  /// No description provided for @onbOwnWords.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get onbOwnWords;
+
+  /// No description provided for @onbOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get onbOptional;
+
+  /// No description provided for @onbModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will we quit?'**
+  String get onbModeTitle;
+
+  /// No description provided for @onbModeCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold turkey'**
+  String get onbModeCold;
+
+  /// No description provided for @onbModeColdSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No cigarettes at all from the chosen date'**
+  String get onbModeColdSub;
+
+  /// No description provided for @onbModeGradual.
+  ///
+  /// In en, this message translates to:
+  /// **'Gradually'**
+  String get onbModeGradual;
+
+  /// No description provided for @onbModeGradualSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer every week until we reach zero'**
+  String get onbModeGradualSub;
+
+  /// No description provided for @onbStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get onbStartDate;
+
+  /// No description provided for @onbDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get onbDone;
+
+  /// No description provided for @onbSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is ready'**
+  String get onbSummaryTitle;
+
+  /// No description provided for @onbSumStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onbSumStart;
+
+  /// No description provided for @onbSumMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get onbSumMode;
+
+  /// No description provided for @onbSumByWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'By week'**
+  String get onbSumByWeek;
+
+  /// No description provided for @onbSumMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll save in a month'**
+  String get onbSumMonth;
+
+  /// No description provided for @onbSumYear.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll save in a year'**
+  String get onbSumYear;
+
+  /// No description provided for @onbSumReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get onbSumReason;
+
+  /// No description provided for @onbAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get onbAdvice;
+
+  /// No description provided for @onbDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'With this much smoking history, it\'s worth discussing nicotine replacement therapy with a doctor. It improves your chances of success.'**
+  String get onbDoctor;
+
+  /// No description provided for @trigCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get trigCoffee;
+
+  /// No description provided for @trigStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get trigStress;
+
+  /// No description provided for @trigAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get trigAlcohol;
+
+  /// No description provided for @trigAfterMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'After a meal'**
+  String get trigAfterMeal;
+
+  /// No description provided for @trigWorkBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Work break'**
+  String get trigWorkBreak;
+
+  /// No description provided for @trigCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get trigCompany;
+
+  /// No description provided for @trigBoredom.
+  ///
+  /// In en, this message translates to:
+  /// **'Boredom'**
+  String get trigBoredom;
+
+  /// No description provided for @motHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get motHealth;
+
+  /// No description provided for @motFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get motFamily;
+
+  /// No description provided for @motMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get motMoney;
+
+  /// No description provided for @motSport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get motSport;
+
+  /// No description provided for @motPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy'**
+  String get motPregnancy;
+
+  /// No description provided for @motFreedom.
+  ///
+  /// In en, this message translates to:
+  /// **'Freedom from addiction'**
+  String get motFreedom;
+
+  /// No description provided for @helperLink.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to help someone quit'**
+  String get helperLink;
+
+  /// No description provided for @helperTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help someone quit'**
+  String get helperTitle;
+
+  /// No description provided for @helperIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressure and guilt rarely work. Facts, patience and your support do. Start with the numbers: they\'re the easiest thing to talk about calmly.'**
+  String get helperIntro;
+
+  /// No description provided for @helperCalcHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'What the cigarettes cost them'**
+  String get helperCalcHeader;
+
+  /// No description provided for @helperCigsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes per day'**
+  String get helperCigsPerDay;
+
+  /// No description provided for @helperPackPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack price'**
+  String get helperPackPrice;
+
+  /// No description provided for @helperPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Per month'**
+  String get helperPerMonth;
+
+  /// No description provided for @helperPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Per year'**
+  String get helperPerYear;
+
+  /// No description provided for @helperPerTenYears.
+  ///
+  /// In en, this message translates to:
+  /// **'In 10 years'**
+  String get helperPerTenYears;
+
+  /// No description provided for @helperTalkHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'How to talk about it'**
+  String get helperTalkHeader;
+
+  /// No description provided for @helperDo1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask why they smoke and listen without judging.'**
+  String get helperDo1;
+
+  /// No description provided for @helperDo2.
+  ///
+  /// In en, this message translates to:
+  /// **'Say you care about them, not that smoking is bad.'**
+  String get helperDo2;
+
+  /// No description provided for @helperDo3.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer concrete help: walk together, be the person they can call.'**
+  String get helperDo3;
+
+  /// No description provided for @helperDo4.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrate every smoke-free day, however small.'**
+  String get helperDo4;
+
+  /// No description provided for @helperDont1.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t nag, shame or scare. It makes people smoke more.'**
+  String get helperDont1;
+
+  /// No description provided for @helperDont2.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t take a slip as a failure. Most people need several tries.'**
+  String get helperDont2;
+
+  /// No description provided for @helperDont3.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t hide their cigarettes or give ultimatums.'**
+  String get helperDont3;
+
+  /// No description provided for @helperDoHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'What works'**
+  String get helperDoHeader;
+
+  /// No description provided for @helperDontHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'What doesn\'t'**
+  String get helperDontHeader;
+
+  /// No description provided for @helperShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Send them the numbers'**
+  String get helperShare;
+
+  /// No description provided for @helperShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I\'m not judging. I just want you healthy, and I\'ll help however I can. This app helps with quitting: NoSmoke.'**
+  String helperShareText(String perYear, String perTenYears);
+
+  /// No description provided for @helperBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get helperBack;
+
+  /// No description provided for @onbRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get onbRemindersTitle;
+
+  /// No description provided for @onbRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A morning boost, an evening check-in and a heads-up before your hardest hours. People who turn this on stay on track far more often.'**
+  String get onbRemindersBody;
+
+  /// No description provided for @cigsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{cigarette} other{cigarettes}}'**
+  String cigsUnit(int n);
+
+  /// No description provided for @daysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{day} other{days}}'**
+  String daysUnit(int n);
+
+  /// No description provided for @durDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} d {hms}'**
+  String durDays(int d, String hms);
+
+  /// No description provided for @agoJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get agoJustNow;
+
+  /// No description provided for @agoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String agoMinutes(int n);
+
+  /// No description provided for @agoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String agoHours(int n);
+
+  /// No description provided for @agoYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get agoYesterday;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @yourReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get yourReason;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @progToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get progToday;
+
+  /// No description provided for @progMoreMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'And {n} more messages'**
+  String progMoreMessages(int n);
+
+  /// No description provided for @progMessageFromLoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Message from someone close'**
+  String get progMessageFromLoved;
+
+  /// No description provided for @progWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get progWeeklyTitle;
+
+  /// No description provided for @progWeeklySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins, triggers, savings'**
+  String get progWeeklySub;
+
+  /// No description provided for @progRelapseBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'I slipped'**
+  String get progRelapseBtn;
+
+  /// No description provided for @progMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance mode · {title}'**
+  String progMaintenance(String title);
+
+  /// No description provided for @progSmokedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'I smoked one more'**
+  String get progSmokedOne;
+
+  /// No description provided for @goalHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get goalHeader;
+
+  /// No description provided for @goalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get goalSet;
+
+  /// No description provided for @goalSetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you saving for? The money will feel closer'**
+  String get goalSetSub;
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached! {amount} saved.'**
+  String goalReached(String amount);
+
+  /// No description provided for @goalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalProgress(String saved, String target);
+
+  /// No description provided for @goalDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **' · about {n} {unit} left'**
+  String goalDaysLeft(int n, String unit);
+
+  /// No description provided for @sosButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to smoke — help'**
+  String get sosButton;
+
+  /// No description provided for @progBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Until start'**
+  String get progBeforeStart;
+
+  /// No description provided for @progStartOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start: {date}'**
+  String progStartOn(String date);
+
+  /// No description provided for @progSmokeFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoke-free'**
+  String get progSmokeFree;
+
+  /// No description provided for @progDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Program day: {n}'**
+  String progDay(int n);
+
+  /// No description provided for @progRelapses.
+  ///
+  /// In en, this message translates to:
+  /// **' · slips: {n}'**
+  String progRelapses(int n);
+
+  /// No description provided for @progLimitToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s limit'**
+  String get progLimitToday;
+
+  /// No description provided for @progDayQuitOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Program day: {n}. You quit completely on {date}.'**
+  String progDayQuitOn(int n, String date);
+
+  /// No description provided for @dayClean.
+  ///
+  /// In en, this message translates to:
+  /// **'no slips'**
+  String get dayClean;
+
+  /// No description provided for @dayRelapse.
+  ///
+  /// In en, this message translates to:
+  /// **'slip'**
+  String get dayRelapse;
+
+  /// No description provided for @dayNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'before start'**
+  String get dayNotStarted;
+
+  /// No description provided for @durDH.
+  ///
+  /// In en, this message translates to:
+  /// **'{d}d {h}h'**
+  String durDH(int d, int h);
+
+  /// No description provided for @durHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String durHM(int h, int m);
+
+  /// No description provided for @statSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get statSaved;
+
+  /// No description provided for @statAvoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not smoked'**
+  String get statAvoided;
+
+  /// No description provided for @statLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Life regained'**
+  String get statLife;
+
+  /// No description provided for @progAllMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'All health milestones passed'**
+  String get progAllMilestones;
+
+  /// No description provided for @progNextMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone · {title}'**
+  String progNextMilestone(String title);
+
+  /// No description provided for @sosTip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink a glass of cold water in small sips'**
+  String get sosTip1;
+
+  /// No description provided for @sosTip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a walk or do 10 squats'**
+  String get sosTip2;
+
+  /// No description provided for @sosTip3.
+  ///
+  /// In en, this message translates to:
+  /// **'Chew gum or a carrot'**
+  String get sosTip3;
+
+  /// No description provided for @sosTip4.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash your face with cold water'**
+  String get sosTip4;
+
+  /// No description provided for @sosTip5.
+  ///
+  /// In en, this message translates to:
+  /// **'Text a friend or someone close'**
+  String get sosTip5;
+
+  /// No description provided for @sosFallbackWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve come a long way. Don\'t give up now.'**
+  String get sosFallbackWhy;
+
+  /// No description provided for @sosPhoneFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the phone'**
+  String get sosPhoneFail;
+
+  /// No description provided for @sosOvercameSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! Another craving behind you.'**
+  String get sosOvercameSnack;
+
+  /// No description provided for @sosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving will pass'**
+  String get sosTitle;
+
+  /// No description provided for @sosTimeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Five minutes passed'**
+  String get sosTimeDone;
+
+  /// No description provided for @sosTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get sosTimeLeft;
+
+  /// No description provided for @sosWeakened.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving should fade. You did it.'**
+  String get sosWeakened;
+
+  /// No description provided for @sosLasts.
+  ///
+  /// In en, this message translates to:
+  /// **'A craving usually lasts 3–5 minutes. Just ride it out.'**
+  String get sosLasts;
+
+  /// No description provided for @sosInhale.
+  ///
+  /// In en, this message translates to:
+  /// **'Inhale…'**
+  String get sosInhale;
+
+  /// No description provided for @sosExhale.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhale…'**
+  String get sosExhale;
+
+  /// No description provided for @sosDistract.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do instead'**
+  String get sosDistract;
+
+  /// No description provided for @sosWhatTriggered.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT TRIGGERED IT?'**
+  String get sosWhatTriggered;
+
+  /// No description provided for @sosWhatHelped.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT HELPED?'**
+  String get sosWhatHelped;
+
+  /// No description provided for @sosCallFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Call a friend'**
+  String get sosCallFriend;
+
+  /// No description provided for @sosCallName.
+  ///
+  /// In en, this message translates to:
+  /// **'Call: {name}'**
+  String sosCallName(String name);
+
+  /// No description provided for @sosOvercame.
+  ///
+  /// In en, this message translates to:
+  /// **'I made it'**
+  String get sosOvercame;
+
+  /// No description provided for @sosSmokedAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'I smoked anyway'**
+  String get sosSmokedAnyway;
+
+  /// No description provided for @coWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get coWater;
+
+  /// No description provided for @coWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get coWalk;
+
+  /// No description provided for @coBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing'**
+  String get coBreath;
+
+  /// No description provided for @coGum.
+  ///
+  /// In en, this message translates to:
+  /// **'Gum'**
+  String get coGum;
+
+  /// No description provided for @coCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Called a friend'**
+  String get coCall;
+
+  /// No description provided for @coSquats.
+  ///
+  /// In en, this message translates to:
+  /// **'Squats'**
+  String get coSquats;
+
+  /// No description provided for @coWash.
+  ///
+  /// In en, this message translates to:
+  /// **'Washing face'**
+  String get coWash;
+
+  /// No description provided for @setTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get setTitle;
+
+  /// No description provided for @setByPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'By plan'**
+  String get setByPlan;
+
+  /// No description provided for @setReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get setReminders;
+
+  /// No description provided for @setRemindersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning motivation, evening check-in and a warning before risky times'**
+  String get setRemindersSub;
+
+  /// No description provided for @setNoPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'No notification permission. Allow it in system settings.'**
+  String get setNoPermission;
+
+  /// No description provided for @setPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get setPlan;
+
+  /// No description provided for @setStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get setStartDate;
+
+  /// No description provided for @setMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get setMode;
+
+  /// No description provided for @setLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get setLimit;
+
+  /// No description provided for @setLimitPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently by plan'**
+  String get setLimitPlan;
+
+  /// No description provided for @setLimitCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by you'**
+  String get setLimitCustom;
+
+  /// No description provided for @setCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get setCurrency;
+
+  /// No description provided for @setCurrencyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get setCurrencyNone;
+
+  /// No description provided for @setCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community and AI'**
+  String get setCommunity;
+
+  /// No description provided for @setServerFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is needed for the feed and close ones. Connection is anonymous: the app gets a random nickname.'**
+  String get setServerFooter;
+
+  /// No description provided for @setServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get setServer;
+
+  /// No description provided for @setConnectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {nick}'**
+  String setConnectedAs(String nick);
+
+  /// No description provided for @setNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get setNotConnected;
+
+  /// No description provided for @setDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect and delete my data'**
+  String get setDisconnect;
+
+  /// No description provided for @setDisconnectSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts, links and summary will be deleted from the server'**
+  String get setDisconnectSub;
+
+  /// No description provided for @setDisconnectQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect the server?'**
+  String get setDisconnectQ;
+
+  /// No description provided for @setDisconnectMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data on the server will be deleted.'**
+  String get setDisconnectMsg;
+
+  /// No description provided for @setSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get setSubscription;
+
+  /// No description provided for @setSubActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get setSubActive;
+
+  /// No description provided for @setSubFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary, widgets'**
+  String get setSubFeatures;
+
+  /// No description provided for @setData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get setData;
+
+  /// No description provided for @setReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get setReset;
+
+  /// No description provided for @setResetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes your profile, diary and slips'**
+  String get setResetSub;
+
+  /// No description provided for @setResetQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get setResetQ;
+
+  /// No description provided for @setResetMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'All data will be deleted.'**
+  String get setResetMsg;
+
+  /// No description provided for @setFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend to call in SOS'**
+  String get setFriend;
+
+  /// No description provided for @setFriendNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get setFriendNone;
+
+  /// No description provided for @setRemoveContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove contact'**
+  String get setRemoveContact;
+
+  /// No description provided for @curTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get curTitle;
+
+  /// No description provided for @curCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your currency'**
+  String get curCustom;
+
+  /// No description provided for @friendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who to call in a hard moment?'**
+  String get friendTitle;
+
+  /// No description provided for @friendName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get friendName;
+
+  /// No description provided for @friendPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get friendPhone;
+
+  /// No description provided for @friendBadPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get friendBadPhone;
+
+  /// No description provided for @relMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s part of the journey. You\'re {days} days into the program and saved {money}. Keep going!'**
+  String relMsg(int days, String money);
+
+  /// No description provided for @relTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It happens. It\'s not the end'**
+  String get relTitle;
+
+  /// No description provided for @relBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip doesn\'t reset your progress. Your days, money and achievements stay with you. What matters is understanding what went wrong and moving on.'**
+  String get relBody;
+
+  /// No description provided for @relHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many cigarettes did you smoke?'**
+  String get relHowMany;
+
+  /// No description provided for @relTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'What triggered it?'**
+  String get relTrigger;
+
+  /// No description provided for @relSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it and continue'**
+  String get relSave;
+
+  /// No description provided for @goalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalNew;
+
+  /// No description provided for @goalSheetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to spend the saved money on?'**
+  String get goalSheetSub;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get goalName;
+
+  /// No description provided for @goalNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example, sneakers'**
+  String get goalNameHint;
+
+  /// No description provided for @goalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get goalAmount;
+
+  /// No description provided for @goalAmountCur.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount, {cur}'**
+  String goalAmountCur(String cur);
+
+  /// No description provided for @goalDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get goalDelete;
+
+  /// No description provided for @diaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get diaryTitle;
+
+  /// No description provided for @diaryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get diaryAdd;
+
+  /// No description provided for @diaryEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries · {n}'**
+  String diaryEntries(int n);
+
+  /// No description provided for @diaryNoTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'No trigger'**
+  String get diaryNoTrigger;
+
+  /// No description provided for @diaryStrength.
+  ///
+  /// In en, this message translates to:
+  /// **' · strength {n}/5'**
+  String diaryStrength(int n);
+
+  /// No description provided for @diaryHelped.
+  ///
+  /// In en, this message translates to:
+  /// **' · helped: {what}'**
+  String diaryHelped(String what);
+
+  /// No description provided for @diaryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get diaryEmptyTitle;
+
+  /// No description provided for @diaryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet. Note the moments when you crave a cigarette and the app will find your triggers.'**
+  String get diaryEmptyBody;
+
+  /// No description provided for @diaryNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a couple more entries and your patterns will appear here.'**
+  String get diaryNeedMore;
+
+  /// No description provided for @diaryMostOften.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings are strongest with: {trigger}.'**
+  String diaryMostOften(String trigger);
+
+  /// No description provided for @diaryPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving peak is around {hour}:00. We\'ll send a reminder then.'**
+  String diaryPeak(String hour);
+
+  /// No description provided for @diaryPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Your patterns'**
+  String get diaryPatterns;
+
+  /// No description provided for @diaryNewEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'New entry'**
+  String get diaryNewEntry;
+
+  /// No description provided for @diaryIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'CRAVING STRENGTH'**
+  String get diaryIntensity;
+
+  /// No description provided for @diaryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get diaryNote;
+
+  /// No description provided for @riskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Risky time ahead'**
+  String get riskTitle;
+
+  /// No description provided for @riskUsually.
+  ///
+  /// In en, this message translates to:
+  /// **'You usually crave a cigarette around this time.'**
+  String get riskUsually;
+
+  /// No description provided for @riskUsuallyTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'You usually crave a cigarette around this time ({trigger}).'**
+  String riskUsuallyTrigger(String trigger);
+
+  /// No description provided for @riskHelped.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time this helped: {what}.'**
+  String riskHelped(String what);
+
+  /// No description provided for @riskPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a plan ready.'**
+  String get riskPlan;
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get healthTitle;
+
+  /// No description provided for @healthTabTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get healthTabTimeline;
+
+  /// No description provided for @healthTabAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get healthTabAchievements;
+
+  /// No description provided for @healthTabMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Metrics'**
+  String get healthTabMetrics;
+
+  /// No description provided for @healthTimelineLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The timeline starts when you fully quit.'**
+  String get healthTimelineLater;
+
+  /// No description provided for @healthUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked {n} of {total}'**
+  String healthUnlocked(int n, int total);
+
+  /// No description provided for @hm1t.
+  ///
+  /// In en, this message translates to:
+  /// **'20 minutes'**
+  String get hm1t;
+
+  /// No description provided for @hm1d.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate and blood pressure return to normal.'**
+  String get hm1d;
+
+  /// No description provided for @hm2t.
+  ///
+  /// In en, this message translates to:
+  /// **'8 hours'**
+  String get hm2t;
+
+  /// No description provided for @hm2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbon monoxide in your blood drops and oxygen levels rise.'**
+  String get hm2d;
+
+  /// No description provided for @hm3t.
+  ///
+  /// In en, this message translates to:
+  /// **'24 hours'**
+  String get hm3t;
+
+  /// No description provided for @hm3d.
+  ///
+  /// In en, this message translates to:
+  /// **'The risk of a heart attack starts to fall.'**
+  String get hm3d;
+
+  /// No description provided for @hm4t.
+  ///
+  /// In en, this message translates to:
+  /// **'48 hours'**
+  String get hm4t;
+
+  /// No description provided for @hm4d.
+  ///
+  /// In en, this message translates to:
+  /// **'Smell and taste noticeably improve, nicotine leaves your body.'**
+  String get hm4d;
+
+  /// No description provided for @hm5t.
+  ///
+  /// In en, this message translates to:
+  /// **'72 hours'**
+  String get hm5t;
+
+  /// No description provided for @hm5d.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing gets easier as your bronchi relax.'**
+  String get hm5d;
+
+  /// No description provided for @hm6t.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks'**
+  String get hm6t;
+
+  /// No description provided for @hm6d.
+  ///
+  /// In en, this message translates to:
+  /// **'Circulation improves, walking and exercise get easier.'**
+  String get hm6d;
+
+  /// No description provided for @hm7t.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month'**
+  String get hm7t;
+
+  /// No description provided for @hm7d.
+  ///
+  /// In en, this message translates to:
+  /// **'Coughing and shortness of breath ease, your lungs begin to clear.'**
+  String get hm7d;
+
+  /// No description provided for @hm8t.
+  ///
+  /// In en, this message translates to:
+  /// **'3 months'**
+  String get hm8t;
+
+  /// No description provided for @hm8d.
+  ///
+  /// In en, this message translates to:
+  /// **'Lung function noticeably improves.'**
+  String get hm8d;
+
+  /// No description provided for @hm9t.
+  ///
+  /// In en, this message translates to:
+  /// **'1 year'**
+  String get hm9t;
+
+  /// No description provided for @hm9d.
+  ///
+  /// In en, this message translates to:
+  /// **'The risk of coronary heart disease is half that of a smoker.'**
+  String get hm9d;
+
+  /// No description provided for @hdPlusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health metrics in NoSmoke+'**
+  String get hdPlusTitle;
+
+  /// No description provided for @hdPlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how your resting heart rate and activity changed after quitting.'**
+  String get hdPlusBody;
+
+  /// No description provided for @learnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get learnMore;
+
+  /// No description provided for @hdRealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll show real progress'**
+  String get hdRealTitle;
+
+  /// No description provided for @hdRealBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Apple Health or Health Connect: we only read resting heart rate and steps and compare the period before quitting with the last two weeks. Data stays on your device.'**
+  String get hdRealBody;
+
+  /// No description provided for @hdDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access not granted. Allow reading in your health settings.'**
+  String get hdDenied;
+
+  /// No description provided for @hdUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data isn\'t available on this device.'**
+  String get hdUnavailable;
+
+  /// No description provided for @hdConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect health data'**
+  String get hdConnect;
+
+  /// No description provided for @hdTooLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. We need at least 3 days of heart rate or steps after quitting.'**
+  String get hdTooLittle;
+
+  /// No description provided for @hdLast2Weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 2 weeks'**
+  String get hdLast2Weeks;
+
+  /// No description provided for @hdFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the two weeks before quitting. This is not a medical assessment.'**
+  String get hdFooter;
+
+  /// No description provided for @hdRestingHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting heart rate'**
+  String get hdRestingHr;
+
+  /// No description provided for @hdBpm.
+  ///
+  /// In en, this message translates to:
+  /// **'bpm'**
+  String get hdBpm;
+
+  /// No description provided for @hdSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps per day'**
+  String get hdSteps;
+
+  /// No description provided for @hdDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign}{value}{unit} vs. before quitting'**
+  String hdDelta(String sign, int value, String unit);
+
+  /// No description provided for @achSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get achSeed;
+
+  /// No description provided for @achSprout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprout'**
+  String get achSprout;
+
+  /// No description provided for @achShoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoot'**
+  String get achShoot;
+
+  /// No description provided for @achBud.
+  ///
+  /// In en, this message translates to:
+  /// **'Bud'**
+  String get achBud;
+
+  /// No description provided for @achBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom'**
+  String get achBloom;
+
+  /// No description provided for @achTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong tree'**
+  String get achTree;
+
+  /// No description provided for @achCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden crown'**
+  String get achCrown;
+
+  /// No description provided for @achBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'First breath'**
+  String get achBreath;
+
+  /// No description provided for @achAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean air'**
+  String get achAir;
+
+  /// No description provided for @achLungs.
+  ///
+  /// In en, this message translates to:
+  /// **'Full lungs'**
+  String get achLungs;
+
+  /// No description provided for @achDaysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} day} other{{n} days}}'**
+  String achDaysTitle(int n);
+
+  /// No description provided for @achDaysDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} day} other{{n} days}} smoke-free'**
+  String achDaysDesc(int n);
+
+  /// No description provided for @achCigsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} cigarettes'**
+  String achCigsTitle(int n);
+
+  /// No description provided for @achCigsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} cigarettes not smoked'**
+  String achCigsDesc(int n);
+
+  /// No description provided for @achPillDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} DAY} other{{n} DAYS}}'**
+  String achPillDays(int n);
+
+  /// No description provided for @achPillCigs.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} PCS'**
+  String achPillCigs(int n);
+
+  /// No description provided for @achProgDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{cur} of {val} days'**
+  String achProgDays(int cur, int val);
+
+  /// No description provided for @achProgCigs.
+  ///
+  /// In en, this message translates to:
+  /// **'{cur} of {val} cigarettes'**
+  String achProgCigs(int cur, int val);
+
+  /// No description provided for @achNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW ACHIEVEMENT'**
+  String get achNew;
+
+  /// No description provided for @achGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great!'**
+  String get achGreat;
+
+  /// No description provided for @wd1.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get wd1;
+
+  /// No description provided for @wd2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get wd2;
+
+  /// No description provided for @wd3.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get wd3;
+
+  /// No description provided for @wd4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get wd4;
+
+  /// No description provided for @wd5.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get wd5;
+
+  /// No description provided for @wd6.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get wd6;
+
+  /// No description provided for @wd7.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get wd7;
+
+  /// No description provided for @weekLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'MTWTFSS'**
+  String get weekLetters;
+
+  /// No description provided for @wrAdviceRelapse.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip this week is not a failure. Write down what triggered it and prepare a replacement for that moment.'**
+  String get wrAdviceRelapse;
+
+  /// No description provided for @wrAdviceNoHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Think of something to replace that moment.'**
+  String get wrAdviceNoHelper;
+
+  /// No description provided for @wrAdviceHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'What helped in such moments: {what}.'**
+  String wrAdviceHelper(String what);
+
+  /// No description provided for @wrAdviceTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Your main trigger this week is {trigger}. {helper}'**
+  String wrAdviceTrigger(String trigger, String helper);
+
+  /// No description provided for @wrAdviceCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm week. Keep it up. If the craving returns, note it in the diary.'**
+  String get wrAdviceCalm;
+
+  /// No description provided for @wrAdviceTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Note what triggers your cravings: in a couple of weeks the app will show your patterns.'**
+  String get wrAdviceTrack;
+
+  /// No description provided for @wrShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My smoke-free week:'**
+  String get wrShareTitle;
+
+  /// No description provided for @wrShareClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Days without slips: {n} of {total}'**
+  String wrShareClean(int n, int total);
+
+  /// No description provided for @wrShareAvoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not smoked: {n}'**
+  String wrShareAvoided(int n);
+
+  /// No description provided for @wrShareSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {amount}'**
+  String wrShareSaved(String amount);
+
+  /// No description provided for @wrShareCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings overcome: {n} of {total}'**
+  String wrShareCravings(int n, int total);
+
+  /// No description provided for @wrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get wrTitle;
+
+  /// No description provided for @wrOf.
+  ///
+  /// In en, this message translates to:
+  /// **' of {n}'**
+  String wrOf(int n);
+
+  /// No description provided for @wrCleanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'DAYS WITHOUT SLIPS'**
+  String get wrCleanDays;
+
+  /// No description provided for @wrAvoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not smoked'**
+  String get wrAvoided;
+
+  /// No description provided for @wrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get wrSaved;
+
+  /// No description provided for @wrCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings overcome'**
+  String get wrCravings;
+
+  /// No description provided for @wrOfPair.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String wrOfPair(int n, int total);
+
+  /// No description provided for @wrRelapses.
+  ///
+  /// In en, this message translates to:
+  /// **'Slips'**
+  String get wrRelapses;
+
+  /// No description provided for @wrHardestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardest day'**
+  String get wrHardestDay;
+
+  /// No description provided for @wrTopTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Main trigger'**
+  String get wrTopTrigger;
+
+  /// No description provided for @wrTopHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'What helped most'**
+  String get wrTopHelper;
+
+  /// No description provided for @wrNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'For next week'**
+  String get wrNextWeek;
+
+  /// No description provided for @wrShareBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share summary'**
+  String get wrShareBtn;
+
+  /// No description provided for @chUnitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get chUnitDays;
+
+  /// No description provided for @chUnitTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'times'**
+  String get chUnitTimes;
+
+  /// No description provided for @ch1t.
+  ///
+  /// In en, this message translates to:
+  /// **'A week without slips'**
+  String get ch1t;
+
+  /// No description provided for @ch1d.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days in a row without slips'**
+  String get ch1d;
+
+  /// No description provided for @ch2t.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks without slips'**
+  String get ch2t;
+
+  /// No description provided for @ch2d.
+  ///
+  /// In en, this message translates to:
+  /// **'14 days in a row without slips'**
+  String get ch2d;
+
+  /// No description provided for @ch3t.
+  ///
+  /// In en, this message translates to:
+  /// **'A month without slips'**
+  String get ch3t;
+
+  /// No description provided for @ch3d.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days in a row without slips'**
+  String get ch3d;
+
+  /// No description provided for @ch4t.
+  ///
+  /// In en, this message translates to:
+  /// **'10 cravings beaten'**
+  String get ch4t;
+
+  /// No description provided for @ch4d.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 10 times in the diary that you made it'**
+  String get ch4d;
+
+  /// No description provided for @ch5t.
+  ///
+  /// In en, this message translates to:
+  /// **'30 cravings beaten'**
+  String get ch5t;
+
+  /// No description provided for @ch5d.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 30 times in the diary that you made it'**
+  String get ch5d;
+
+  /// No description provided for @chHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get chHeader;
+
+  /// No description provided for @chDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed!'**
+  String get chDone;
+
+  /// No description provided for @chProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {goal} {unit}'**
+  String chProgress(int n, int goal, String unit);
+
+  /// No description provided for @chAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept challenge'**
+  String get chAccept;
+
+  /// No description provided for @chRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get chRestart;
+
+  /// No description provided for @chLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get chLeave;
+
+  /// No description provided for @remMorningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning!'**
+  String get remMorningTitle;
+
+  /// No description provided for @remMorningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another smoke-free day. You\'ve got this.'**
+  String get remMorningBody;
+
+  /// No description provided for @remMorningWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason: {why}. You\'ll make it today.'**
+  String remMorningWhy(String why);
+
+  /// No description provided for @remEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your day?'**
+  String get remEveningTitle;
+
+  /// No description provided for @remEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note whether you had a craving. It takes half a minute.'**
+  String get remEveningBody;
+
+  /// No description provided for @remWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weekly summary is ready'**
+  String get remWeeklyTitle;
+
+  /// No description provided for @remWeeklyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how your week went: wins, triggers and savings.'**
+  String get remWeeklyBody;
+
+  /// No description provided for @notifChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily support'**
+  String get notifChannel;
+
+  /// No description provided for @notifChannelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and support in hard moments'**
+  String get notifChannelDesc;
+
+  /// No description provided for @mt1t.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress is the main risk'**
+  String get mt1t;
+
+  /// No description provided for @mt1b.
+  ///
+  /// In en, this message translates to:
+  /// **'After 3 months, slips most often happen because of stress. Have 2–3 safe ways to unwind: a walk, breathing, a call.'**
+  String get mt1b;
+
+  /// No description provided for @mt2t.
+  ///
+  /// In en, this message translates to:
+  /// **'Not \"just one for the taste\"'**
+  String get mt2t;
+
+  /// No description provided for @mt2b.
+  ///
+  /// In en, this message translates to:
+  /// **'One cigarette almost always brings the habit back. The decision \"I don\'t smoke\" is easier than \"how much is too much\".'**
+  String get mt2b;
+
+  /// No description provided for @mt3t.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep health milestones in sight'**
+  String get mt3t;
+
+  /// No description provided for @mt3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Health section once a week: visible progress sustains motivation better than willpower.'**
+  String get mt3b;
+
+  /// No description provided for @mt4t.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep moving'**
+  String get mt4t;
+
+  /// No description provided for @mt4b.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.'**
+  String get mt4b;
+
+  /// No description provided for @pfWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get pfWeekly;
+
+  /// No description provided for @pfWidgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Widgets'**
+  String get pfWidgets;
+
+  /// No description provided for @pfHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health metrics'**
+  String get pfHealth;
+
+  /// No description provided for @pwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More support when you need it'**
+  String get pwTitle;
+
+  /// No description provided for @pwFreeForever.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS, the counter, the diary and reminders stay free forever.'**
+  String get pwFreeForever;
+
+  /// No description provided for @pwFeatureIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{feature}\" is part of the subscription. SOS, the counter, the diary and reminders stay free.'**
+  String pwFeatureIncluded(String feature);
+
+  /// No description provided for @pwIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s included'**
+  String get pwIncluded;
+
+  /// No description provided for @pwStoreDown.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is unavailable right now. Try again later.'**
+  String get pwStoreDown;
+
+  /// No description provided for @pwRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get pwRestore;
+
+  /// No description provided for @wgSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting soon'**
+  String get wgSoon;
+
+  /// No description provided for @wgSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {amount}'**
+  String wgSaved(String amount);
+
+  /// No description provided for @wgDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days in the program: {n}'**
+  String wgDays(int n);
+
+  /// No description provided for @cmAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for support'**
+  String get cmAsk;
+
+  /// No description provided for @cmAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your progress with friends and family. Their support helps you stay on track.'**
+  String get cmAskBody;
+
+  /// No description provided for @cmShareProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my progress'**
+  String get cmShareProgress;
+
+  /// No description provided for @cmTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get cmTips;
+
+  /// No description provided for @cmLovedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close ones'**
+  String get cmLovedTitle;
+
+  /// No description provided for @cmLovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone close: they\'ll see your smoke-free days and can send encouragement. Or become a supporter for a friend. This needs a server.'**
+  String get cmLovedBody;
+
+  /// No description provided for @cmSosAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{nick} pressed SOS {when}'**
+  String cmSosAt(String nick, String when);
+
+  /// No description provided for @cmSosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A good time to send a few warm words.'**
+  String get cmSosBody;
+
+  /// No description provided for @cmMyLoved.
+  ///
+  /// In en, this message translates to:
+  /// **'My close ones'**
+  String get cmMyLoved;
+
+  /// No description provided for @cmPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Close ones only see smoke-free days and days in the program. Money, slips and the diary are not shared.'**
+  String get cmPrivacy;
+
+  /// No description provided for @cmNoOne.
+  ///
+  /// In en, this message translates to:
+  /// **'No one yet. Invite someone with a code.'**
+  String get cmNoOne;
+
+  /// No description provided for @cmSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String cmSince(String date);
+
+  /// No description provided for @cmDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {nick}'**
+  String cmDisconnect(String nick);
+
+  /// No description provided for @cmInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone close'**
+  String get cmInvite;
+
+  /// No description provided for @cmISupport.
+  ///
+  /// In en, this message translates to:
+  /// **'I support'**
+  String get cmISupport;
+
+  /// No description provided for @cmFriendStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} smoke-free · {prog} in the program'**
+  String cmFriendStats(String free, String prog);
+
+  /// No description provided for @cmCheer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer on'**
+  String get cmCheer;
+
+  /// No description provided for @cmEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a friend\'s code'**
+  String get cmEnterCode;
+
+  /// No description provided for @cmInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get cmInviteCode;
+
+  /// No description provided for @cmInviteCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for 7 days and works for one person.'**
+  String get cmInviteCodeSub;
+
+  /// No description provided for @cmSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get cmSendCode;
+
+  /// No description provided for @cmInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m quitting smoking and asking you to support me. Install NoSmoke, open \"Community → Support → Enter a friend\'s code\" and enter the code: {code}'**
+  String cmInviteText(String code);
+
+  /// No description provided for @cmNowSupporting.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re now supporting: {nick}'**
+  String cmNowSupporting(String nick);
+
+  /// No description provided for @cmFriendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend\'s code'**
+  String get cmFriendCode;
+
+  /// No description provided for @cmFriendCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 characters from the invitation.'**
+  String get cmFriendCodeSub;
+
+  /// No description provided for @cmConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get cmConnect;
+
+  /// No description provided for @cmSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message sent'**
+  String get cmSent;
+
+  /// No description provided for @cmCheerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer on: {nick}'**
+  String cmCheerTitle(String nick);
+
+  /// No description provided for @cmDaysFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} smoke-free'**
+  String cmDaysFree(String n);
+
+  /// No description provided for @cmOrWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'OR WRITE YOUR OWN'**
+  String get cmOrWrite;
+
+  /// No description provided for @cmSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get cmSend;
+
+  /// No description provided for @cmFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community feed'**
+  String get cmFeedTitle;
+
+  /// No description provided for @cmFeedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People here share wins anonymously and support each other. The feed works through a server: connect it and it will appear.'**
+  String get cmFeedBody;
+
+  /// No description provided for @cmYouAre.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {nick}'**
+  String cmYouAre(String nick);
+
+  /// No description provided for @cmWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get cmWrite;
+
+  /// No description provided for @cmRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous. No links or insults. Violations can be hidden with a report.'**
+  String get cmRules;
+
+  /// No description provided for @retry2.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry2;
+
+  /// No description provided for @cmQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet so far. Be the first: share how your day is going.'**
+  String get cmQuiet;
+
+  /// No description provided for @cmFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed'**
+  String get cmFeed;
+
+  /// No description provided for @cmPostActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Post actions'**
+  String get cmPostActions;
+
+  /// No description provided for @cmReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get cmReport;
+
+  /// No description provided for @cmNewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get cmNewPost;
+
+  /// No description provided for @cmNewPostSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone will see it. Don\'t write personal data.'**
+  String get cmNewPostSub;
+
+  /// No description provided for @cmPostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How is your smoke-free day going?'**
+  String get cmPostHint;
+
+  /// No description provided for @cmPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get cmPublish;
+
+  /// No description provided for @cmComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get cmComments;
+
+  /// No description provided for @cmNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet.'**
+  String get cmNoComments;
+
+  /// No description provided for @cmCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a kind word'**
+  String get cmCommentHint;
+
+  /// No description provided for @cmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get cmTitle;
+
+  /// No description provided for @cmTabChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get cmTabChallenges;
+
+  /// No description provided for @cmTabFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed'**
+  String get cmTabFeed;
+
+  /// No description provided for @cmTabSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get cmTabSupport;
+
+  /// No description provided for @cmConnectServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect server'**
+  String get cmConnectServer;
+
+  /// No description provided for @tip1t.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings pass on their own'**
+  String get tip1t;
+
+  /// No description provided for @tip1b.
+  ///
+  /// In en, this message translates to:
+  /// **'A sharp craving lasts 3–5 minutes. Wait it out: drink water, breathe, keep your hands busy. The SOS button on the home screen will help.'**
+  String get tip1b;
+
+  /// No description provided for @tip2t.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the people close to you'**
+  String get tip2t;
+
+  /// No description provided for @tip2b.
+  ///
+  /// In en, this message translates to:
+  /// **'People who share their plan with friends or family are more likely to see it through. Share your progress and ask for support.'**
+  String get tip2b;
+
+  /// No description provided for @tip3t.
+  ///
+  /// In en, this message translates to:
+  /// **'Know your triggers'**
+  String get tip3t;
+
+  /// No description provided for @tip3b.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee, stress, alcohol, smoke breaks with company. Keep the diary and the app will show when risky times are coming.'**
+  String get tip3b;
+
+  /// No description provided for @tip4t.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the ritual'**
+  String get tip4t;
+
+  /// No description provided for @tip4b.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit lives on ritual. Where you\'d smoke, do something else: a walk, tea, a few breaths by the window.'**
+  String get tip4b;
+
+  /// No description provided for @tip5t.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip is not a failure'**
+  String get tip5t;
+
+  /// No description provided for @tip5b.
+  ///
+  /// In en, this message translates to:
+  /// **'Most people don\'t quit on the first try. Log the slip, understand the cause and keep going. Your progress is not reset.'**
+  String get tip5b;
+
+  /// No description provided for @tip6t.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a doctor'**
+  String get tip6t;
+
+  /// No description provided for @tip6b.
+  ///
+  /// In en, this message translates to:
+  /// **'Nicotine replacement therapy and a doctor\'s advice noticeably improve your chances, especially after many years of smoking.'**
+  String get tip6b;
+
+  /// No description provided for @shSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve decided to quit smoking and I\'m starting soon. Support me!'**
+  String get shSoon;
+
+  /// No description provided for @shDays.
+  ///
+  /// In en, this message translates to:
+  /// **'I haven\'t smoked for {n, plural, one{{n} day} other{{n} days}}!'**
+  String shDays(int n);
+
+  /// No description provided for @shOnWay.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m quitting smoking and I\'m already {n, plural, one{{n} day} other{{n} days}} into the journey!'**
+  String shOnWay(int n);
+
+  /// No description provided for @shStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes not smoked: {n}, saved: {amount}.'**
+  String shStats(int n, String amount);
+
+  /// No description provided for @shAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Support me, it matters to me.'**
+  String get shAsk;
+
+  /// No description provided for @anon.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get anon;
+
+  /// No description provided for @cheer1.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re doing great!'**
+  String get cheer1;
+
+  /// No description provided for @cheer2.
+  ///
+  /// In en, this message translates to:
+  /// **'I believe in you'**
+  String get cheer2;
+
+  /// No description provided for @cheer3.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m proud of you'**
+  String get cheer3;
+
+  /// No description provided for @cheer4.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang in there, the craving will pass'**
+  String get cheer4;
+
+  /// No description provided for @cheer5.
+  ///
+  /// In en, this message translates to:
+  /// **'Call me if it\'s hard'**
+  String get cheer5;
+
+  /// No description provided for @errInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code not found or already used.'**
+  String get errInvalidCode;
+
+  /// No description provided for @errExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Ask for a new one.'**
+  String get errExpired;
+
+  /// No description provided for @errOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code.'**
+  String get errOwnCode;
+
+  /// No description provided for @errAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already connected.'**
+  String get errAlreadyLinked;
+
+  /// No description provided for @errTooManySupporters.
+  ///
+  /// In en, this message translates to:
+  /// **'This person already has the maximum number of supporters.'**
+  String get errTooManySupporters;
+
+  /// No description provided for @errRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too often. Wait a moment.'**
+  String get errRateLimited;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the server.'**
+  String get errNetwork;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errGeneric;
+
+  /// No description provided for @errEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least a few words.'**
+  String get errEmpty;
+
+  /// No description provided for @errTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long, shorten the text.'**
+  String get errTooLong;
+
+  /// No description provided for @errLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links are not allowed in messages.'**
+  String get errLinks;
+
+  /// No description provided for @errInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'The message breaks community rules.'**
+  String get errInappropriate;
+
+  /// No description provided for @srvBadUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid server address.'**
+  String get srvBadUrl;
+
+  /// No description provided for @srvNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the server.'**
+  String get srvNetwork;
+
+  /// No description provided for @srvError.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an error.'**
+  String get srvError;
+
+  /// No description provided for @srvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community server'**
+  String get srvTitle;
+
+  /// No description provided for @srvBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for the feed and close ones. The connection is anonymous.'**
+  String get srvBody;
+
+  /// No description provided for @srvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://server-address'**
+  String get srvHint;
+
+  /// No description provided for @srvConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get srvConnect;
+
+  /// No description provided for @shCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress'**
+  String get shCardTitle;
+
+  /// No description provided for @shCardSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shCardSend;
+
+  /// No description provided for @shCardCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Every smoke-free day counts. #NoSmoke'**
+  String get shCardCaption;
+
+  /// No description provided for @shCardRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a progress card'**
+  String get shCardRow;
+
+  /// No description provided for @shCardRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture for your story or chat'**
+  String get shCardRowSub;
+
+  /// No description provided for @setPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get setPrivacy;
+
+  /// No description provided for @setAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous usage statistics'**
+  String get setAnalytics;
+
+  /// No description provided for @setAnalyticsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.'**
+  String get setAnalyticsSub;
+}
+
+class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
+  const _AppL10nDelegate();
+
+  @override
+  Future<AppL10n> load(Locale locale) {
+    return SynchronousFuture<AppL10n>(lookupAppL10n(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'kk', 'ru'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppL10nDelegate old) => false;
+}
+
+AppL10n lookupAppL10n(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppL10nEn();
+    case 'kk':
+      return AppL10nKk();
+    case 'ru':
+      return AppL10nRu();
+  }
+
+  throw FlutterError(
+    'AppL10n.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

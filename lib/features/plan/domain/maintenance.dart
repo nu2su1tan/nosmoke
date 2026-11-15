@@ -1,4 +1,5 @@
 import '../../progress/domain/progress.dart';
+import '../../../l10n/tr.dart';
 
 /// Когда приложение переключается из «борьбы» в «закрепление результата».
 const maintenanceAfter = Duration(days: 90);
@@ -7,31 +8,18 @@ bool isMaintenance(ProgressSnapshot s) =>
     s.streakActive && s.smokeFree >= maintenanceAfter;
 
 class MaintenanceTip {
-  const MaintenanceTip(this.title, this.body);
+  MaintenanceTip(this._title, this._body);
 
-  final String title;
-  final String body;
+  final String Function() _title;
+  final String Function() _body;
+
+  String get title => _title();
+  String get body => _body();
 }
 
-const maintenanceTips = <MaintenanceTip>[
-  MaintenanceTip(
-    'Стресс — главный риск',
-    'Через 3 месяца срывы чаще всего случаются из-за стресса. '
-        'Заведи 2–3 безопасных способа разгрузки: прогулка, дыхание, звонок.',
-  ),
-  MaintenanceTip(
-    'Не «одну для вкуса»',
-    'Одна сигарета почти всегда возвращает привычку. '
-        'Решение «я не курю» проще, чем решение «сколько можно».',
-  ),
-  MaintenanceTip(
-    'Держи вехи здоровья на виду',
-    'Открывай раздел «Здоровье» раз в неделю: видимый прогресс '
-        'поддерживает мотивацию лучше, чем сила воли.',
-  ),
-  MaintenanceTip(
-    'Двигайся',
-    'Регулярная активность снижает тягу и помогает не набрать вес, '
-        'частую причину возвращения к курению.',
-  ),
+final maintenanceTips = <MaintenanceTip>[
+  MaintenanceTip(() => tr.mt1t, () => tr.mt1b),
+  MaintenanceTip(() => tr.mt2t, () => tr.mt2b),
+  MaintenanceTip(() => tr.mt3t, () => tr.mt3b),
+  MaintenanceTip(() => tr.mt4t, () => tr.mt4b),
 ];

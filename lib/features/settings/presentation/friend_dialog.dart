@@ -4,6 +4,7 @@ import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/utils/phone.dart';
 import '../domain/friend.dart';
+import '../../../l10n/tr.dart';
 
 /// Нативный iOS-диалог ввода контакта друга. Возвращает null при отмене.
 Future<Friend?> showFriendDialog(BuildContext context, {Friend? initial}) {
@@ -50,7 +51,7 @@ class _FriendDialogState extends State<_FriendDialog> {
     final c = context.colors;
     final t = context.type;
     return CupertinoAlertDialog(
-      title: const Text('Кому звонить в трудную минуту?'),
+      title: Text(tr.friendTitle),
       content: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: Column(
@@ -58,20 +59,20 @@ class _FriendDialogState extends State<_FriendDialog> {
             CupertinoTextField(
               key: const Key('friend-name'),
               controller: _name,
-              placeholder: 'Имя',
+              placeholder: tr.friendName,
               textCapitalization: TextCapitalization.words,
             ),
             const SizedBox(height: 8),
             CupertinoTextField(
               key: const Key('friend-phone'),
               controller: _phone,
-              placeholder: 'Телефон',
+              placeholder: tr.friendPhone,
               keyboardType: TextInputType.phone,
             ),
             if (_showError) ...[
               const SizedBox(height: 8),
               Text(
-                'Введи корректный номер',
+                tr.friendBadPhone,
                 style: t.caption.copyWith(color: c.accent),
               ),
             ],
@@ -81,12 +82,12 @@ class _FriendDialogState extends State<_FriendDialog> {
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Отмена'),
+          child: Text(tr.cancel),
         ),
         CupertinoDialogAction(
           isDefaultAction: true,
           onPressed: _save,
-          child: const Text('Сохранить'),
+          child: Text(tr.save),
         ),
       ],
     );

@@ -11,6 +11,8 @@ import '../../../core/utils/formatters.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
 import '../domain/weekly_report.dart';
+import '../../../l10n/tr.dart';
+import '../../diary/domain/craving_entry.dart';
 
 Future<void> openWeeklyReport(BuildContext context, Session session) async {
   if (!await requirePremium(
@@ -51,7 +53,7 @@ class WeeklyReportScreen extends StatelessWidget {
     );
     final range = '${formatDate(r.from)} — ${formatDate(r.to)}';
     return ModalPage(
-      title: 'Итоги недели',
+      title: tr.wrTitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
         children: [
@@ -67,12 +69,12 @@ class WeeklyReportScreen extends StatelessWidget {
                 style: t.display.copyWith(fontSize: 96),
               ),
               Text(
-                ' из ${r.daysInWindow}',
+                tr.wrOf(r.daysInWindow),
                 style: t.headline.copyWith(color: c.inkSecondary),
               ),
             ],
           ),
-          Text('ДНЕЙ БЕЗ СРЫВОВ', style: t.label),
+          Text(tr.wrCleanDays, style: t.label),
           const SizedBox(height: 8),
           AppProgressBar(
             value: r.daysInWindow == 0 ? 0 : r.cleanDays / r.daysInWindow,
@@ -80,24 +82,24 @@ class WeeklyReportScreen extends StatelessWidget {
           AppSection(
             padding: const EdgeInsets.only(top: 28),
             children: [
-              _Row('Не выкурено', '${r.cigsAvoided}'),
-              _Row('Сэкономлено', s.profile.money(r.moneySaved)),
+              _Row(tr.wrAvoided, '${r.cigsAvoided}'),
+              _Row(tr.wrSaved, s.profile.money(r.moneySaved)),
               _Row(
-                'Тяга пережита',
-                r.cravings == 0 ? '—' : '${r.overcame} из ${r.cravings}',
+                tr.wrCravings,
+                r.cravings == 0 ? '—' : tr.wrOfPair(r.overcame, r.cravings),
               ),
-              if (r.relapses > 0) _Row('Срывов', '${r.relapses}'),
+              if (r.relapses > 0) _Row(tr.wrRelapses, '${r.relapses}'),
               if (r.hardestWeekdayName != null)
-                _Row('Самый тяжёлый день', r.hardestWeekdayName!),
+                _Row(tr.wrHardestDay, r.hardestWeekdayName!),
               if (r.topTrigger != null)
-                _Row('Главный триггер', r.topTrigger!.label),
+                _Row(tr.wrTopTrigger, r.topTrigger!.label),
               if (r.topHelper != null)
-                _Row('Чаще всего помогало', r.topHelper!),
+                _Row(tr.wrTopHelper, copingLabel(r.topHelper!)),
             ],
           ),
           AppSection(
             padding: const EdgeInsets.only(top: 24),
-            header: 'На следующую неделю',
+            header: tr.wrNextWeek,
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -110,7 +112,7 @@ class WeeklyReportScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           AppButton(
-            label: 'Поделиться итогами',
+            label: tr.wrShareBtn,
             icon: CupertinoIcons.share,
             onPressed: () =>
                 s.services.sharer.shareText(buildWeeklyShareText(s.profile, r)),

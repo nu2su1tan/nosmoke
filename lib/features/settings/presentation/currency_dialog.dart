@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 import '../../../core/ui/app_chip.dart';
 import '../../profile/domain/currencies.dart';
+import '../../../l10n/tr.dart';
 
 /// Нативный диалог выбора валюты: быстрые варианты или своя.
 /// Возвращает null при отмене.
@@ -34,7 +35,7 @@ class _CurrencyDialogState extends State<_CurrencyDialog> {
   Widget build(BuildContext context) {
     final value = _ctrl.text.trim();
     return CupertinoAlertDialog(
-      title: const Text('Валюта'),
+      title: Text(tr.curTitle),
       content: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: Column(
@@ -56,7 +57,7 @@ class _CurrencyDialogState extends State<_CurrencyDialog> {
             CupertinoTextField(
               key: const Key('currency-field'),
               controller: _ctrl,
-              placeholder: 'Своя валюта',
+              placeholder: tr.curCustom,
               maxLength: 5,
               onChanged: (_) => setState(() {}),
             ),
@@ -66,12 +67,12 @@ class _CurrencyDialogState extends State<_CurrencyDialog> {
       actions: [
         CupertinoDialogAction(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Отмена'),
+          child: Text(tr.cancel),
         ),
         CupertinoDialogAction(
           isDefaultAction: true,
           onPressed: value.isEmpty ? null : () => Navigator.pop(context, value),
-          child: const Text('Сохранить'),
+          child: Text(tr.save),
         ),
       ],
     );

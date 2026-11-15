@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/services/analytics_service.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_overlays.dart';
 import '../../../core/ui/app_section.dart';
@@ -10,12 +11,14 @@ import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../profile/domain/profile.dart';
 import '../../account/presentation/account_controller.dart';
+import '../../../app/features.dart';
 import '../../account/presentation/server_dialog.dart';
 import '../../plan/presentation/paywall_screen.dart';
 import '../../plan/presentation/plan_controller.dart';
 import 'currency_dialog.dart';
 import 'friend_dialog.dart';
 import 'settings_controller.dart';
+import '../../../l10n/tr.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
@@ -26,6 +29,7 @@ class SettingsScreen extends StatelessWidget {
     required this.onCurrencyChanged,
     required this.account,
     required this.plan,
+    this.analytics = const NoAnalytics(),
   });
 
   final Profile profile;
@@ -34,12 +38,63 @@ class SettingsScreen extends StatelessWidget {
   final Future<void> Function(String currency) onCurrencyChanged;
   final AccountController account;
   final PlanController plan;
+  final AnalyticsService analytics;
+
+  Future<void> _pickLimit(BuildContext context, int current) async {
+    var value = current.clamp(1, 60);
+    final c = context.colors;
+    await showCupertinoModalPopup<void>(
+      context: context,
+      builder: (ctx) => Container(
+        height: 330,
+        color: c.bg,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CupertinoButton(
+                    onPressed: () {
+                      settings.setDailyLimit(null);
+                      Navigator.pop(ctx);
+                    },
+                    child: Text(tr.setByPlan),
+                  ),
+                  CupertinoButton(
+                    onPressed: () {
+                      settings.setDailyLimit(value);
+                      Navigator.pop(ctx);
+                    },
+                    child: Text(tr.done),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: CupertinoPicker(
+                  itemExtent: 40,
+                  scrollController: FixedExtentScrollController(
+                    initialItem: value - 1,
+                  ),
+                  onSelectedItemChanged: (i) => value = i + 1,
+                  children: [
+                    for (var i = 1; i <= 60; i++) Center(child: Text('$i')),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return LargeTitlePage(
-      title: 'Настройки',
+      title: tr.setTitle,
       slivers: [
         SliverToBoxAdapter(
           child: Column(
@@ -47,13 +102,11 @@ class SettingsScreen extends StatelessWidget {
               ListenableBuilder(
                 listenable: settings,
                 builder: (context, _) => AppSection(
-                  header: 'Поддержка',
+                  header: tr.support,
                   children: [
                     AppRow(
-                      title: 'Напоминания',
-                      subtitle:
-                          'Утренняя мотивация, вечерний чек-ин и предупреждение '
-                          'перед опасным временем',
+                      title: tr.setReminders,
+                      subtitle: tr.setRemindersSub,
                       trailing: CupertinoSwitch(
                         value: settings.notificationsEnabled,
                         activeTrackColor: c.positive,
@@ -63,12 +116,7 @@ class SettingsScreen extends StatelessWidget {
                           final ok = await settings.setNotificationsEnabled(v);
                           if (!ok) {
                             messenger.showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Нет разрешения на уведомления. '
-                                  'Разреши их в настройках системы.',
-                                ),
-                              ),
+                              SnackBar(content: Text(tr.setNoPermission)),
                             );
                           }
                         },
@@ -79,24 +127,43 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               AppSection(
-                header: 'План',
+                header: tr.setPlan,
                 children: [
                   AppRow(
-                    title: 'Дата старта',
+                    title: tr.setStartDate,
                     trailing: _Value(formatDate(profile.quitDate)),
                   ),
                   AppRow(
-                    title: 'Способ',
+                    title: tr.setMode,
                     trailing: _Value(
                       profile.quitMode == QuitMode.cold
-                          ? 'Сразу'
-                          : 'Постепенно',
+                          ? tr.onbModeCold
+                          : tr.onbModeGradual,
                     ),
                   ),
+                  if (profile.quitMode == QuitMode.gradual)
+                    ListenableBuilder(
+                      listenable: settings,
+                      builder: (context, _) {
+                        final custom = settings.dailyLimit;
+                        final shown =
+                            custom ?? profile.dailyLimit(DateTime.now());
+                        return AppRow(
+                          title: tr.setLimit,
+                          subtitle: custom == null
+                              ? tr.setLimitPlan
+                              : tr.setLimitCustom,
+                          trailing: _Value('$shown', chevron: true),
+                          onTap: () => _pickLimit(context, shown),
+                        );
+                      },
+                    ),
                   AppRow(
-                    title: 'Валюта',
+                    title: tr.setCurrency,
                     trailing: _Value(
-                      profile.currency.isEmpty ? 'Не задана' : profile.currency,
+                      profile.currency.isEmpty
+                          ? tr.setCurrencyNone
+                          : profile.currency,
                       chevron: true,
                     ),
                     onTap: () async {
@@ -111,65 +178,50 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              ListenableBuilder(
-                listenable: Listenable.merge([account, settings]),
-                builder: (context, _) => AppSection(
-                  header: 'Сообщество и ИИ',
-                  footer:
-                      'Сервер нужен для ленты, близких и ИИ-коуча. Подключение '
-                      'анонимное: приложение получает случайный псевдоним.',
-                  children: [
-                    AppRow(
-                      title: 'Сервер',
-                      subtitle: account.connected
-                          ? 'Подключён как ${account.account!.nick}'
-                          : 'Не подключён',
-                      trailing: const _Value('', chevron: true),
-                      onTap: () => showServerDialog(context, account),
-                    ),
-                    if (account.connected)
+              if (communityEnabled)
+                ListenableBuilder(
+                  listenable: Listenable.merge([account, settings]),
+                  builder: (context, _) => AppSection(
+                    header: tr.setCommunity,
+                    footer: tr.setServerFooter,
+                    children: [
                       AppRow(
-                        title: 'Отключить и удалить мои данные',
-                        subtitle:
-                            'Посты, связи и сводка будут удалены с сервера',
-                        destructive: true,
-                        onTap: () async {
-                          final ok = await confirmDestructive(
-                            context,
-                            title: 'Отключить сервер?',
-                            message: 'Твои данные на сервере будут удалены.',
-                            confirmLabel: 'Удалить',
-                          );
-                          if (ok) await account.deleteRemote();
-                        },
+                        title: tr.setServer,
+                        subtitle: account.connected
+                            ? tr.setConnectedAs(account.account!.nick)
+                            : tr.setNotConnected,
+                        trailing: const _Value('', chevron: true),
+                        onTap: () => showServerDialog(context, account),
                       ),
-                    AppRow(
-                      title: 'ИИ-коуч',
-                      subtitle:
-                          'Отправлять сообщения коучу на сервер для ответа',
-                      trailing: CupertinoSwitch(
-                        value: settings.coachAi == true,
-                        activeTrackColor: c.positive,
-                        onChanged: (v) {
-                          Haptics.selection();
-                          settings.setCoachAi(v);
-                        },
-                      ),
-                    ),
-                  ],
+                      if (account.connected)
+                        AppRow(
+                          title: tr.setDisconnect,
+                          subtitle: tr.setDisconnectSub,
+                          destructive: true,
+                          onTap: () async {
+                            final ok = await confirmDestructive(
+                              context,
+                              title: tr.setDisconnectQ,
+                              message: tr.setDisconnectMsg,
+                              confirmLabel: tr.delete,
+                            );
+                            if (ok) await account.deleteRemote();
+                          },
+                        ),
+                    ],
+                  ),
                 ),
-              ),
               if (plan.paywall)
                 ListenableBuilder(
                   listenable: plan,
                   builder: (context, _) => AppSection(
-                    header: 'Подписка',
+                    header: tr.setSubscription,
                     children: [
                       AppRow(
                         title: 'NoSmoke+',
                         subtitle: plan.isPremium
-                            ? 'Активна'
-                            : 'ИИ-коуч, итоги недели, виджеты',
+                            ? tr.setSubActive
+                            : tr.setSubFeatures,
                         trailing: const _Value('', chevron: true),
                         onTap: () => Navigator.of(context).push<void>(
                           CupertinoPageRoute(
@@ -181,19 +233,41 @@ class SettingsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+              if (analytics.available)
+                StatefulBuilder(
+                  builder: (context, setState) => AppSection(
+                    header: tr.setPrivacy,
+                    children: [
+                      AppRow(
+                        title: tr.setAnalytics,
+                        subtitle: tr.setAnalyticsSub,
+                        trailing: CupertinoSwitch(
+                          key: const Key('analytics-switch'),
+                          value: analytics.enabled,
+                          activeTrackColor: c.positive,
+                          onChanged: (v) async {
+                            Haptics.selection();
+                            await analytics.setEnabled(v);
+                            setState(() {});
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               AppSection(
-                header: 'Данные',
+                header: tr.setData,
                 children: [
                   AppRow(
-                    title: 'Начать заново',
-                    subtitle: 'Удалит профиль, дневник и срывы',
+                    title: tr.setReset,
+                    subtitle: tr.setResetSub,
                     destructive: true,
                     onTap: () async {
                       final ok = await confirmDestructive(
                         context,
-                        title: 'Начать заново?',
-                        message: 'Все данные будут удалены.',
-                        confirmLabel: 'Удалить',
+                        title: tr.setResetQ,
+                        message: tr.setResetMsg,
+                        confirmLabel: tr.delete,
                       );
                       if (ok) await onReset();
                     },
@@ -217,8 +291,8 @@ class _FriendRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final f = settings.friend;
     return AppRow(
-      title: 'Друг для звонка в SOS',
-      subtitle: f == null ? 'Не задан' : '${f.displayName} · ${f.phone}',
+      title: tr.setFriend,
+      subtitle: f == null ? tr.setFriendNone : '${f.displayName} · ${f.phone}',
       trailing: f == null
           ? const _Value('', chevron: true)
           : CupertinoButton(
@@ -226,7 +300,7 @@ class _FriendRow extends StatelessWidget {
               minimumSize: Size.zero,
               onPressed: () => settings.setFriend(null),
               child: Tooltip(
-                message: 'Удалить контакт',
+                message: tr.setRemoveContact,
                 child: Icon(
                   CupertinoIcons.trash,
                   size: 20,
@@ -255,7 +329,12 @@ class _Value extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (text.isNotEmpty)
-          Text(text, style: context.type.body.copyWith(color: c.inkSecondary)),
+          Flexible(
+            child: Text(
+              text,
+              style: context.type.body.copyWith(color: c.inkSecondary),
+            ),
+          ),
         if (chevron) ...[
           const SizedBox(width: 6),
           Icon(CupertinoIcons.chevron_right, size: 14, color: c.inkTertiary),

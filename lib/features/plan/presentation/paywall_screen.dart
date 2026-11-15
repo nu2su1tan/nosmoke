@@ -7,6 +7,7 @@ import '../../../core/ui/app_type.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../domain/entitlements.dart';
 import 'plan_controller.dart';
+import '../../../l10n/tr.dart';
 
 /// Открывает экран подписки, если функция недоступна. Возвращает true,
 /// когда доступ есть (сразу или после покупки).
@@ -66,19 +67,17 @@ class _PaywallScreenState extends State<PaywallScreen> {
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           children: [
-            Text('Больше поддержки, когда она нужна', style: t.title),
+            Text(tr.pwTitle, style: t.title),
             const SizedBox(height: 12),
             Text(
               widget.feature == null
-                  ? 'SOS, счётчик, дневник и напоминания остаются бесплатными '
-                        'навсегда.'
-                  : '«${widget.feature!.title}» входит в подписку. SOS, '
-                        'счётчик, дневник и напоминания остаются бесплатными.',
+                  ? tr.pwFreeForever
+                  : tr.pwFeatureIncluded(widget.feature!.title),
               style: t.callout,
             ),
             AppSection(
               padding: const EdgeInsets.only(top: 28),
-              header: 'Что входит',
+              header: tr.pwIncluded,
               children: [
                 for (final f in PremiumFeature.values)
                   AppRow(
@@ -95,10 +94,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             if (plan.loading)
               const Center(child: CupertinoActivityIndicator())
             else if (plan.products.isEmpty)
-              Text(
-                'Магазин сейчас недоступен. Попробуй позже.',
-                style: t.callout,
-              )
+              Text(tr.pwStoreDown, style: t.callout)
             else
               for (final p in plan.products) ...[
                 AppButton(
@@ -108,7 +104,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 const SizedBox(height: 8),
               ],
             AppButton(
-              label: 'Восстановить покупки',
+              label: tr.pwRestore,
               style: AppButtonStyle.text,
               onPressed: plan.restore,
             ),

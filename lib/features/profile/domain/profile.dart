@@ -1,32 +1,46 @@
 import 'dart:convert';
 
 import '../../../core/utils/formatters.dart';
+import '../../../l10n/tr.dart';
 
 enum QuitMode { cold, gradual }
 
 enum Trigger {
-  coffee('Кофе'),
-  stress('Стресс'),
-  alcohol('Алкоголь'),
-  afterMeal('После еды'),
-  workBreak('Перерыв на работе'),
-  company('Компания'),
-  boredom('Скука');
+  coffee,
+  stress,
+  alcohol,
+  afterMeal,
+  workBreak,
+  company,
+  boredom;
 
-  const Trigger(this.label);
-  final String label;
+  String get label => switch (this) {
+    Trigger.coffee => tr.trigCoffee,
+    Trigger.stress => tr.trigStress,
+    Trigger.alcohol => tr.trigAlcohol,
+    Trigger.afterMeal => tr.trigAfterMeal,
+    Trigger.workBreak => tr.trigWorkBreak,
+    Trigger.company => tr.trigCompany,
+    Trigger.boredom => tr.trigBoredom,
+  };
 }
 
 enum Motivation {
-  health('Здоровье'),
-  family('Семья'),
-  money('Деньги'),
-  sport('Спорт'),
-  pregnancy('Беременность'),
-  freedom('Свобода от зависимости');
+  health,
+  family,
+  money,
+  sport,
+  pregnancy,
+  freedom;
 
-  const Motivation(this.label);
-  final String label;
+  String get label => switch (this) {
+    Motivation.health => tr.motHealth,
+    Motivation.family => tr.motFamily,
+    Motivation.money => tr.motMoney,
+    Motivation.sport => tr.motSport,
+    Motivation.pregnancy => tr.motPregnancy,
+    Motivation.freedom => tr.motFreedom,
+  };
 }
 
 class Profile {

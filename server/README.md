@@ -10,7 +10,11 @@ dart pub get
 ANTHROPIC_API_KEY=sk-ant-... PORT=8080 DATA_FILE=data.json dart run bin/server.dart
 ```
 
-- Без `ANTHROPIC_API_KEY` сервер работает, но коуч отвечает 503, и приложение
+- **Бесплатно:** вместо Anthropic задайте `GEMINI_API_KEY` (ключ бесплатно
+  в https://aistudio.google.com/apikey, у Gemini есть бесплатный лимит):
+  `GEMINI_API_KEY=... dart run bin/server.dart`. Если заданы оба ключа,
+  используется Anthropic.
+- Без ключей сервер работает, но коуч отвечает 503, и приложение
   переключается на офлайн-подсказки.
 - `DATA_FILE` — файл, куда сохраняется состояние (JSON). Без него данные
   живут только в памяти. Для большой нагрузки замените `Db` на настоящую БД.

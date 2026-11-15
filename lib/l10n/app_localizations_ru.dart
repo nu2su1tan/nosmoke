@@ -1,0 +1,1674 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppL10nRu extends AppL10n {
+  AppL10nRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'NoSmoke';
+
+  @override
+  String get tabHome => 'Главная';
+
+  @override
+  String get tabDiary => 'Дневник';
+
+  @override
+  String get tabHealth => 'Здоровье';
+
+  @override
+  String get tabCommunity => 'Сообщество';
+
+  @override
+  String get tabChallenges => 'Челленджи';
+
+  @override
+  String get tabSettings => 'Настройки';
+
+  @override
+  String get startupFailedTitle => 'Не удалось\nзагрузить данные';
+
+  @override
+  String get startupFailedBody => 'Твой прогресс не потерян.';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get onbWelcomeTitle => 'Ты уже сделал первый шаг';
+
+  @override
+  String get onbWelcomeBody =>
+      'Ответь на несколько вопросов, и мы составим план именно для тебя. Это займёт пару минут.';
+
+  @override
+  String get onbStart => 'Начать';
+
+  @override
+  String get onbReady => 'Я готов';
+
+  @override
+  String get onbSkip => 'Пропустить';
+
+  @override
+  String get onbNext => 'Дальше';
+
+  @override
+  String get onbCigsTitle => 'Сколько сигарет в день ты куришь?';
+
+  @override
+  String get onbPerDay => 'в день';
+
+  @override
+  String get onbPriceTitle => 'Сколько стоит пачка?';
+
+  @override
+  String get onbPriceSubtitle =>
+      'Так мы посчитаем, сколько денег ты сэкономишь.';
+
+  @override
+  String get onbPackPrice => 'Цена пачки';
+
+  @override
+  String get onbCurrencyLabel => 'ВАЛЮТА';
+
+  @override
+  String get onbOtherCurrency => 'Другая';
+
+  @override
+  String get onbCustomCurrency => 'Своя валюта';
+
+  @override
+  String get onbCustomCurrencyHint => 'Например, сом';
+
+  @override
+  String get onbCigsPerPack => 'сигарет в пачке';
+
+  @override
+  String get onbYearsTitle => 'Сколько лет ты куришь?';
+
+  @override
+  String get onbYears => 'лет';
+
+  @override
+  String get onbTriggersTitle => 'Когда тянет сильнее всего?';
+
+  @override
+  String get onbTriggersSubtitle =>
+      'Выбери всё, что подходит. Это можно пропустить и дополнить позже.';
+
+  @override
+  String get onbMotivationTitle => 'Почему ты хочешь бросить?';
+
+  @override
+  String get onbMotivationSubtitle => 'Мы покажем это в трудную минуту.';
+
+  @override
+  String get onbOwnWords => 'Своими словами';
+
+  @override
+  String get onbOptional => 'Необязательно';
+
+  @override
+  String get onbModeTitle => 'Как будем бросать?';
+
+  @override
+  String get onbModeCold => 'Сразу';
+
+  @override
+  String get onbModeColdSub => 'С выбранной даты ни одной сигареты';
+
+  @override
+  String get onbModeGradual => 'Постепенно';
+
+  @override
+  String get onbModeGradualSub =>
+      'Каждую неделю меньше, пока не дойдём до нуля';
+
+  @override
+  String get onbStartDate => 'Дата старта';
+
+  @override
+  String get onbDone => 'Готово';
+
+  @override
+  String get onbSummaryTitle => 'Твой план готов';
+
+  @override
+  String get onbSumStart => 'Старт';
+
+  @override
+  String get onbSumMode => 'Способ';
+
+  @override
+  String get onbSumByWeek => 'По неделям';
+
+  @override
+  String get onbSumMonth => 'Сэкономишь за месяц';
+
+  @override
+  String get onbSumYear => 'Сэкономишь за год';
+
+  @override
+  String get onbSumReason => 'Твоя причина';
+
+  @override
+  String get onbAdvice => 'Совет';
+
+  @override
+  String get onbDoctor =>
+      'При таком стаже и количестве сигарет стоит обсудить с врачом никотинзаместительную терапию. Это повышает шансы на успех.';
+
+  @override
+  String get trigCoffee => 'Кофе';
+
+  @override
+  String get trigStress => 'Стресс';
+
+  @override
+  String get trigAlcohol => 'Алкоголь';
+
+  @override
+  String get trigAfterMeal => 'После еды';
+
+  @override
+  String get trigWorkBreak => 'Перерыв на работе';
+
+  @override
+  String get trigCompany => 'Компания';
+
+  @override
+  String get trigBoredom => 'Скука';
+
+  @override
+  String get motHealth => 'Здоровье';
+
+  @override
+  String get motFamily => 'Семья';
+
+  @override
+  String get motMoney => 'Деньги';
+
+  @override
+  String get motSport => 'Спорт';
+
+  @override
+  String get motPregnancy => 'Беременность';
+
+  @override
+  String get motFreedom => 'Свобода от зависимости';
+
+  @override
+  String get helperLink => 'Хочу помочь близкому бросить';
+
+  @override
+  String get helperTitle => 'Помочь бросить';
+
+  @override
+  String get helperIntro =>
+      'Давление и чувство вины почти не работают. Работают факты, терпение и твоя поддержка. Начни с цифр: о них проще всего говорить спокойно.';
+
+  @override
+  String get helperCalcHeader => 'Сколько стоят сигареты';
+
+  @override
+  String get helperCigsPerDay => 'Сигарет в день';
+
+  @override
+  String get helperPackPrice => 'Цена пачки';
+
+  @override
+  String get helperPerMonth => 'В месяц';
+
+  @override
+  String get helperPerYear => 'В год';
+
+  @override
+  String get helperPerTenYears => 'За 10 лет';
+
+  @override
+  String get helperTalkHeader => 'Как говорить об этом';
+
+  @override
+  String get helperDo1 =>
+      'Спроси, почему человек курит, и выслушай без осуждения.';
+
+  @override
+  String get helperDo2 => 'Говори, что он тебе дорог, а не что курить плохо.';
+
+  @override
+  String get helperDo3 =>
+      'Предложи конкретную помощь: прогулка вместе, звонок в трудную минуту.';
+
+  @override
+  String get helperDo4 => 'Радуйся каждому дню без сигарет, даже одному.';
+
+  @override
+  String get helperDont1 =>
+      'Не пилить, не стыдить, не пугать. От этого курят больше.';
+
+  @override
+  String get helperDont2 =>
+      'Не считай срыв провалом. Большинству нужно несколько попыток.';
+
+  @override
+  String get helperDont3 => 'Не прятать сигареты и не ставить ультиматумов.';
+
+  @override
+  String get helperDoHeader => 'Что работает';
+
+  @override
+  String get helperDontHeader => 'Что не работает';
+
+  @override
+  String get helperShare => 'Отправить цифры';
+
+  @override
+  String helperShareText(String perYear, String perTenYears) {
+    return 'Я посчитал(а): курение стоит примерно $perYear в год и $perTenYears за 10 лет. Я не осуждаю. Просто хочу, чтобы ты был(а) здоров(а), и помогу, чем смогу. В этом помогает приложение NoSmoke.';
+  }
+
+  @override
+  String get helperBack => 'Назад';
+
+  @override
+  String get onbRemindersTitle => 'Напоминания';
+
+  @override
+  String get onbRemindersBody =>
+      'Утренняя мотивация, вечерний чек-ин и предупреждение перед самыми трудными часами. С ними легче не сорваться.';
+
+  @override
+  String cigsUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'сигарет',
+      many: 'сигарет',
+      few: 'сигареты',
+      one: 'сигарета',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'дней',
+      many: 'дней',
+      few: 'дня',
+      one: 'день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durDays(int d, String hms) {
+    return '$d д $hms';
+  }
+
+  @override
+  String get agoJustNow => 'только что';
+
+  @override
+  String agoMinutes(int n) {
+    return '$n мин назад';
+  }
+
+  @override
+  String agoHours(int n) {
+    return '$n ч назад';
+  }
+
+  @override
+  String get agoYesterday => 'вчера';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get done => 'Готово';
+
+  @override
+  String get yourReason => 'Твоя причина';
+
+  @override
+  String get support => 'Поддержка';
+
+  @override
+  String get progToday => 'Сегодня';
+
+  @override
+  String progMoreMessages(int n) {
+    return 'И ещё сообщений: $n';
+  }
+
+  @override
+  String get progMessageFromLoved => 'Сообщение от близкого';
+
+  @override
+  String get progWeeklyTitle => 'Итоги недели';
+
+  @override
+  String get progWeeklySub => 'Победы, триггеры, экономия';
+
+  @override
+  String get progRelapseBtn => 'Я сорвался(ась)';
+
+  @override
+  String progMaintenance(String title) {
+    return 'Режим закрепления · $title';
+  }
+
+  @override
+  String get progSmokedOne => 'Я выкурил(а) ещё одну';
+
+  @override
+  String get goalHeader => 'Цель';
+
+  @override
+  String get goalSet => 'Поставить цель';
+
+  @override
+  String get goalSetSub => 'На что копишь? Деньги станут ближе';
+
+  @override
+  String goalReached(String amount) {
+    return 'Цель достигнута! $amount накоплено.';
+  }
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved из $target';
+  }
+
+  @override
+  String goalDaysLeft(int n, String unit) {
+    return ' · осталось примерно $n $unit';
+  }
+
+  @override
+  String get sosButton => 'Хочу курить — помогите';
+
+  @override
+  String get progBeforeStart => 'До старта';
+
+  @override
+  String progStartOn(String date) {
+    return 'Старт: $date';
+  }
+
+  @override
+  String get progSmokeFree => 'Без сигарет';
+
+  @override
+  String progDay(int n) {
+    return 'День программы: $n';
+  }
+
+  @override
+  String progRelapses(int n) {
+    return ' · срывов: $n';
+  }
+
+  @override
+  String get progLimitToday => 'Лимит на сегодня';
+
+  @override
+  String progDayQuitOn(int n, String date) {
+    return 'День программы: $n. Совсем бросаешь $date.';
+  }
+
+  @override
+  String get dayClean => 'без срывов';
+
+  @override
+  String get dayRelapse => 'срыв';
+
+  @override
+  String get dayNotStarted => 'до старта';
+
+  @override
+  String durDH(int d, int h) {
+    return '$dд $hч';
+  }
+
+  @override
+  String durHM(int h, int m) {
+    return '$hч $mм';
+  }
+
+  @override
+  String get statSaved => 'Сэкономлено';
+
+  @override
+  String get statAvoided => 'Не выкурено';
+
+  @override
+  String get statLife => 'Жизни вернулось';
+
+  @override
+  String get progAllMilestones => 'Все вехи здоровья пройдены';
+
+  @override
+  String progNextMilestone(String title) {
+    return 'Следующая веха · $title';
+  }
+
+  @override
+  String get sosTip1 => 'Выпей стакан холодной воды маленькими глотками';
+
+  @override
+  String get sosTip2 => 'Пройдись или сделай 10 приседаний';
+
+  @override
+  String get sosTip3 => 'Пожуй жвачку или погрызи морковь';
+
+  @override
+  String get sosTip4 => 'Умойся холодной водой';
+
+  @override
+  String get sosTip5 => 'Напиши другу или близкому';
+
+  @override
+  String get sosFallbackWhy => 'Ты уже далеко зашёл(ла). Не сдавайся сейчас.';
+
+  @override
+  String get sosPhoneFail => 'Не удалось открыть телефон';
+
+  @override
+  String get sosOvercameSnack => 'Молодец! Ещё одна тяга позади.';
+
+  @override
+  String get sosTitle => 'Тяга пройдёт';
+
+  @override
+  String get sosTimeDone => 'Пять минут прошло';
+
+  @override
+  String get sosTimeLeft => 'Осталось';
+
+  @override
+  String get sosWeakened => 'Тяга должна ослабнуть. Ты справился(ась).';
+
+  @override
+  String get sosLasts => 'Обычно тяга длится 3–5 минут. Просто переживи её.';
+
+  @override
+  String get sosInhale => 'Вдох…';
+
+  @override
+  String get sosExhale => 'Выдох…';
+
+  @override
+  String get sosDistract => 'Чем отвлечься';
+
+  @override
+  String get sosWhatTriggered => 'ЧТО ВЫЗВАЛО ТЯГУ?';
+
+  @override
+  String get sosWhatHelped => 'ЧТО ПОМОГЛО?';
+
+  @override
+  String get sosCallFriend => 'Позвонить другу';
+
+  @override
+  String sosCallName(String name) {
+    return 'Позвонить: $name';
+  }
+
+  @override
+  String get sosOvercame => 'Справился(ась)';
+
+  @override
+  String get sosSmokedAnyway => 'Всё же закурил(а)';
+
+  @override
+  String get coWater => 'Вода';
+
+  @override
+  String get coWalk => 'Прогулка';
+
+  @override
+  String get coBreath => 'Дыхание';
+
+  @override
+  String get coGum => 'Жвачка';
+
+  @override
+  String get coCall => 'Звонок другу';
+
+  @override
+  String get coSquats => 'Приседания';
+
+  @override
+  String get coWash => 'Умывание';
+
+  @override
+  String get setTitle => 'Настройки';
+
+  @override
+  String get setByPlan => 'По плану';
+
+  @override
+  String get setReminders => 'Напоминания';
+
+  @override
+  String get setRemindersSub =>
+      'Утренняя мотивация, вечерний чек-ин и предупреждение перед опасным временем';
+
+  @override
+  String get setNoPermission =>
+      'Нет разрешения на уведомления. Разреши их в настройках системы.';
+
+  @override
+  String get setPlan => 'План';
+
+  @override
+  String get setStartDate => 'Дата старта';
+
+  @override
+  String get setMode => 'Способ';
+
+  @override
+  String get setLimit => 'Лимит в день';
+
+  @override
+  String get setLimitPlan => 'Сейчас по плану';
+
+  @override
+  String get setLimitCustom => 'Установлен тобой';
+
+  @override
+  String get setCurrency => 'Валюта';
+
+  @override
+  String get setCurrencyNone => 'Не задана';
+
+  @override
+  String get setCommunity => 'Сообщество и ИИ';
+
+  @override
+  String get setServerFooter =>
+      'Сервер нужен для ленты и близких. Подключение анонимное: приложение получает случайный псевдоним.';
+
+  @override
+  String get setServer => 'Сервер';
+
+  @override
+  String setConnectedAs(String nick) {
+    return 'Подключён как $nick';
+  }
+
+  @override
+  String get setNotConnected => 'Не подключён';
+
+  @override
+  String get setDisconnect => 'Отключить и удалить мои данные';
+
+  @override
+  String get setDisconnectSub =>
+      'Посты, связи и сводка будут удалены с сервера';
+
+  @override
+  String get setDisconnectQ => 'Отключить сервер?';
+
+  @override
+  String get setDisconnectMsg => 'Твои данные на сервере будут удалены.';
+
+  @override
+  String get setSubscription => 'Подписка';
+
+  @override
+  String get setSubActive => 'Активна';
+
+  @override
+  String get setSubFeatures => 'Итоги недели, виджеты';
+
+  @override
+  String get setData => 'Данные';
+
+  @override
+  String get setReset => 'Начать заново';
+
+  @override
+  String get setResetSub => 'Удалит профиль, дневник и срывы';
+
+  @override
+  String get setResetQ => 'Начать заново?';
+
+  @override
+  String get setResetMsg => 'Все данные будут удалены.';
+
+  @override
+  String get setFriend => 'Друг для звонка в SOS';
+
+  @override
+  String get setFriendNone => 'Не задан';
+
+  @override
+  String get setRemoveContact => 'Удалить контакт';
+
+  @override
+  String get curTitle => 'Валюта';
+
+  @override
+  String get curCustom => 'Своя валюта';
+
+  @override
+  String get friendTitle => 'Кому звонить в трудную минуту?';
+
+  @override
+  String get friendName => 'Имя';
+
+  @override
+  String get friendPhone => 'Телефон';
+
+  @override
+  String get friendBadPhone => 'Введи корректный номер';
+
+  @override
+  String relMsg(int days, String money) {
+    return 'Это часть пути. Ты уже $days дн. в программе, сэкономлено $money. Продолжаем!';
+  }
+
+  @override
+  String get relTitle => 'Бывает. Это не конец';
+
+  @override
+  String get relBody =>
+      'Срыв не обнуляет твой прогресс. Дни в программе, деньги и достижения остаются с тобой. Важно понять, что пошло не так, и продолжить.';
+
+  @override
+  String get relHowMany => 'Сколько сигарет выкурено?';
+
+  @override
+  String get relTrigger => 'Что спровоцировало?';
+
+  @override
+  String get relSave => 'Записать и продолжить';
+
+  @override
+  String get goalNew => 'Новая цель';
+
+  @override
+  String get goalSheetSub => 'На что хочешь потратить сэкономленные деньги?';
+
+  @override
+  String get goalName => 'Название';
+
+  @override
+  String get goalNameHint => 'Например, кроссовки';
+
+  @override
+  String get goalAmount => 'Сумма';
+
+  @override
+  String goalAmountCur(String cur) {
+    return 'Сумма, $cur';
+  }
+
+  @override
+  String get goalDelete => 'Удалить цель';
+
+  @override
+  String get diaryTitle => 'Дневник';
+
+  @override
+  String get diaryAdd => 'Добавить запись';
+
+  @override
+  String diaryEntries(int n) {
+    return 'Записи · $n';
+  }
+
+  @override
+  String get diaryNoTrigger => 'Без триггера';
+
+  @override
+  String diaryStrength(int n) {
+    return ' · сила $n/5';
+  }
+
+  @override
+  String diaryHelped(String what) {
+    return ' · помогло: $what';
+  }
+
+  @override
+  String get diaryEmptyTitle => 'Пока пусто';
+
+  @override
+  String get diaryEmptyBody =>
+      'Записей пока нет. Отмечай моменты, когда тянет курить, и приложение найдёт твои триггеры.';
+
+  @override
+  String get diaryNeedMore =>
+      'Добавь ещё пару записей, и здесь появятся твои закономерности.';
+
+  @override
+  String diaryMostOften(String trigger) {
+    return 'Чаще всего тянет: $trigger.';
+  }
+
+  @override
+  String diaryPeak(String hour) {
+    return 'Пик тяги около $hour:00. В это время пришлём напоминание.';
+  }
+
+  @override
+  String get diaryPatterns => 'Твои закономерности';
+
+  @override
+  String get diaryNewEntry => 'Новая запись';
+
+  @override
+  String get diaryIntensity => 'СИЛА ТЯГИ';
+
+  @override
+  String get diaryNote => 'Заметка';
+
+  @override
+  String get riskTitle => 'Скоро опасное время';
+
+  @override
+  String get riskUsually => 'Обычно в это время тянет курить.';
+
+  @override
+  String riskUsuallyTrigger(String trigger) {
+    return 'Обычно в это время тянет курить ($trigger).';
+  }
+
+  @override
+  String riskHelped(String what) {
+    return 'В прошлый раз помогло: $what.';
+  }
+
+  @override
+  String get riskPlan => 'Приготовь план.';
+
+  @override
+  String get healthTitle => 'Здоровье';
+
+  @override
+  String get healthTabTimeline => 'Таймлайн';
+
+  @override
+  String get healthTabAchievements => 'Достижения';
+
+  @override
+  String get healthTabMetrics => 'Показатели';
+
+  @override
+  String get healthTimelineLater =>
+      'Таймлайн запустится, когда начнётся полный отказ.';
+
+  @override
+  String healthUnlocked(int n, int total) {
+    return 'Получено $n из $total';
+  }
+
+  @override
+  String get hm1t => '20 минут';
+
+  @override
+  String get hm1d => 'Пульс и давление приходят в норму.';
+
+  @override
+  String get hm2t => '8 часов';
+
+  @override
+  String get hm2d =>
+      'Уровень угарного газа в крови снижается, кислорода становится больше.';
+
+  @override
+  String get hm3t => '24 часа';
+
+  @override
+  String get hm3d => 'Риск сердечного приступа начинает снижаться.';
+
+  @override
+  String get hm4t => '48 часов';
+
+  @override
+  String get hm4d =>
+      'Обоняние и вкус заметно улучшаются, никотин выводится из организма.';
+
+  @override
+  String get hm5t => '72 часа';
+
+  @override
+  String get hm5d => 'Дышать становится легче, бронхи расслабляются.';
+
+  @override
+  String get hm6t => '2 недели';
+
+  @override
+  String get hm6d =>
+      'Улучшается кровообращение, легче ходить и заниматься спортом.';
+
+  @override
+  String get hm7t => '1 месяц';
+
+  @override
+  String get hm7d => 'Кашель и одышка уменьшаются, легкие начинают очищаться.';
+
+  @override
+  String get hm8t => '3 месяца';
+
+  @override
+  String get hm8d => 'Функция лёгких заметно улучшается.';
+
+  @override
+  String get hm9t => '1 год';
+
+  @override
+  String get hm9d =>
+      'Риск ишемической болезни сердца вдвое ниже, чем у курильщика.';
+
+  @override
+  String get hdPlusTitle => 'Показатели здоровья в NoSmoke+';
+
+  @override
+  String get hdPlusBody =>
+      'Смотри, как менялся твой пульс покоя и активность после отказа от курения.';
+
+  @override
+  String get learnMore => 'Подробнее';
+
+  @override
+  String get hdRealTitle => 'Покажем реальный прогресс';
+
+  @override
+  String get hdRealBody =>
+      'Подключи Apple Health или Health Connect: мы только читаем пульс покоя и шаги и сравниваем период до отказа с последними двумя неделями. Данные остаются на устройстве.';
+
+  @override
+  String get hdDenied =>
+      'Доступ не выдан. Разреши чтение в настройках здоровья.';
+
+  @override
+  String get hdUnavailable =>
+      'На этом устройстве данные о здоровье недоступны.';
+
+  @override
+  String get hdConnect => 'Подключить здоровье';
+
+  @override
+  String get hdTooLittle =>
+      'Пока мало данных. Нужно хотя бы 3 дня с пульсом или шагами после отказа от курения.';
+
+  @override
+  String get hdLast2Weeks => 'За последние 2 недели';
+
+  @override
+  String get hdFooter =>
+      'Сравнение с двумя неделями до отказа. Это не медицинская оценка.';
+
+  @override
+  String get hdRestingHr => 'Пульс покоя';
+
+  @override
+  String get hdBpm => 'уд/мин';
+
+  @override
+  String get hdSteps => 'Шагов в день';
+
+  @override
+  String hdDelta(String sign, int value, String unit) {
+    return '$sign$value$unit к периоду до отказа';
+  }
+
+  @override
+  String get achSeed => 'Семя';
+
+  @override
+  String get achSprout => 'Росток';
+
+  @override
+  String get achShoot => 'Побег';
+
+  @override
+  String get achBud => 'Бутон';
+
+  @override
+  String get achBloom => 'Цветение';
+
+  @override
+  String get achTree => 'Крепкое дерево';
+
+  @override
+  String get achCrown => 'Золотая крона';
+
+  @override
+  String get achBreath => 'Первый вдох';
+
+  @override
+  String get achAir => 'Чистый воздух';
+
+  @override
+  String get achLungs => 'Полные лёгкие';
+
+  @override
+  String achDaysTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дней',
+      many: '$n дней',
+      few: '$n дня',
+      one: '$n день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achDaysDesc(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дней',
+      many: '$n дней',
+      few: '$n дня',
+      one: '$n день',
+    );
+    return '$_temp0 без сигарет';
+  }
+
+  @override
+  String achCigsTitle(int n) {
+    return '$n сигарет';
+  }
+
+  @override
+  String achCigsDesc(int n) {
+    return '$n сигарет не выкурено';
+  }
+
+  @override
+  String achPillDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ДНЕЙ',
+      many: '$n ДНЕЙ',
+      few: '$n ДНЯ',
+      one: '$n ДЕНЬ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String achPillCigs(int n) {
+    return '$n ШТ';
+  }
+
+  @override
+  String achProgDays(int cur, int val) {
+    return '$cur из $val дней';
+  }
+
+  @override
+  String achProgCigs(int cur, int val) {
+    return '$cur из $val сигарет';
+  }
+
+  @override
+  String get achNew => 'НОВОЕ ДОСТИЖЕНИЕ';
+
+  @override
+  String get achGreat => 'Круто!';
+
+  @override
+  String get wd1 => 'понедельник';
+
+  @override
+  String get wd2 => 'вторник';
+
+  @override
+  String get wd3 => 'среду';
+
+  @override
+  String get wd4 => 'четверг';
+
+  @override
+  String get wd5 => 'пятницу';
+
+  @override
+  String get wd6 => 'субботу';
+
+  @override
+  String get wd7 => 'воскресенье';
+
+  @override
+  String get weekLetters => 'ПВСЧПСВ';
+
+  @override
+  String get wrAdviceRelapse =>
+      'Срыв на этой неделе — не провал. Запиши, что его спровоцировало, и заранее подготовь замену на этот момент.';
+
+  @override
+  String get wrAdviceNoHelper => 'Придумай, чем заменить этот момент.';
+
+  @override
+  String wrAdviceHelper(String what) {
+    return 'В такие моменты помогало: $what.';
+  }
+
+  @override
+  String wrAdviceTrigger(String trigger, String helper) {
+    return 'Главный триггер недели — $trigger. $helper';
+  }
+
+  @override
+  String get wrAdviceCalm =>
+      'Спокойная неделя. Так держать. Если тяга вернётся, отметь её в дневнике.';
+
+  @override
+  String get wrAdviceTrack =>
+      'Отмечай, что вызывает тягу: через пару недель приложение покажет твои закономерности.';
+
+  @override
+  String get wrShareTitle => 'Моя неделя без сигарет:';
+
+  @override
+  String wrShareClean(int n, int total) {
+    return 'Дней без срывов: $n из $total';
+  }
+
+  @override
+  String wrShareAvoided(int n) {
+    return 'Не выкурено: $n';
+  }
+
+  @override
+  String wrShareSaved(String amount) {
+    return 'Сэкономлено: $amount';
+  }
+
+  @override
+  String wrShareCravings(int n, int total) {
+    return 'Тяга пережита: $n из $total';
+  }
+
+  @override
+  String get wrTitle => 'Итоги недели';
+
+  @override
+  String wrOf(int n) {
+    return ' из $n';
+  }
+
+  @override
+  String get wrCleanDays => 'ДНЕЙ БЕЗ СРЫВОВ';
+
+  @override
+  String get wrAvoided => 'Не выкурено';
+
+  @override
+  String get wrSaved => 'Сэкономлено';
+
+  @override
+  String get wrCravings => 'Тяга пережита';
+
+  @override
+  String wrOfPair(int n, int total) {
+    return '$n из $total';
+  }
+
+  @override
+  String get wrRelapses => 'Срывов';
+
+  @override
+  String get wrHardestDay => 'Самый тяжёлый день';
+
+  @override
+  String get wrTopTrigger => 'Главный триггер';
+
+  @override
+  String get wrTopHelper => 'Чаще всего помогало';
+
+  @override
+  String get wrNextWeek => 'На следующую неделю';
+
+  @override
+  String get wrShareBtn => 'Поделиться итогами';
+
+  @override
+  String get chUnitDays => 'дн.';
+
+  @override
+  String get chUnitTimes => 'раз';
+
+  @override
+  String get ch1t => 'Неделя без срывов';
+
+  @override
+  String get ch1d => '7 дней подряд без срывов';
+
+  @override
+  String get ch2t => 'Две недели без срывов';
+
+  @override
+  String get ch2d => '14 дней подряд без срывов';
+
+  @override
+  String get ch3t => 'Месяц без срывов';
+
+  @override
+  String get ch3d => '30 дней подряд без срывов';
+
+  @override
+  String get ch4t => '10 побед над тягой';
+
+  @override
+  String get ch4d => 'Отметь в дневнике 10 раз, когда справился(ась)';
+
+  @override
+  String get ch5t => '30 побед над тягой';
+
+  @override
+  String get ch5d => 'Отметь в дневнике 30 раз, когда справился(ась)';
+
+  @override
+  String get chHeader => 'Вызовы';
+
+  @override
+  String get chDone => 'Выполнено!';
+
+  @override
+  String chProgress(int n, int goal, String unit) {
+    return '$n из $goal $unit';
+  }
+
+  @override
+  String get chAccept => 'Принять вызов';
+
+  @override
+  String get chRestart => 'Начать заново';
+
+  @override
+  String get chLeave => 'Выйти';
+
+  @override
+  String get remMorningTitle => 'Доброе утро!';
+
+  @override
+  String get remMorningBody => 'Ещё один день без сигарет. У тебя получится.';
+
+  @override
+  String remMorningWhy(String why) {
+    return 'Твоя причина: $why. Сегодня ты справишься.';
+  }
+
+  @override
+  String get remEveningTitle => 'Как прошёл день?';
+
+  @override
+  String get remEveningBody => 'Отметь, была ли тяга. Это занимает полминуты.';
+
+  @override
+  String get remWeeklyTitle => 'Итоги недели готовы';
+
+  @override
+  String get remWeeklyBody =>
+      'Посмотри, как прошла твоя неделя: победы, триггеры и экономия.';
+
+  @override
+  String get notifChannel => 'Ежедневная поддержка';
+
+  @override
+  String get notifChannelDesc => 'Напоминания и поддержка в трудные моменты';
+
+  @override
+  String get mt1t => 'Стресс — главный риск';
+
+  @override
+  String get mt1b =>
+      'Через 3 месяца срывы чаще всего случаются из-за стресса. Заведи 2–3 безопасных способа разгрузки: прогулка, дыхание, звонок.';
+
+  @override
+  String get mt2t => 'Не «одну для вкуса»';
+
+  @override
+  String get mt2b =>
+      'Одна сигарета почти всегда возвращает привычку. Решение «я не курю» проще, чем решение «сколько можно».';
+
+  @override
+  String get mt3t => 'Держи вехи здоровья на виду';
+
+  @override
+  String get mt3b =>
+      'Открывай раздел «Здоровье» раз в неделю: видимый прогресс поддерживает мотивацию лучше, чем сила воли.';
+
+  @override
+  String get mt4t => 'Двигайся';
+
+  @override
+  String get mt4b =>
+      'Регулярная активность снижает тягу и помогает не набрать вес, частую причину возвращения к курению.';
+
+  @override
+  String get pfWeekly => 'Итоги недели';
+
+  @override
+  String get pfWidgets => 'Виджеты';
+
+  @override
+  String get pfHealth => 'Показатели здоровья';
+
+  @override
+  String get pwTitle => 'Больше поддержки, когда она нужна';
+
+  @override
+  String get pwFreeForever =>
+      'SOS, счётчик, дневник и напоминания остаются бесплатными навсегда.';
+
+  @override
+  String pwFeatureIncluded(String feature) {
+    return '«$feature» входит в подписку. SOS, счётчик, дневник и напоминания остаются бесплатными.';
+  }
+
+  @override
+  String get pwIncluded => 'Что входит';
+
+  @override
+  String get pwStoreDown => 'Магазин сейчас недоступен. Попробуй позже.';
+
+  @override
+  String get pwRestore => 'Восстановить покупки';
+
+  @override
+  String get wgSoon => 'Скоро старт';
+
+  @override
+  String wgSaved(String amount) {
+    return 'Сэкономлено: $amount';
+  }
+
+  @override
+  String wgDays(int n) {
+    return 'Дней в программе: $n';
+  }
+
+  @override
+  String get cmAsk => 'Попроси поддержки';
+
+  @override
+  String get cmAskBody =>
+      'Поделись прогрессом с друзьями и близкими. Их поддержка помогает не сорваться.';
+
+  @override
+  String get cmShareProgress => 'Поделиться прогрессом';
+
+  @override
+  String get cmTips => 'Советы';
+
+  @override
+  String get cmLovedTitle => 'Близкие';
+
+  @override
+  String get cmLovedBody =>
+      'Пригласи близкого человека: он увидит твои дни без сигарет и сможет присылать ободрение. Или стань поддержкой для друга. Для этого нужен сервер.';
+
+  @override
+  String cmSosAt(String nick, String when) {
+    return '$nick нажал(а) SOS $when';
+  }
+
+  @override
+  String get cmSosBody => 'Самое время написать пару тёплых слов.';
+
+  @override
+  String get cmMyLoved => 'Мои близкие';
+
+  @override
+  String get cmPrivacy =>
+      'Близкие видят только дни без сигарет и дни в программе. Деньги, срывы и дневник не передаются.';
+
+  @override
+  String get cmNoOne => 'Пока никого. Пригласи близкого по коду.';
+
+  @override
+  String cmSince(String date) {
+    return 'С $date';
+  }
+
+  @override
+  String cmDisconnect(String nick) {
+    return 'Отключить $nick';
+  }
+
+  @override
+  String get cmInvite => 'Пригласить близкого';
+
+  @override
+  String get cmISupport => 'Я поддерживаю';
+
+  @override
+  String cmFriendStats(String free, String prog) {
+    return '$free без сигарет · в программе $prog';
+  }
+
+  @override
+  String get cmCheer => 'Поддержать';
+
+  @override
+  String get cmEnterCode => 'Ввести код друга';
+
+  @override
+  String get cmInviteCode => 'Код приглашения';
+
+  @override
+  String get cmInviteCodeSub => 'Действует 7 дней и подходит одному человеку.';
+
+  @override
+  String get cmSendCode => 'Отправить код';
+
+  @override
+  String cmInviteText(String code) {
+    return 'Я бросаю курить и прошу тебя поддержать меня. Установи NoSmoke, открой «Сообщество → Поддержка → Ввести код друга» и введи код: $code';
+  }
+
+  @override
+  String cmNowSupporting(String nick) {
+    return 'Теперь ты поддерживаешь: $nick';
+  }
+
+  @override
+  String get cmFriendCode => 'Код друга';
+
+  @override
+  String get cmFriendCodeSub => 'Введи 6 символов из приглашения.';
+
+  @override
+  String get cmConnect => 'Подключиться';
+
+  @override
+  String get cmSent => 'Сообщение отправлено';
+
+  @override
+  String cmCheerTitle(String nick) {
+    return 'Поддержать: $nick';
+  }
+
+  @override
+  String cmDaysFree(String n) {
+    return '$n без сигарет';
+  }
+
+  @override
+  String get cmOrWrite => 'ИЛИ НАПИШИ СВОЁ';
+
+  @override
+  String get cmSend => 'Отправить';
+
+  @override
+  String get cmFeedTitle => 'Лента сообщества';
+
+  @override
+  String get cmFeedBody =>
+      'Здесь люди анонимно делятся успехами и поддерживают друг друга. Лента работает через сервер: подключи его, и она появится.';
+
+  @override
+  String cmYouAre(String nick) {
+    return 'Ты: $nick';
+  }
+
+  @override
+  String get cmWrite => 'Написать';
+
+  @override
+  String get cmRules =>
+      'Анонимно. Без ссылок и оскорблений. Нарушения можно скрыть жалобой.';
+
+  @override
+  String get retry2 => 'Повторить';
+
+  @override
+  String get cmQuiet =>
+      'Пока тихо. Напиши первым: поделись, как проходит твой день.';
+
+  @override
+  String get cmFeed => 'Лента';
+
+  @override
+  String get cmPostActions => 'Действия с постом';
+
+  @override
+  String get cmReport => 'Пожаловаться';
+
+  @override
+  String get cmNewPost => 'Новая запись';
+
+  @override
+  String get cmNewPostSub => 'Её увидят все. Не пиши личные данные.';
+
+  @override
+  String get cmPostHint => 'Как проходит твой день без сигарет?';
+
+  @override
+  String get cmPublish => 'Опубликовать';
+
+  @override
+  String get cmComments => 'Комментарии';
+
+  @override
+  String get cmNoComments => 'Пока нет комментариев.';
+
+  @override
+  String get cmCommentHint => 'Напиши поддерживающее слово';
+
+  @override
+  String get cmTitle => 'Сообщество';
+
+  @override
+  String get cmTabChallenges => 'Челленджи';
+
+  @override
+  String get cmTabFeed => 'Лента';
+
+  @override
+  String get cmTabSupport => 'Поддержка';
+
+  @override
+  String get cmConnectServer => 'Подключить сервер';
+
+  @override
+  String get tip1t => 'Тяга проходит сама';
+
+  @override
+  String get tip1b =>
+      'Острая тяга длится 3–5 минут. Пережди её: выпей воды, подыши, займи руки. Кнопка SOS на главном экране поможет.';
+
+  @override
+  String get tip2t => 'Расскажи близким';
+
+  @override
+  String get tip2b =>
+      'Люди, которые делятся планом с друзьями или семьёй, чаще доводят дело до конца. Поделись прогрессом и попроси поддержки.';
+
+  @override
+  String get tip3t => 'Знай свои триггеры';
+
+  @override
+  String get tip3b =>
+      'Кофе, стресс, алкоголь, перекуры в компании. Веди дневник, и приложение покажет, когда тебя ждёт опасное время.';
+
+  @override
+  String get tip4t => 'Замени ритуал';
+
+  @override
+  String get tip4b =>
+      'Привычка держится на ритуале. На месте перекура сделай что-то другое: прогулка, чай, несколько вдохов у окна.';
+
+  @override
+  String get tip5t => 'Срыв — не провал';
+
+  @override
+  String get tip5b =>
+      'Большинство людей бросают не с первой попытки. Запиши срыв, пойми причину и продолжай. Прогресс не обнуляется.';
+
+  @override
+  String get tip6t => 'Поговори с врачом';
+
+  @override
+  String get tip6b =>
+      'Никотинзаместительная терапия и консультация врача заметно повышают шансы, особенно при большом стаже.';
+
+  @override
+  String get shSoon =>
+      'Я решил(а) бросить курить и начинаю скоро. Поддержи меня!';
+
+  @override
+  String shDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дней',
+      many: '$n дней',
+      few: '$n дня',
+      one: '$n день',
+    );
+    return 'Я не курю уже $_temp0!';
+  }
+
+  @override
+  String shOnWay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дней',
+      many: '$n дней',
+      few: '$n дня',
+      one: '$n день',
+    );
+    return 'Я бросаю курить, и я уже $_temp0 в пути!';
+  }
+
+  @override
+  String shStats(int n, String amount) {
+    return 'Не выкурено сигарет: $n, сэкономлено: $amount.';
+  }
+
+  @override
+  String get shAsk => 'Поддержи меня, мне это важно.';
+
+  @override
+  String get anon => 'Аноним';
+
+  @override
+  String get cheer1 => 'Ты молодец!';
+
+  @override
+  String get cheer2 => 'Я в тебя верю';
+
+  @override
+  String get cheer3 => 'Горжусь тобой';
+
+  @override
+  String get cheer4 => 'Держись, тяга пройдёт';
+
+  @override
+  String get cheer5 => 'Позвони мне, если тяжело';
+
+  @override
+  String get errInvalidCode => 'Код не найден или уже использован.';
+
+  @override
+  String get errExpired => 'Срок действия кода истёк. Попроси новый.';
+
+  @override
+  String get errOwnCode => 'Это твой собственный код.';
+
+  @override
+  String get errAlreadyLinked => 'Вы уже связаны.';
+
+  @override
+  String get errTooManySupporters => 'У этого человека уже максимум близких.';
+
+  @override
+  String get errRateLimited => 'Слишком часто. Подожди немного.';
+
+  @override
+  String get errNetwork => 'Нет связи с сервером.';
+
+  @override
+  String get errGeneric => 'Что-то пошло не так. Попробуй ещё раз.';
+
+  @override
+  String get errEmpty => 'Напиши хотя бы пару слов.';
+
+  @override
+  String get errTooLong => 'Слишком длинно, сократи текст.';
+
+  @override
+  String get errLinks => 'Ссылки в сообщениях запрещены.';
+
+  @override
+  String get errInappropriate => 'Сообщение нарушает правила сообщества.';
+
+  @override
+  String get srvBadUrl => 'Неверный адрес сервера.';
+
+  @override
+  String get srvNetwork => 'Не удалось связаться с сервером.';
+
+  @override
+  String get srvError => 'Сервер ответил ошибкой.';
+
+  @override
+  String get srvTitle => 'Сервер сообщества';
+
+  @override
+  String get srvBody => 'Нужен для ленты и близких. Подключение анонимное.';
+
+  @override
+  String get srvHint => 'https://адрес-сервера';
+
+  @override
+  String get srvConnect => 'Подключить';
+
+  @override
+  String get shCardTitle => 'Твой прогресс';
+
+  @override
+  String get shCardSend => 'Поделиться';
+
+  @override
+  String get shCardCaption => 'Каждый день без сигарет на счету. #NoSmoke';
+
+  @override
+  String get shCardRow => 'Поделиться карточкой прогресса';
+
+  @override
+  String get shCardRowSub => 'Картинка для сторис или чата';
+
+  @override
+  String get setPrivacy => 'Конфиденциальность';
+
+  @override
+  String get setAnalytics => 'Анонимная статистика';
+
+  @override
+  String get setAnalyticsSub =>
+      'Помогает улучшать приложение: на каких шагах люди уходят, помогает ли SOS. Без имён, дневника и данных о здоровье.';
+}

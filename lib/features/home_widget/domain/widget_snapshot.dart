@@ -1,6 +1,7 @@
 import '../../../core/utils/plural.dart';
 import '../../profile/domain/profile.dart';
 import '../../progress/domain/progress.dart';
+import '../../../l10n/tr.dart';
 
 /// Данные, которые показывает виджет на главном экране.
 class WidgetSnapshot {
@@ -41,27 +42,27 @@ WidgetSnapshot buildWidgetSnapshot(
   DateTime now,
 ) {
   if (!s.started) {
-    return const WidgetSnapshot(
+    return WidgetSnapshot(
       title: 'NoSmoke',
       value: '—',
       unit: '',
-      subtitle: 'Скоро старт',
+      subtitle: tr.wgSoon,
     );
   }
   if (s.streakActive) {
     final d = s.smokeFree.inDays;
     return WidgetSnapshot(
-      title: 'Без сигарет',
+      title: tr.progSmokeFree,
       value: '$d',
       unit: daysWord(d),
-      subtitle: 'Сэкономлено: ${p.money(s.moneySaved)}',
+      subtitle: tr.wgSaved(p.money(s.moneySaved)),
     );
   }
   final limit = p.dailyLimit(now);
   return WidgetSnapshot(
-    title: 'Лимит на сегодня',
+    title: tr.progLimitToday,
     value: '$limit',
-    unit: pluralRu(limit, 'сигарета', 'сигареты', 'сигарет'),
-    subtitle: 'Дней в программе: ${s.daysInProgram}',
+    unit: tr.cigsUnit(limit),
+    subtitle: tr.wgDays(s.daysInProgram),
   );
 }

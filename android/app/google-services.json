@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "851291056230",
+    "project_id": "nosmoke-4c9c3",
+    "storage_bucket": "nosmoke-4c9c3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851291056230:android:361224aa9a90690ef9a5a7",
+        "android_client_info": {
+          "package_name": "com.example.nosmoke"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTs9cNDVn-HcCFadai-QTdkomFQCeue7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851291056230:android:e9e2003004947098f9a5a7",
+        "android_client_info": {
+          "package_name": "kz.nosmoke.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTs9cNDVn-HcCFadai-QTdkomFQCeue7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

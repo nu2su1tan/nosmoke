@@ -1,5 +1,6 @@
 import '../../profile/domain/profile.dart';
 import 'craving_entry.dart';
+import '../../../l10n/tr.dart';
 
 class DiaryInsights {
   const DiaryInsights({
@@ -98,19 +99,19 @@ RiskHint? upcomingRisk(DiaryInsights insights, DateTime now) {
       (start - riskLeadMinutes < 0 &&
           minutes >= start - riskLeadMinutes + 24 * 60);
   if (!inWindow) return null;
-  return RiskHint(title: 'Скоро опасное время', body: riskBody(insights));
+  return RiskHint(title: tr.riskTitle, body: riskBody(insights));
 }
 
 /// Текст подсказки: триггер и то, что помогало в прошлый раз.
 String riskBody(DiaryInsights i) {
   final parts = <String>[
     i.topTrigger == null
-        ? 'Обычно в это время тянет курить.'
-        : 'Обычно в это время тянет курить (${i.topTrigger!.label.toLowerCase()}).',
+        ? tr.riskUsually
+        : tr.riskUsuallyTrigger(i.topTrigger!.label.toLowerCase()),
     if (i.topHelper != null)
-      'В прошлый раз помогло: ${i.topHelper!.toLowerCase()}.'
+      tr.riskHelped(copingLabel(i.topHelper!).toLowerCase())
     else
-      'Приготовь план.',
+      tr.riskPlan,
   ];
   return parts.join(' ');
 }

@@ -1,40 +1,21 @@
-class SupportTip {
-  const SupportTip(this.title, this.body);
+import '../../../l10n/tr.dart';
 
-  final String title;
-  final String body;
+class SupportTip {
+  SupportTip(this._title, this._body);
+
+  final String Function() _title;
+  final String Function() _body;
+
+  String get title => _title();
+  String get body => _body();
 }
 
 /// Проверенные практики, которые помогают не сорваться.
-const supportTips = <SupportTip>[
-  SupportTip(
-    'Тяга проходит сама',
-    'Острая тяга длится 3–5 минут. Пережди её: выпей воды, подыши, '
-        'займи руки. Кнопка SOS на главном экране поможет.',
-  ),
-  SupportTip(
-    'Расскажи близким',
-    'Люди, которые делятся планом с друзьями или семьёй, чаще доводят дело '
-        'до конца. Поделись прогрессом и попроси поддержки.',
-  ),
-  SupportTip(
-    'Знай свои триггеры',
-    'Кофе, стресс, алкоголь, перекуры в компании. Веди дневник, и приложение '
-        'покажет, когда тебя ждёт опасное время.',
-  ),
-  SupportTip(
-    'Замени ритуал',
-    'Привычка держится на ритуале. На месте перекура сделай что-то другое: '
-        'прогулка, чай, несколько вдохов у окна.',
-  ),
-  SupportTip(
-    'Срыв — не провал',
-    'Большинство людей бросают не с первой попытки. Запиши срыв, пойми причину '
-        'и продолжай. Прогресс не обнуляется.',
-  ),
-  SupportTip(
-    'Поговори с врачом',
-    'Никотинзаместительная терапия и консультация врача заметно повышают '
-        'шансы, особенно при большом стаже.',
-  ),
+final supportTips = <SupportTip>[
+  SupportTip(() => tr.tip1t, () => tr.tip1b),
+  SupportTip(() => tr.tip2t, () => tr.tip2b),
+  SupportTip(() => tr.tip3t, () => tr.tip3b),
+  SupportTip(() => tr.tip4t, () => tr.tip4b),
+  SupportTip(() => tr.tip5t, () => tr.tip5b),
+  SupportTip(() => tr.tip6t, () => tr.tip6b),
 ];

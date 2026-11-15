@@ -8,6 +8,7 @@ import '../../../core/ui/app_type.dart';
 import '../../../core/widgets/tick_builder.dart';
 import '../domain/challenge.dart';
 import 'challenge_controller.dart';
+import '../../../l10n/tr.dart';
 
 /// Список челленджей (без собственной прокрутки: живёт внутри страницы).
 class ChallengesList extends StatelessWidget {
@@ -28,7 +29,7 @@ class ChallengesList extends StatelessWidget {
           listenable: controller,
           builder: (context, _) => AppSection(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-            header: 'Вызовы',
+            header: tr.chHeader,
             children: [
               for (final def in challengeDefs)
                 _ChallengeRow(def: def, controller: controller, now: now),
@@ -97,8 +98,8 @@ class _ChallengeRow extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     done
-                        ? 'Выполнено!'
-                        : '$progress из ${def.goal} ${def.unit}',
+                        ? tr.chDone
+                        : tr.chProgress(progress, def.goal, def.unit),
                     style: t.caption,
                   ),
                 ],
@@ -107,7 +108,7 @@ class _ChallengeRow extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: joined == null
                       ? AppButton(
-                          label: 'Принять вызов',
+                          label: tr.chAccept,
                           style: AppButtonStyle.outlined,
                           expand: false,
                           compact: true,
@@ -115,14 +116,14 @@ class _ChallengeRow extends StatelessWidget {
                         )
                       : done
                       ? AppButton(
-                          label: 'Начать заново',
+                          label: tr.chRestart,
                           style: AppButtonStyle.text,
                           expand: false,
                           compact: true,
                           onPressed: () => controller.join(def.id),
                         )
                       : AppButton(
-                          label: 'Выйти',
+                          label: tr.chLeave,
                           style: AppButtonStyle.text,
                           expand: false,
                           compact: true,

@@ -1,6 +1,7 @@
 import '../../../core/utils/formatters.dart';
 import '../../profile/domain/profile.dart';
 import '../../relapse/domain/relapse.dart';
+import '../../../l10n/tr.dart';
 
 enum DayState {
   /// День до старта программы.
@@ -25,7 +26,7 @@ class WeekDay {
   final bool isToday;
 
   /// Первая буква дня недели: П В С Ч П С В.
-  String get letter => 'ПВСЧПСВ'[date.weekday - 1];
+  String get letter => tr.weekLetters[date.weekday - 1];
 }
 
 /// Последние 7 дней (включая сегодня), от старых к новым.

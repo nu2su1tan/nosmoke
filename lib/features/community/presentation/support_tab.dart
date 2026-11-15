@@ -17,6 +17,7 @@ import '../../supporters/domain/supporters_models.dart';
 import '../domain/share_text.dart';
 import '../domain/tips.dart';
 import 'connect_prompt.dart';
+import '../../../l10n/tr.dart';
 
 /// Вкладка «Поддержка»: близкие, ободрения, поделиться прогрессом, советы.
 class SupportTab extends StatefulWidget {
@@ -49,21 +50,17 @@ class _SupportTabState extends State<SupportTab> {
           _closeOnes(context),
           AppSection(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-            header: 'Попроси поддержки',
+            header: tr.cmAsk,
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Поделись прогрессом с друзьями и близкими. Их поддержка '
-                      'помогает не сорваться.',
-                      style: t.callout,
-                    ),
+                    Text(tr.cmAskBody, style: t.callout),
                     const SizedBox(height: 16),
                     AppButton(
-                      label: 'Поделиться прогрессом',
+                      label: tr.cmShareProgress,
                       icon: CupertinoIcons.share,
                       onPressed: () => s.services.sharer.shareText(
                         buildShareText(s.profile, s.progressNow()),
@@ -75,7 +72,7 @@ class _SupportTabState extends State<SupportTab> {
             ],
           ),
           AppSection(
-            header: 'Советы',
+            header: tr.cmTips,
             children: [
               for (var i = 0; i < supportTips.length; i++)
                 Padding(
@@ -114,11 +111,8 @@ class _SupportTabState extends State<SupportTab> {
     if (!s.account.connected) {
       return ConnectPrompt(
         session: s,
-        title: 'Близкие',
-        body:
-            'Пригласи близкого человека: он увидит твои дни без сигарет и '
-            'сможет присылать ободрение. Или стань поддержкой для друга. '
-            'Для этого нужен сервер.',
+        title: tr.cmLovedTitle,
+        body: tr.cmLovedBody,
       );
     }
     final t = context.type;
@@ -133,35 +127,30 @@ class _SupportTabState extends State<SupportTab> {
         for (final o in sos)
           AppBanner(
             accent: true,
-            title: '${o.nick} нажал(а) SOS ${formatAgo(o.lastSosAt!, now)}',
-            body: 'Самое время написать пару тёплых слов.',
+            title: tr.cmSosAt(o.nick, formatAgo(o.lastSosAt!, now)),
+            body: tr.cmSosBody,
             onTap: () => _cheerSheet(context, o),
           ),
         AppSection(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          header: 'Мои близкие',
-          footer:
-              'Близкие видят только дни без сигарет и дни в программе. Деньги, '
-              'срывы и дневник не передаются.',
+          header: tr.cmMyLoved,
+          footer: tr.cmPrivacy,
           children: [
             if (s.supporters.supporters.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                child: Text(
-                  'Пока никого. Пригласи близкого по коду.',
-                  style: t.callout,
-                ),
+                child: Text(tr.cmNoOne, style: t.callout),
               ),
             for (final p in s.supporters.supporters)
               AppRow(
                 title: p.nick,
-                subtitle: 'С ${formatDate(p.since)}',
+                subtitle: tr.cmSince(formatDate(p.since)),
                 trailing: CupertinoButton(
                   padding: EdgeInsets.zero,
                   minimumSize: Size.zero,
                   onPressed: () => s.supporters.unlink(p.supporterId),
                   child: Tooltip(
-                    message: 'Отключить ${p.nick}',
+                    message: tr.cmDisconnect(p.nick),
                     child: Icon(
                       CupertinoIcons.xmark_circle,
                       size: 22,
@@ -176,7 +165,7 @@ class _SupportTabState extends State<SupportTab> {
                 alignment: Alignment.centerLeft,
                 child: AppButton(
                   key: const Key('invite-button'),
-                  label: 'Пригласить близкого',
+                  label: tr.cmInvite,
                   icon: CupertinoIcons.person_add,
                   style: AppButtonStyle.outlined,
                   compact: true,
@@ -189,20 +178,21 @@ class _SupportTabState extends State<SupportTab> {
         ),
         AppSection(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-          header: 'Я поддерживаю',
+          header: tr.cmISupport,
           children: [
             for (final o in s.supporters.supporting)
               AppRow(
                 title: o.nick,
-                subtitle:
-                    '${o.smokeFreeDays} ${daysWord(o.smokeFreeDays)} без сигарет · '
-                    'в программе ${o.daysInProgram} ${daysWord(o.daysInProgram)}',
+                subtitle: tr.cmFriendStats(
+                  '${o.smokeFreeDays} ${daysWord(o.smokeFreeDays)}',
+                  '${o.daysInProgram} ${daysWord(o.daysInProgram)}',
+                ),
                 trailing: CupertinoButton(
                   padding: EdgeInsets.zero,
                   minimumSize: Size.zero,
                   onPressed: () => _cheerSheet(context, o),
                   child: Text(
-                    'Поддержать',
+                    tr.cmCheer,
                     style: t.callout.copyWith(
                       color: c.ink,
                       fontWeight: FontWeight.w600,
@@ -216,7 +206,7 @@ class _SupportTabState extends State<SupportTab> {
                 alignment: Alignment.centerLeft,
                 child: AppButton(
                   key: const Key('enter-code-button'),
-                  label: 'Ввести код друга',
+                  label: tr.cmEnterCode,
                   style: AppButtonStyle.outlined,
                   compact: true,
                   expand: false,
@@ -271,10 +261,7 @@ class _InviteSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SheetTitle(
-            'Код приглашения',
-            subtitle: 'Действует 7 дней и подходит одному человеку.',
-          ),
+          SheetTitle(tr.cmInviteCode, subtitle: tr.cmInviteCodeSub),
           const SizedBox(height: 12),
           Text(
             code,
@@ -283,13 +270,10 @@ class _InviteSheet extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           AppButton(
-            label: 'Отправить код',
+            label: tr.cmSendCode,
             icon: CupertinoIcons.share,
-            onPressed: () => session.services.sharer.shareText(
-              'Я бросаю курить и прошу тебя поддержать меня. '
-              'Установи NoSmoke, открой «Сообщество → Поддержка → Ввести код '
-              'друга» и введи код: $code',
-            ),
+            onPressed: () =>
+                session.services.sharer.shareText(tr.cmInviteText(code)),
           ),
         ],
       ),
@@ -328,7 +312,7 @@ class _CodeSheetState extends State<_CodeSheet> {
       Navigator.pop(context);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Теперь ты поддерживаешь: $nick')));
+      ).showSnackBar(SnackBar(content: Text(tr.cmNowSupporting(nick))));
     } else {
       setState(() {
         _busy = false;
@@ -344,10 +328,7 @@ class _CodeSheetState extends State<_CodeSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SheetTitle(
-            'Код друга',
-            subtitle: 'Введи 6 символов из приглашения.',
-          ),
+          SheetTitle(tr.cmFriendCode, subtitle: tr.cmFriendCodeSub),
           const SizedBox(height: 12),
           AppTextField(
             fieldKey: const Key('code-field'),
@@ -360,7 +341,7 @@ class _CodeSheetState extends State<_CodeSheet> {
           ),
           const SizedBox(height: 16),
           AppButton(
-            label: 'Подключиться',
+            label: tr.cmConnect,
             onPressed: _busy || _code.text.trim().length < 6 ? null : _accept,
           ),
         ],
@@ -399,7 +380,7 @@ class _CheerSheetState extends State<_CheerSheet> {
       Navigator.pop(context);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Сообщение отправлено')));
+      ).showSnackBar(SnackBar(content: Text(tr.cmSent)));
     } else {
       setState(() => _error = supportErrorText(err));
     }
@@ -414,9 +395,10 @@ class _CheerSheetState extends State<_CheerSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SheetTitle(
-            'Поддержать: ${widget.owner.nick}',
-            subtitle:
-                '${widget.owner.smokeFreeDays} ${daysWord(widget.owner.smokeFreeDays)} без сигарет',
+            tr.cmCheerTitle(widget.owner.nick),
+            subtitle: tr.cmDaysFree(
+              '${widget.owner.smokeFreeDays} ${daysWord(widget.owner.smokeFreeDays)}',
+            ),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -428,7 +410,7 @@ class _CheerSheetState extends State<_CheerSheet> {
             ],
           ),
           const SizedBox(height: 20),
-          Text('ИЛИ НАПИШИ СВОЁ', style: t.label),
+          Text(tr.cmOrWrite, style: t.label),
           const SizedBox(height: 8),
           AppTextField(
             fieldKey: const Key('cheer-text'),
@@ -439,7 +421,7 @@ class _CheerSheetState extends State<_CheerSheet> {
           ),
           const SizedBox(height: 12),
           AppButton(
-            label: 'Отправить',
+            label: tr.cmSend,
             onPressed: _text.text.trim().isEmpty
                 ? null
                 : () => _send(_text.text.trim()),

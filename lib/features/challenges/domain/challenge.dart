@@ -1,5 +1,7 @@
+// ignore_for_file: prefer_initializing_formals
 import '../../diary/domain/craving_entry.dart';
 import '../../relapse/domain/relapse.dart';
+import '../../../l10n/tr.dart';
 
 enum ChallengeKind {
   /// Дней подряд без срывов (серия сбрасывается срывом).
@@ -12,57 +14,61 @@ enum ChallengeKind {
 class ChallengeDef {
   const ChallengeDef({
     required this.id,
-    required this.title,
-    required this.description,
+    required String Function() title,
+    required String Function() description,
     required this.kind,
     required this.goal,
-  });
+  }) : _title = title,
+       _description = description;
+
+  String get title => _title();
+  String get description => _description();
 
   final String id;
-  final String title;
-  final String description;
+  final String Function() _title;
+  final String Function() _description;
   final ChallengeKind kind;
   final int goal;
 
   String get unit => switch (kind) {
-    ChallengeKind.noRelapseDays => 'дн.',
-    ChallengeKind.cravingsOvercome => 'раз',
+    ChallengeKind.noRelapseDays => tr.chUnitDays,
+    ChallengeKind.cravingsOvercome => tr.chUnitTimes,
   };
 }
 
-const challengeDefs = <ChallengeDef>[
+final challengeDefs = <ChallengeDef>[
   ChallengeDef(
     id: 'week',
-    title: 'Неделя без срывов',
-    description: '7 дней подряд без срывов',
+    title: () => tr.ch1t,
+    description: () => tr.ch1d,
     kind: ChallengeKind.noRelapseDays,
     goal: 7,
   ),
   ChallengeDef(
     id: 'two_weeks',
-    title: 'Две недели без срывов',
-    description: '14 дней подряд без срывов',
+    title: () => tr.ch2t,
+    description: () => tr.ch2d,
     kind: ChallengeKind.noRelapseDays,
     goal: 14,
   ),
   ChallengeDef(
     id: 'month',
-    title: 'Месяц без срывов',
-    description: '30 дней подряд без срывов',
+    title: () => tr.ch3t,
+    description: () => tr.ch3d,
     kind: ChallengeKind.noRelapseDays,
     goal: 30,
   ),
   ChallengeDef(
     id: 'cravings_10',
-    title: '10 побед над тягой',
-    description: 'Отметь в дневнике 10 раз, когда справился(ась)',
+    title: () => tr.ch4t,
+    description: () => tr.ch4d,
     kind: ChallengeKind.cravingsOvercome,
     goal: 10,
   ),
   ChallengeDef(
     id: 'cravings_30',
-    title: '30 побед над тягой',
-    description: 'Отметь в дневнике 30 раз, когда справился(ась)',
+    title: () => tr.ch5t,
+    description: () => tr.ch5d,
     kind: ChallengeKind.cravingsOvercome,
     goal: 30,
   ),

@@ -1,5 +1,6 @@
 import '../../diary/domain/diary_insights.dart';
 import '../../profile/domain/profile.dart';
+import '../../../l10n/tr.dart';
 
 class Reminder {
   const Reminder({
@@ -49,17 +50,15 @@ List<Reminder> planReminders(
         id: morningReminderId,
         hour: 9,
         minute: 0,
-        title: 'Доброе утро!',
-        body: why == null
-            ? 'Ещё один день без сигарет. У тебя получится.'
-            : 'Твоя причина: $why. Сегодня ты справишься.',
+        title: tr.remMorningTitle,
+        body: why == null ? tr.remMorningBody : tr.remMorningWhy(why),
       ),
-      const Reminder(
+      Reminder(
         id: eveningReminderId,
         hour: 21,
         minute: 0,
-        title: 'Как прошёл день?',
-        body: 'Отметь, была ли тяга. Это занимает полминуты.',
+        title: tr.remEveningTitle,
+        body: tr.remEveningBody,
       ),
     ],
   ];
@@ -73,19 +72,19 @@ List<Reminder> planReminders(
         id: peakReminderId,
         hour: minutes ~/ 60,
         minute: minutes % 60,
-        title: 'Скоро опасное время',
+        title: tr.riskTitle,
         body: riskBody(insights),
       ),
     );
   }
   reminders.add(
-    const Reminder(
+    Reminder(
       id: weeklyReminderId,
       hour: 19,
       minute: 0,
       weekday: DateTime.sunday,
-      title: 'Итоги недели готовы',
-      body: 'Посмотри, как прошла твоя неделя: победы, триггеры и экономия.',
+      title: tr.remWeeklyTitle,
+      body: tr.remWeeklyBody,
     ),
   );
   return reminders;

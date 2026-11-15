@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import '../../l10n/tr.dart';
 
 /// Страница с большим заголовком, который сворачивается при прокрутке,
 /// как в нативных iOS-приложениях.
@@ -56,7 +57,7 @@ class ModalPage extends StatelessWidget {
     super.key,
     required this.title,
     required this.child,
-    this.closeLabel = 'Закрыть',
+    this.closeLabel = '',
   });
 
   final String title;
@@ -79,7 +80,7 @@ class ModalPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           minimumSize: Size.zero,
           onPressed: () => Navigator.of(context).maybePop(),
-          child: Text(closeLabel),
+          child: Text(closeLabel.isEmpty ? tr.close : closeLabel),
         ),
       ),
       body: SafeArea(child: child),

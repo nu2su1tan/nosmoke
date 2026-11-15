@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
+import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:nosmoke/features/health_data/data/health_source.dart';
 import 'package:nosmoke/features/health_data/domain/health_metrics.dart';
@@ -140,6 +141,7 @@ Map<String, Object> _diaryAtThisHour(int n) {
 }
 
 void main() {
+  useRussianLocale();
   group('1. smoked-today counter (gradual mode)', () {
     final gradual = makeProfile(
       cigs: 3,
@@ -147,43 +149,29 @@ void main() {
       quitDate: DateTime.now(),
     );
 
-    testWidgets('count up, undo, reach the limit, then it is a relapse', (
+    testWidgets('the hero number counts down and turns red below zero', (
       tester,
     ) async {
       await _pump(tester, profile: gradual);
-      expect(find.text('СЕГОДНЯ ВЫКУРЕНО'), findsOneWidget);
-      expect(find.text('Выкурил(а) по плану'), findsOneWidget);
-      expect(
-        tester.widget<Text>(find.byKey(const Key('smoked-count'))).data,
-        '0',
-      );
+      Text counter() =>
+          tester.widget<Text>(find.byKey(const Key('smoked-count')));
+      expect(find.text('Лимит на сегодня'), findsOneWidget);
+      final limit = int.parse(counter().data!);
+      final normal = counter().style!.color;
 
-      await _tap(tester, find.text('Выкурил(а) по плану'));
-      expect(
-        tester.widget<Text>(find.byKey(const Key('smoked-count'))).data,
-        '1',
-      );
-      expect(find.textContaining('последняя по плану'), findsOneWidget);
+      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      expect(counter().data, '${limit - 1}');
+      for (var i = 1; i < limit; i++) {
+        await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      }
+      expect(counter().data, '0');
+      expect(counter().style!.color, normal);
 
-      await _tap(tester, find.text('Отменить'));
-      expect(
-        tester.widget<Text>(find.byKey(const Key('smoked-count'))).data,
-        '0',
-      );
-
-      await _tap(tester, find.text('Выкурил(а) по плану'));
-      await _tap(tester, find.text('Выкурил(а) по плану'));
-      expect(
-        tester.widget<Text>(find.byKey(const Key('smoked-count'))).data,
-        '2',
-      );
-      expect(find.textContaining('Лимит на сегодня исчерпан'), findsOneWidget);
-
-      // сверх лимита: мягкий сценарий срыва, а не молчаливая запись
-      await _tap(tester, find.text('Закурил(а) сверх плана'));
-      expect(find.text('Бывает. Это не конец'), findsOneWidget);
-      final prefs = await SharedPreferences.getInstance();
-      expect(jsonDecode(prefs.getString('smoked_v1')!) as List, hasLength(2));
+      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      expect(counter().data, '-1');
+      expect(counter().style!.color, isNot(normal));
+      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      expect(counter().data, '-2');
       await _dispose(tester);
     });
 
@@ -298,7 +286,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester);
-      await _tap(tester, find.text('Хочу курить'));
+      await _tap(tester, find.text('Хочу курить — помогите'));
       await _tap(tester, find.widgetWithText(AppChip, 'Вода'));
       await _tap(tester, find.text('Справился(ась)'));
       final prefs = await SharedPreferences.getInstance();
@@ -322,94 +310,6 @@ void main() {
     testWidgets('not shown earlier', (tester) async {
       await _pump(tester, profile: makeProfile(quitDate: _daysAgo(30)));
       expect(find.textContaining('Режим закрепления'), findsNothing);
-      await _dispose(tester);
-    });
-  });
-
-  group('5. coach', () {
-    testWidgets(
-      'offline coach answers quick prompts and is labelled as a tip',
-      (tester) async {
-        await _pump(tester);
-        await _tap(tester, find.text('Поговорить с коучем'));
-        expect(find.text('Что сейчас происходит?'), findsOneWidget);
-        expect(find.textContaining('Офлайн-подсказки'), findsOneWidget);
-
-        await _tap(
-          tester,
-          find.widgetWithText(AppChip, 'Тянет курить прямо сейчас'),
-        );
-        expect(find.textContaining('3–5 минут'), findsOneWidget);
-        expect(find.text('ПОДСКАЗКА'), findsOneWidget);
-        expect(find.textContaining('дочь'), findsWidgets); // личная причина
-        await _dispose(tester);
-      },
-    );
-
-    testWidgets('a crisis message gets a human-help reply immediately', (
-      tester,
-    ) async {
-      await _pump(tester, connected: true);
-      await tester.tap(find.text('Поговорить с коучем'));
-      await _settle(tester);
-      await tester.enterText(
-        find.byKey(const Key('coach-input')),
-        'не хочу жить',
-      );
-      await tester.tap(find.byKey(const Key('coach-send')));
-      await _settle(tester);
-      expect(find.textContaining('экстренную службу'), findsOneWidget);
-      await _dispose(tester);
-    });
-
-    testWidgets('with a server: asks for consent, then the AI answers', (
-      tester,
-    ) async {
-      final env = await _pump(tester, connected: true);
-      await _tap(tester, find.text('Поговорить с коучем'));
-      expect(find.text('Отвечать с помощью ИИ?'), findsOneWidget);
-
-      await _tap(tester, find.byKey(const Key('coach-ai-yes')));
-      expect(find.text('Отвечать с помощью ИИ?'), findsNothing);
-      expect(find.textContaining('Отвечает ИИ-коуч'), findsOneWidget);
-
-      await tester.enterText(
-        find.byKey(const Key('coach-input')),
-        'Тянет курить после обеда',
-      );
-      await tester.tap(find.byKey(const Key('coach-send')));
-      await _settle(tester);
-      expect(find.textContaining('Ответ ИИ'), findsOneWidget);
-      expect(find.text('ИИ-КОУЧ'), findsOneWidget);
-      expect(env.server.coach!.calls, isNotEmpty);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('coach_ai_v1'), 'yes');
-      await _dispose(tester);
-    });
-
-    testWidgets('declining AI keeps everything on the device', (tester) async {
-      final env = await _pump(tester, connected: true);
-      await _tap(tester, find.text('Поговорить с коучем'));
-      await _tap(tester, find.byKey(const Key('coach-ai-no')));
-      await tester.enterText(
-        find.byKey(const Key('coach-input')),
-        'Сильный стресс',
-      );
-      await tester.tap(find.byKey(const Key('coach-send')));
-      await _settle(tester);
-      expect(
-        find.textContaining('Стресс — самый частый повод'),
-        findsOneWidget,
-      );
-      expect(env.server.requests.where((r) => r == 'POST /coach'), isEmpty);
-      await _dispose(tester);
-    });
-
-    testWidgets('SOS has a coach shortcut', (tester) async {
-      await _pump(tester);
-      await _tap(tester, find.text('Хочу курить'));
-      await _tap(tester, find.text('Поговорить с коучем'));
-      expect(find.text('Что сейчас происходит?'), findsOneWidget);
       await _dispose(tester);
     });
   });
@@ -470,7 +370,7 @@ void main() {
 
     testWidgets('free core stays free with the paywall on', (tester) async {
       await _pump(tester, paywall: true);
-      await _tap(tester, find.text('Хочу курить'));
+      await _tap(tester, find.text('Хочу курить — помогите'));
       expect(find.text('Тяга пройдёт'), findsOneWidget); // SOS
       await _dispose(tester);
     });
@@ -578,7 +478,7 @@ void main() {
       expect(find.text('Держись!'), findsOneWidget);
       await _dispose(tester);
     });
-  });
+  }, skip: !communityEnabled);
 
   group('7. close ones', () {
     testWidgets('invite shows a code that works for a friend', (tester) async {
@@ -706,11 +606,11 @@ void main() {
     ) async {
       final env = await _pump(tester, connected: true);
       expect(env.server.requests, contains('PUT /progress'));
-      await _tap(tester, find.text('Хочу курить'));
+      await _tap(tester, find.text('Хочу курить — помогите'));
       expect(env.server.requests, contains('POST /sos'));
       await _dispose(tester);
     });
-  });
+  }, skip: !communityEnabled);
 
   group('9. health metrics', () {
     final quit = _daysAgo(20);
@@ -735,7 +635,7 @@ void main() {
 
       await _tap(tester, find.byKey(const Key('health-connect')));
       expect(env.health.connectCalls, 1);
-      expect(find.text('ПУЛЬС ПОКОЯ'), findsOneWidget);
+      expect(find.text('Пульс покоя'), findsOneWidget);
       expect(find.text('72 уд/мин'), findsOneWidget);
       expect(
         find.textContaining('−6 уд/мин к периоду до отказа'),
@@ -833,17 +733,12 @@ void main() {
       await _tap(tester, find.text('Подключить'));
       expect(find.textContaining('Подключён как'), findsOneWidget);
 
-      await tester.tap(find.byType(CupertinoSwitch).last);
-      await _settle(tester);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('coach_ai_v1'), 'yes');
-
       await _tap(tester, find.text('Отключить и удалить мои данные'));
       await _tap(tester, find.text('Удалить'));
       expect(env.server.db.users, isEmpty);
       expect(find.text('Не подключён'), findsOneWidget);
       await _dispose(tester);
-    });
+    }, skip: !communityEnabled);
 
     testWidgets('a bad address shows an error and does not connect', (
       tester,
@@ -855,7 +750,7 @@ void main() {
       await _tap(tester, find.text('Подключить'));
       expect(find.text('Неверный адрес сервера.'), findsOneWidget);
       await _dispose(tester);
-    });
+    }, skip: !communityEnabled);
 
     testWidgets('an unreachable server shows a connection error', (
       tester,
@@ -875,7 +770,7 @@ void main() {
       await _tap(tester, find.text('Подключить'));
       expect(find.text('Не удалось связаться с сервером.'), findsOneWidget);
       await _dispose(tester);
-    });
+    }, skip: !communityEnabled);
 
     testWidgets('subscription row exists only when the paywall is on', (
       tester,
@@ -909,7 +804,6 @@ void main() {
           'smoked_v1': jsonEncode([
             {'at': DateTime.now().toIso8601String()},
           ]),
-          'coach_ai_v1': 'yes',
         },
       );
       await env.server.as(
@@ -935,7 +829,6 @@ void main() {
         'goal_v1',
         'smoked_v1',
         'diary_v1',
-        'coach_ai_v1',
       ]) {
         expect(prefs.containsKey(k), isFalse, reason: k);
       }

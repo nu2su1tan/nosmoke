@@ -6,6 +6,7 @@ import '../../../core/ui/app_overlays.dart';
 import '../../../core/ui/app_text_field.dart';
 import '../../../core/utils/number_parsing.dart';
 import '../domain/savings_goal.dart';
+import '../../../l10n/tr.dart';
 
 /// Шит «Цель»: название и сумма. Для существующей цели есть «Удалить».
 Future<void> showGoalSheet(BuildContext context, Session session) async {
@@ -69,15 +70,15 @@ class _GoalSheetState extends State<_GoalSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SheetTitle(
-            widget.initial == null ? 'Новая цель' : 'Цель',
-            subtitle: 'На что хочешь потратить сэкономленные деньги?',
+            widget.initial == null ? tr.goalNew : tr.goalHeader,
+            subtitle: tr.goalSheetSub,
           ),
           const SizedBox(height: 12),
           AppTextField(
             fieldKey: const Key('goal-title'),
             controller: _title,
-            label: 'Название',
-            placeholder: 'Например, кроссовки',
+            label: tr.goalName,
+            placeholder: tr.goalNameHint,
             maxLength: 40,
             textCapitalization: TextCapitalization.sentences,
             onChanged: (_) => setState(() {}),
@@ -87,14 +88,14 @@ class _GoalSheetState extends State<_GoalSheet> {
             fieldKey: const Key('goal-amount'),
             controller: _amount,
             label: widget.currency.isEmpty
-                ? 'Сумма'
-                : 'Сумма, ${widget.currency}',
+                ? tr.goalAmount
+                : tr.goalAmountCur(widget.currency),
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 24),
           AppButton(
-            label: 'Сохранить',
+            label: tr.save,
             onPressed: _valid
                 ? () => Navigator.pop(
                     context,
@@ -110,7 +111,7 @@ class _GoalSheetState extends State<_GoalSheet> {
           ),
           if (widget.initial != null)
             AppButton(
-              label: 'Удалить цель',
+              label: tr.goalDelete,
               style: AppButtonStyle.text,
               onPressed: () =>
                   Navigator.pop(context, const _GoalResult.delete()),

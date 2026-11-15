@@ -1,57 +1,26 @@
+import '../../../l10n/tr.dart';
+
 class HealthMilestone {
-  const HealthMilestone(this.after, this.title, this.description);
+  HealthMilestone(this.after, this._title, this._description);
 
   final Duration after;
-  final String title;
-  final String description;
+  final String Function() _title;
+  final String Function() _description;
+
+  String get title => _title();
+  String get description => _description();
 }
 
-const healthMilestones = <HealthMilestone>[
-  HealthMilestone(
-    Duration(minutes: 20),
-    '20 минут',
-    'Пульс и давление приходят в норму.',
-  ),
-  HealthMilestone(
-    Duration(hours: 8),
-    '8 часов',
-    'Уровень угарного газа в крови снижается, кислорода становится больше.',
-  ),
-  HealthMilestone(
-    Duration(hours: 24),
-    '24 часа',
-    'Риск сердечного приступа начинает снижаться.',
-  ),
-  HealthMilestone(
-    Duration(hours: 48),
-    '48 часов',
-    'Обоняние и вкус заметно улучшаются, никотин выводится из организма.',
-  ),
-  HealthMilestone(
-    Duration(hours: 72),
-    '72 часа',
-    'Дышать становится легче, бронхи расслабляются.',
-  ),
-  HealthMilestone(
-    Duration(days: 14),
-    '2 недели',
-    'Улучшается кровообращение, легче ходить и заниматься спортом.',
-  ),
-  HealthMilestone(
-    Duration(days: 30),
-    '1 месяц',
-    'Кашель и одышка уменьшаются, легкие начинают очищаться.',
-  ),
-  HealthMilestone(
-    Duration(days: 90),
-    '3 месяца',
-    'Функция лёгких заметно улучшается.',
-  ),
-  HealthMilestone(
-    Duration(days: 365),
-    '1 год',
-    'Риск ишемической болезни сердца вдвое ниже, чем у курильщика.',
-  ),
+final healthMilestones = <HealthMilestone>[
+  HealthMilestone(const Duration(minutes: 20), () => tr.hm1t, () => tr.hm1d),
+  HealthMilestone(const Duration(hours: 8), () => tr.hm2t, () => tr.hm2d),
+  HealthMilestone(const Duration(hours: 24), () => tr.hm3t, () => tr.hm3d),
+  HealthMilestone(const Duration(hours: 48), () => tr.hm4t, () => tr.hm4d),
+  HealthMilestone(const Duration(hours: 72), () => tr.hm5t, () => tr.hm5d),
+  HealthMilestone(const Duration(days: 14), () => tr.hm6t, () => tr.hm6d),
+  HealthMilestone(const Duration(days: 30), () => tr.hm7t, () => tr.hm7d),
+  HealthMilestone(const Duration(days: 90), () => tr.hm8t, () => tr.hm8d),
+  HealthMilestone(const Duration(days: 365), () => tr.hm9t, () => tr.hm9d),
 ];
 
 /// Ближайшая ещё не достигнутая веха или null, если все пройдены.

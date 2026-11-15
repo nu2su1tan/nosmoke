@@ -120,7 +120,16 @@ class AppRow extends StatelessWidget {
               ],
             ),
           ),
-          if (trailing != null) ...[const SizedBox(width: 12), trailing!],
+          if (trailing != null) ...[
+            const SizedBox(width: 12),
+            // Длинное значение справа не должно выдавливать название строки.
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+              ),
+              child: trailing!,
+            ),
+          ],
         ],
       ),
     );

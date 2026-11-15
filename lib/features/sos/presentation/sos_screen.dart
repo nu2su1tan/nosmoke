@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/session.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../core/services/phone_dialer.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_chip.dart';
@@ -13,34 +14,38 @@ import '../../../core/ui/app_type.dart';
 import '../../../core/ui/haptics.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
-import '../../coach/presentation/coach_screen.dart';
 import '../../diary/domain/craving_entry.dart';
 import '../../diary/presentation/diary_controller.dart';
 import '../../profile/domain/profile.dart';
 import '../../relapse/presentation/relapse_sheet.dart';
 import '../../settings/presentation/friend_dialog.dart';
 import '../../settings/presentation/settings_controller.dart';
+import '../../../l10n/tr.dart';
 
 /// Длительность типичной тяги.
 const cravingDuration = Duration(minutes: 5);
 
 enum SosResult { overcame, relapsed }
 
-const sosTips = [
-  'Выпей стакан холодной воды маленькими глотками',
-  'Пройдись или сделай 10 приседаний',
-  'Пожуй жвачку или погрызи морковь',
-  'Умойся холодной водой',
-  'Напиши другу или близкому',
+List<String> get sosTips => [
+  tr.sosTip1,
+  tr.sosTip2,
+  tr.sosTip3,
+  tr.sosTip4,
+  tr.sosTip5,
 ];
 
 Future<void> openSos(BuildContext context, {required Session session}) async {
+  session.services.analytics.log(Ev.sosOpened);
   final result = await Navigator.of(context).push<SosResult>(
     CupertinoPageRoute(
       fullscreenDialog: true,
       builder: (_) => SosScreen(session: session),
     ),
   );
+  if (result != null) {
+    session.services.analytics.log(Ev.sosResult, {'result': result.name});
+  }
   if (result == SosResult.relapsed && context.mounted) {
     await showRelapseSheet(
       context,
@@ -99,7 +104,7 @@ class _SosScreenState extends State<SosScreen>
     if (p.motivations.isNotEmpty) {
       return p.motivations.map((m) => m.label).join(', ');
     }
-    return 'Ты уже далеко зашёл(ла). Не сдавайся сейчас.';
+    return tr.sosFallbackWhy;
   }
 
   Future<void> _callFriend() async {
@@ -112,9 +117,7 @@ class _SosScreenState extends State<SosScreen>
     }
     final ok = await widget.dialer.call(friend.phone);
     if (!ok) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Не удалось открыть телефон')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(tr.sosPhoneFail)));
     }
   }
 
@@ -134,9 +137,7 @@ class _SosScreenState extends State<SosScreen>
     if (!mounted) return;
     Haptics.success();
     navigator.pop(SosResult.overcame);
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Молодец! Ещё одна тяга позади.')),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(tr.sosOvercameSnack)));
   }
 
   @override
@@ -145,11 +146,11 @@ class _SosScreenState extends State<SosScreen>
     final c = context.colors;
     final done = _left <= Duration.zero;
     return ModalPage(
-      title: 'Тяга пройдёт',
+      title: tr.sosTitle,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
-          Text((done ? 'Пять минут прошло' : 'Осталось'), style: t.label),
+          Text((done ? tr.sosTimeDone : tr.sosTimeLeft), style: t.label),
           const SizedBox(height: 8),
           FittedBox(
             fit: BoxFit.scaleDown,
@@ -161,12 +162,7 @@ class _SosScreenState extends State<SosScreen>
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            done
-                ? 'Тяга должна ослабнуть. Ты справился(ась).'
-                : 'Обычно тяга длится 3–5 минут. Просто переживи её.',
-            style: t.callout,
-          ),
+          Text(done ? tr.sosWeakened : tr.sosLasts, style: t.callout),
           const SizedBox(height: 32),
           Center(
             child: AnimatedBuilder(
@@ -193,7 +189,7 @@ class _SosScreenState extends State<SosScreen>
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      (inhale ? 'Вдох…' : 'Выдох…'),
+                      (inhale ? tr.sosInhale : tr.sosExhale),
                       style: t.label.copyWith(fontSize: 12),
                     ),
                   ],
@@ -203,7 +199,7 @@ class _SosScreenState extends State<SosScreen>
           ),
           AppSection(
             padding: const EdgeInsets.only(top: 28),
-            header: 'Твоя причина',
+            header: tr.yourReason,
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -213,7 +209,7 @@ class _SosScreenState extends State<SosScreen>
           ),
           AppSection(
             padding: const EdgeInsets.only(top: 24),
-            header: 'Чем отвлечься',
+            header: tr.sosDistract,
             children: [
               for (var i = 0; i < sosTips.length; i++)
                 AppRow(
@@ -230,25 +226,25 @@ class _SosScreenState extends State<SosScreen>
           ),
           Padding(
             padding: const EdgeInsets.only(top: 24),
-            child: Text('ЧТО ВЫЗВАЛО ТЯГУ?', style: t.label),
+            child: Text(tr.sosWhatTriggered, style: t.label),
           ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final tr in Trigger.values)
+              for (final trg in Trigger.values)
                 AppChip(
-                  label: tr.label,
-                  selected: _trigger == tr,
+                  label: trg.label,
+                  selected: _trigger == trg,
                   onTap: () =>
-                      setState(() => _trigger = _trigger == tr ? null : tr),
+                      setState(() => _trigger = _trigger == trg ? null : trg),
                 ),
             ],
           ),
           Padding(
             padding: const EdgeInsets.only(top: 24),
-            child: Text('ЧТО ПОМОГЛО?', style: t.label),
+            child: Text(tr.sosWhatHelped, style: t.label),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -257,28 +253,21 @@ class _SosScreenState extends State<SosScreen>
             children: [
               for (final a in copingActions)
                 AppChip(
-                  label: a,
+                  label: copingLabel(a),
                   selected: _helped == a,
                   onTap: () => setState(() => _helped = _helped == a ? '' : a),
                 ),
             ],
           ),
           const SizedBox(height: 28),
-          AppButton(
-            label: 'Поговорить с коучем',
-            icon: CupertinoIcons.chat_bubble_2_fill,
-            style: AppButtonStyle.outlined,
-            onPressed: () => openCoach(context, widget.session),
-          ),
-          const SizedBox(height: 8),
           ListenableBuilder(
             listenable: widget.settings,
             builder: (context, _) {
               final f = widget.settings.friend;
               return AppButton(
                 label: f == null
-                    ? 'Позвонить другу'
-                    : 'Позвонить: ${f.displayName}',
+                    ? tr.sosCallFriend
+                    : tr.sosCallName(f.displayName),
                 icon: CupertinoIcons.phone_fill,
                 style: AppButtonStyle.outlined,
                 onPressed: _callFriend,
@@ -286,10 +275,10 @@ class _SosScreenState extends State<SosScreen>
             },
           ),
           const SizedBox(height: 8),
-          AppButton(label: 'Справился(ась)', onPressed: _overcame),
+          AppButton(label: tr.sosOvercame, onPressed: _overcame),
           const SizedBox(height: 4),
           AppButton(
-            label: 'Всё же закурил(а)',
+            label: tr.sosSmokedAnyway,
             style: AppButtonStyle.text,
             onPressed: () => Navigator.pop(context, SosResult.relapsed),
           ),

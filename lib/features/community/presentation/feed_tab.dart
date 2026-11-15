@@ -12,6 +12,7 @@ import '../../../core/utils/formatters.dart';
 import '../../feed/domain/feed_models.dart';
 import '../../feed/presentation/feed_controller.dart';
 import 'connect_prompt.dart';
+import '../../../l10n/tr.dart';
 
 class FeedTab extends StatefulWidget {
   const FeedTab({super.key, required this.session});
@@ -43,11 +44,8 @@ class _FeedTabState extends State<FeedTab> {
         if (!s.account.connected) {
           return ConnectPrompt(
             session: s,
-            title: 'Лента сообщества',
-            body:
-                'Здесь люди анонимно делятся успехами и поддерживают друг '
-                'друга. Лента работает через сервер: подключи его, и она '
-                'появится.',
+            title: tr.cmFeedTitle,
+            body: tr.cmFeedBody,
           );
         }
         final t = context.type;
@@ -61,13 +59,13 @@ class _FeedTabState extends State<FeedTab> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Ты: ${s.account.account!.nick}',
+                      tr.cmYouAre(s.account.account!.nick),
                       style: t.label,
                     ),
                   ),
                   AppButton(
                     key: const Key('feed-compose'),
-                    label: 'Написать',
+                    label: tr.cmWrite,
                     compact: true,
                     expand: false,
                     onPressed: () => _compose(context),
@@ -77,11 +75,7 @@ class _FeedTabState extends State<FeedTab> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Text(
-                'Анонимно. Без ссылок и оскорблений. Нарушения можно скрыть '
-                'жалобой.',
-                style: t.caption,
-              ),
+              child: Text(tr.cmRules, style: t.caption),
             ),
             if (feed.loading && feed.posts.isEmpty)
               const Padding(
@@ -97,7 +91,7 @@ class _FeedTabState extends State<FeedTab> {
                     Text(feedErrorText(feed.error!), style: t.callout),
                     const SizedBox(height: 8),
                     AppButton(
-                      label: 'Повторить',
+                      label: tr.retry,
                       style: AppButtonStyle.outlined,
                       compact: true,
                       expand: false,
@@ -109,15 +103,12 @@ class _FeedTabState extends State<FeedTab> {
             else if (feed.posts.isEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                child: Text(
-                  'Пока тихо. Напиши первым: поделись, как проходит твой день.',
-                  style: t.callout,
-                ),
+                child: Text(tr.cmQuiet, style: t.callout),
               )
             else
               AppSection(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                header: 'Лента',
+                header: tr.cmFeed,
                 children: [
                   for (final p in feed.posts)
                     _PostRow(key: ValueKey(p.id), post: p, feed: feed, c: c),
@@ -170,7 +161,7 @@ class _PostRow extends StatelessWidget {
                 minimumSize: Size.zero,
                 onPressed: () => _menu(context),
                 child: Tooltip(
-                  message: 'Действия с постом',
+                  message: tr.cmPostActions,
                   child: Icon(
                     CupertinoIcons.ellipsis,
                     size: 20,
@@ -244,7 +235,7 @@ class _PostRow extends StatelessWidget {
                 Navigator.pop(ctx);
                 feed.remove(post.id);
               },
-              child: const Text('Удалить'),
+              child: Text(tr.delete),
             )
           else
             CupertinoActionSheetAction(
@@ -253,12 +244,12 @@ class _PostRow extends StatelessWidget {
                 Navigator.pop(ctx);
                 feed.report(post.id);
               },
-              child: const Text('Пожаловаться'),
+              child: Text(tr.cmReport),
             ),
         ],
         cancelButton: CupertinoActionSheetAction(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Отмена'),
+          child: Text(tr.cancel),
         ),
       ),
     );
@@ -309,15 +300,12 @@ class _ComposeSheetState extends State<_ComposeSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SheetTitle(
-            'Новая запись',
-            subtitle: 'Её увидят все. Не пиши личные данные.',
-          ),
+          SheetTitle(tr.cmNewPost, subtitle: tr.cmNewPostSub),
           const SizedBox(height: 12),
           AppTextField(
             fieldKey: const Key('compose-text'),
             controller: _text,
-            placeholder: 'Как проходит твой день без сигарет?',
+            placeholder: tr.cmPostHint,
             maxLines: 4,
             maxLength: 500,
             errorText: _error,
@@ -325,7 +313,7 @@ class _ComposeSheetState extends State<_ComposeSheet> {
           ),
           const SizedBox(height: 16),
           AppButton(
-            label: 'Опубликовать',
+            label: tr.cmPublish,
             onPressed: _busy || _text.text.trim().isEmpty ? null : _publish,
           ),
         ],
@@ -386,7 +374,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SheetTitle('Комментарии'),
+          SheetTitle(tr.cmComments),
           if (_comments == null)
             const Padding(
               padding: EdgeInsets.all(16),
@@ -395,7 +383,7 @@ class _CommentsSheetState extends State<_CommentsSheet> {
           else if (_comments!.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text('Пока нет комментариев.', style: t.callout),
+              child: Text(tr.cmNoComments, style: t.callout),
             )
           else
             for (final c in _comments!)
@@ -417,14 +405,14 @@ class _CommentsSheetState extends State<_CommentsSheet> {
           AppTextField(
             fieldKey: const Key('comment-text'),
             controller: _text,
-            placeholder: 'Напиши поддерживающее слово',
+            placeholder: tr.cmCommentHint,
             maxLength: 300,
             errorText: _error,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 12),
           AppButton(
-            label: 'Отправить',
+            label: tr.cmSend,
             onPressed: _text.text.trim().isEmpty ? null : _send,
           ),
         ],

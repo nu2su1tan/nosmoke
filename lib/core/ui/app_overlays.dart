@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_type.dart';
+import '../../l10n/tr.dart';
 
 /// Нативный iOS-шит снизу со скруглением и «ручкой».
 Future<T?> showAppSheet<T>(
@@ -96,7 +97,7 @@ Future<bool> confirmDestructive(
   required String title,
   String? message,
   required String confirmLabel,
-  String cancelLabel = 'Отмена',
+  String cancelLabel = '',
 }) async {
   final result = await showCupertinoModalPopup<bool>(
     context: context,
@@ -112,7 +113,7 @@ Future<bool> confirmDestructive(
       ],
       cancelButton: CupertinoActionSheetAction(
         onPressed: () => Navigator.pop(ctx, false),
-        child: Text(cancelLabel),
+        child: Text(cancelLabel.isEmpty ? tr.cancel : cancelLabel),
       ),
     ),
   );

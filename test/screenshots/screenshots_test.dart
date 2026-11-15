@@ -50,6 +50,7 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  useRussianLocale();
   final dir = Platform.environment['SHOTS_DIR'];
 
   testWidgets('screenshots', skip: dir == null, (tester) async {
@@ -133,14 +134,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
 
       await shot('${mode}_home');
-      await tester.ensureVisible(find.text('Поговорить с коучем'));
-      await tester.tap(find.text('Поговорить с коучем'));
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.tap(find.text('Тянет курить прямо сейчас'));
-      await shot('${mode}_coach');
-      await tester.tap(find.text('Закрыть'));
-      await tester.pump(const Duration(milliseconds: 500));
       await tab('Дневник');
       await shot('${mode}_diary');
       await tab('Здоровье');
@@ -152,7 +145,7 @@ void main() {
       await tab('Настройки');
       await shot('${mode}_settings');
       await tab('Главная');
-      await tester.tap(find.text('Хочу курить'));
+      await tester.tap(find.text('Хочу курить — помогите'));
       await shot('${mode}_sos');
       await tester.pumpWidget(const SizedBox());
 

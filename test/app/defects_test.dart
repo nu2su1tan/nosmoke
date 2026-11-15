@@ -28,6 +28,7 @@ class _ThrowingStore extends ProfileStore {
 }
 
 void main() {
+  useRussianLocale();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('D1 reset must not leave reminders scheduled', () {

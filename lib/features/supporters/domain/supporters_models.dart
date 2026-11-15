@@ -1,3 +1,5 @@
+import '../../../l10n/tr.dart';
+
 /// Человек, которого поддерживает пользователь (видит его сводку).
 class SupportedOwner {
   const SupportedOwner({
@@ -27,7 +29,7 @@ class SupportedOwner {
         j[k] == null ? null : DateTime.parse(j[k] as String).toLocal();
     return SupportedOwner(
       ownerId: j['ownerId'] as String,
-      nick: (j['nick'] as String?) ?? 'Аноним',
+      nick: (j['nick'] as String?) ?? tr.anon,
       smokeFreeDays: j['smokeFreeDays'] as int,
       daysInProgram: j['daysInProgram'] as int,
       updatedAt: d('updatedAt'),
@@ -50,7 +52,7 @@ class SupporterInfo {
 
   factory SupporterInfo.fromJson(Map<String, dynamic> j) => SupporterInfo(
     supporterId: j['supporterId'] as String,
-    nick: (j['nick'] as String?) ?? 'Аноним',
+    nick: (j['nick'] as String?) ?? tr.anon,
     since: DateTime.parse(j['since'] as String).toLocal(),
   );
 }
@@ -106,21 +108,21 @@ class ProgressSummary {
 }
 
 /// Быстрые фразы поддержки.
-const cheerPresets = [
-  'Ты молодец!',
-  'Я в тебя верю',
-  'Горжусь тобой',
-  'Держись, тяга пройдёт',
-  'Позвони мне, если тяжело',
+List<String> get cheerPresets => [
+  tr.cheer1,
+  tr.cheer2,
+  tr.cheer3,
+  tr.cheer4,
+  tr.cheer5,
 ];
 
 String supportErrorText(String code) => switch (code) {
-  'invalid_code' => 'Код не найден или уже использован.',
-  'expired' => 'Срок действия кода истёк. Попроси новый.',
-  'own_code' => 'Это твой собственный код.',
-  'already_linked' => 'Вы уже связаны.',
-  'too_many_supporters' => 'У этого человека уже максимум близких.',
-  'rate_limited' => 'Слишком часто. Подожди немного.',
-  'network' || 'timeout' => 'Нет связи с сервером.',
-  _ => 'Что-то пошло не так. Попробуй ещё раз.',
+  'invalid_code' => tr.errInvalidCode,
+  'expired' => tr.errExpired,
+  'own_code' => tr.errOwnCode,
+  'already_linked' => tr.errAlreadyLinked,
+  'too_many_supporters' => tr.errTooManySupporters,
+  'rate_limited' => tr.errRateLimited,
+  'network' || 'timeout' => tr.errNetwork,
+  _ => tr.errGeneric,
 };

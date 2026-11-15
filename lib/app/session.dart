@@ -1,14 +1,12 @@
 import 'package:http/http.dart' as http;
 
 import '../core/services/phone_dialer.dart';
+import '../core/services/analytics_service.dart';
 import '../core/services/share_service.dart';
 import '../features/account/data/account_store.dart';
 import '../features/account/presentation/account_controller.dart';
 import '../features/challenges/data/challenge_store.dart';
 import '../features/challenges/presentation/challenge_controller.dart';
-import '../features/coach/data/coach_service.dart';
-import '../features/coach/domain/coach_models.dart';
-import '../features/coach/presentation/coach_controller.dart';
 import '../features/diary/data/diary_store.dart';
 import '../features/diary/presentation/diary_controller.dart';
 import '../features/feed/data/feed_repository.dart';
@@ -41,6 +39,7 @@ class Services {
     required this.notifications,
     this.dialer = const UrlLauncherDialer(),
     this.sharer = const SharePlusService(),
+    this.analytics = const NoAnalytics(),
     PurchaseService? purchases,
     HealthSource? health,
     WidgetService? widgets,
@@ -55,6 +54,7 @@ class Services {
   final NotificationService notifications;
   final PhoneDialer dialer;
   final ShareService sharer;
+  final AnalyticsService analytics;
   final PurchaseService purchases;
   final HealthSource health;
   final WidgetService widgets;
@@ -180,24 +180,6 @@ class Session {
     relapses.items,
     now ?? DateTime.now(),
     smoked: smoked.items,
-  );
-
-  /// Контекст для коуча.
-  CoachContext coachContext() =>
-      CoachContext.from(profile, progressNow(), diary.insights, DateTime.now());
-
-  /// Новый чат с коучем: офлайн по умолчанию, ИИ — если пользователь
-  /// разрешил и сервер подключён.
-  CoachController newCoachChat() => CoachController(
-    FallbackCoach(
-      remote: () {
-        final api = account.api;
-        return api == null ? null : RemoteCoach(api);
-      },
-      aiAllowed: () =>
-          settings.coachAi == true && plan.can(PremiumFeature.coachAi),
-    ),
-    coachContext,
   );
 
   /// Стирает все пользовательские данные, в том числе на сервере.

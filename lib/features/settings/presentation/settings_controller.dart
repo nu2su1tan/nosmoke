@@ -11,13 +11,12 @@ class SettingsController extends ChangeNotifier {
   final NotificationService _notifications;
   bool _notificationsEnabled = false;
   Friend? _friend;
-  bool? _coachAi;
+  int? _dailyLimit;
 
   bool get notificationsEnabled => _notificationsEnabled;
 
-  /// Разрешил ли пользователь отправлять сообщения коучу на сервер (ИИ).
-  /// null — не выбрано.
-  bool? get coachAi => _coachAi;
+  /// Свой дневной лимит сигарет; null — лимит берётся из плана.
+  int? get dailyLimit => _dailyLimit;
 
   /// Контакт, которому звоним из экрана SOS.
   Friend? get friend => _friend;
@@ -25,7 +24,7 @@ class SettingsController extends ChangeNotifier {
   Future<void> load() async {
     _notificationsEnabled = await _store.loadNotificationsEnabled();
     _friend = await _store.loadFriend();
-    _coachAi = await _store.loadCoachAi();
+    _dailyLimit = await _store.loadDailyLimit();
     notifyListeners();
   }
 
@@ -35,16 +34,16 @@ class SettingsController extends ChangeNotifier {
     await _store.saveFriend(f);
   }
 
-  Future<void> setCoachAi(bool v) async {
-    _coachAi = v;
+  Future<void> setDailyLimit(int? v) async {
+    _dailyLimit = v;
     notifyListeners();
-    await _store.saveCoachAi(v);
+    await _store.saveDailyLimit(v);
   }
 
   Future<void> clear() async {
     _notificationsEnabled = false;
+    _dailyLimit = null;
     _friend = null;
-    _coachAi = null;
     notifyListeners();
     await _store.clear();
   }
