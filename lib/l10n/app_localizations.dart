@@ -225,30 +225,6 @@ abstract class AppL10n {
   /// **'Pack price'**
   String get onbPackPrice;
 
-  /// No description provided for @onbCurrencyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'CURRENCY'**
-  String get onbCurrencyLabel;
-
-  /// No description provided for @onbOtherCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get onbOtherCurrency;
-
-  /// No description provided for @onbCustomCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'Your currency'**
-  String get onbCustomCurrency;
-
-  /// No description provided for @onbCustomCurrencyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For example, CHF'**
-  String get onbCustomCurrencyHint;
-
   /// No description provided for @onbCigsPerPack.
   ///
   /// In en, this message translates to:
@@ -1280,12 +1256,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Currency'**
   String get curTitle;
-
-  /// No description provided for @curCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Your currency'**
-  String get curCustom;
 
   /// No description provided for @friendTitle.
   ///
@@ -2954,6 +2924,78 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.'**
   String get setAnalyticsSub;
+
+  /// No description provided for @pwLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.'**
+  String get pwLegal;
+
+  /// No description provided for @pwTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get pwTerms;
+
+  /// No description provided for @pwPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get pwPrivacyPolicy;
+
+  /// No description provided for @setPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get setPrivacyPolicy;
+
+  /// No description provided for @curSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or code'**
+  String get curSearch;
+
+  /// No description provided for @curSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get curSuggested;
+
+  /// No description provided for @curAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All currencies'**
+  String get curAll;
+
+  /// No description provided for @curUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use «{value}»'**
+  String curUse(String value);
+
+  /// No description provided for @curCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the list? Type its symbol or code, up to 5 characters.'**
+  String get curCustomHint;
+
+  /// No description provided for @curCustomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your currency'**
+  String get curCustomName;
+
+  /// No description provided for @curNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Use a shorter symbol or code, up to 5 characters.'**
+  String get curNothing;
+
+  /// No description provided for @curChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get curChoose;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

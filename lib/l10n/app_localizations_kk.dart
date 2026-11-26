@@ -73,18 +73,6 @@ class AppL10nKk extends AppL10n {
   String get onbPackPrice => 'Қорап бағасы';
 
   @override
-  String get onbCurrencyLabel => 'ВАЛЮТА';
-
-  @override
-  String get onbOtherCurrency => 'Басқа';
-
-  @override
-  String get onbCustomCurrency => 'Өз валютаң';
-
-  @override
-  String get onbCustomCurrencyHint => 'Мысалы, CHF';
-
-  @override
   String get onbCigsPerPack => 'қораптағы темекі саны';
 
   @override
@@ -657,9 +645,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get curTitle => 'Валюта';
-
-  @override
-  String get curCustom => 'Өз валютаң';
 
   @override
   String get friendTitle => 'Қиын сәтте кімге қоңырау шалу керек?';
@@ -1620,4 +1605,45 @@ class AppL10nKk extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Қосымшаны жақсартуға көмектеседі: адамдар қай қадамда кетеді, SOS көмектесе ме. Атсыз, күнделіксіз және денсаулық деректерінсіз.';
+
+  @override
+  String get pwLegal =>
+      'Жазылым кезең аяқталуына кемінде 24 сағат қалғанда тоқтатылмаса, көрсетілген бағамен автоматты түрде ұзартылады. Төлем дүкен аккаунтынан алынады. Жазылымды дүкен аккаунтының баптауларында басқаруға немесе тоқтатуға болады.';
+
+  @override
+  String get pwTerms => 'Пайдалану шарттары';
+
+  @override
+  String get pwPrivacyPolicy => 'Құпиялық саясаты';
+
+  @override
+  String get setPrivacyPolicy => 'Құпиялық саясаты';
+
+  @override
+  String get curSearch => 'Атауы немесе коды';
+
+  @override
+  String get curSuggested => 'Ұсынамыз';
+
+  @override
+  String get curAll => 'Барлық валюталар';
+
+  @override
+  String curUse(String value) {
+    return '«$value» қолдану';
+  }
+
+  @override
+  String get curCustomHint =>
+      'Тізімде жоқ па? Белгісін немесе кодын енгіз, 5 таңбаға дейін.';
+
+  @override
+  String get curCustomName => 'Өз валютаң';
+
+  @override
+  String get curNothing =>
+      'Ештеңе табылмады. Қысқарақ белгі немесе код енгіз — 5 таңбаға дейін.';
+
+  @override
+  String get curChoose => 'Валюта';
 }

@@ -17,6 +17,7 @@ class AppTextField extends StatelessWidget {
     this.errorText,
     this.textCapitalization = TextCapitalization.none,
     this.fieldKey,
+    this.suffix,
   });
 
   final TextEditingController controller;
@@ -32,6 +33,9 @@ class AppTextField extends StatelessWidget {
   /// Ключ самого поля (для тестов и фокуса).
   final Key? fieldKey;
 
+  /// Виджет справа внутри поля (например, кнопка валюты).
+  final Widget? suffix;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -46,6 +50,7 @@ class AppTextField extends StatelessWidget {
         CupertinoTextField(
           key: fieldKey,
           controller: controller,
+          suffix: suffix,
           placeholder: placeholder,
           keyboardType: keyboardType,
           maxLength: maxLength,

@@ -74,18 +74,6 @@ class AppL10nEn extends AppL10n {
   String get onbPackPrice => 'Pack price';
 
   @override
-  String get onbCurrencyLabel => 'CURRENCY';
-
-  @override
-  String get onbOtherCurrency => 'Other';
-
-  @override
-  String get onbCustomCurrency => 'Your currency';
-
-  @override
-  String get onbCustomCurrencyHint => 'For example, CHF';
-
-  @override
   String get onbCigsPerPack => 'cigarettes per pack';
 
   @override
@@ -666,9 +654,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get curTitle => 'Currency';
-
-  @override
-  String get curCustom => 'Your currency';
 
   @override
   String get friendTitle => 'Who to call in a hard moment?';
@@ -1661,4 +1646,45 @@ class AppL10nEn extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.';
+
+  @override
+  String get pwLegal =>
+      'Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.';
+
+  @override
+  String get pwTerms => 'Terms of use';
+
+  @override
+  String get pwPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get setPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get curSearch => 'Name or code';
+
+  @override
+  String get curSuggested => 'Suggested';
+
+  @override
+  String get curAll => 'All currencies';
+
+  @override
+  String curUse(String value) {
+    return 'Use «$value»';
+  }
+
+  @override
+  String get curCustomHint =>
+      'Not in the list? Type its symbol or code, up to 5 characters.';
+
+  @override
+  String get curCustomName => 'Your currency';
+
+  @override
+  String get curNothing =>
+      'Nothing found. Use a shorter symbol or code, up to 5 characters.';
+
+  @override
+  String get curChoose => 'Currency';
 }

@@ -18,6 +18,7 @@ import '../../../core/services/analytics_service.dart';
 import '../../../core/services/share_service.dart';
 import '../../helper/presentation/helper_screen.dart';
 import '../../profile/domain/currencies.dart';
+import '../../profile/presentation/currency_picker.dart';
 import '../../profile/domain/profile.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -50,9 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _currencyInited = false;
   int _cigsPerPack = 20;
   int _years = 5;
-  String? _currency; // выбранный чип
-  final _customCurrencyCtrl = TextEditingController();
-  bool _customCurrency = false;
+  String _currency = ''; // символ из справочника или своя
   final Set<Trigger> _triggers = {};
   final Set<Motivation> _motivations = {};
   final _motivationCtrl = TextEditingController();
@@ -63,7 +62,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void dispose() {
     _page.dispose();
     _priceCtrl.dispose();
-    _customCurrencyCtrl.dispose();
     _motivationCtrl.dispose();
     super.dispose();
   }
@@ -79,7 +77,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _selectCurrency(String cur) {
-    _customCurrency = false;
     _currency = cur;
     if (!_priceTouched) {
       _priceCtrl.text = defaultPackPrice(cur).round().toString();
@@ -90,8 +87,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   double get _price => parseDecimal(_priceCtrl.text) ?? 0;
 
-  String get _currencyValue =>
-      (_customCurrency ? _customCurrencyCtrl.text : _currency ?? '').trim();
+  String get _currencyValue => _currency.trim();
 
   /// Цена и валюта обязательны: без них не посчитать экономию.
   bool get _canContinue => switch (_step) {
@@ -382,38 +378,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           label: l.onbPackPrice,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           onChanged: (_) => setState(() => _priceTouched = true),
-        ),
-        const SizedBox(height: 24),
-        Text(l.onbCurrencyLabel, style: context.type.label),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final cur in currencyOptions)
-              AppChip(
-                label: cur,
-                selected: !_customCurrency && _currency == cur,
-                onTap: () => setState(() => _selectCurrency(cur)),
-              ),
-            AppChip(
-              label: l.onbOtherCurrency,
-              selected: _customCurrency,
-              onTap: () => setState(() => _customCurrency = true),
-            ),
-          ],
-        ),
-        if (_customCurrency) ...[
-          const SizedBox(height: 16),
-          AppTextField(
-            fieldKey: const Key('custom-currency'),
-            controller: _customCurrencyCtrl,
-            label: l.onbCustomCurrency,
-            placeholder: l.onbCustomCurrencyHint,
-            maxLength: 5,
-            onChanged: (_) => setState(() {}),
+          suffix: CurrencyButton(
+            currency: _currency,
+            onChanged: (cur) => setState(() => _selectCurrency(cur)),
           ),
-        ],
+        ),
         const SizedBox(height: 32),
         _bigNumber(
           unit: l.onbCigsPerPack,

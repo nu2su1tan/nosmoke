@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../../core/services/share_service.dart';
 import '../../../core/ui/app_button.dart';
-import '../../../core/ui/app_chip.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_text_field.dart';
@@ -14,6 +13,7 @@ import '../../../core/utils/number_parsing.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/tr.dart';
 import '../../profile/domain/currencies.dart';
+import '../../profile/presentation/currency_picker.dart';
 import '../domain/helper_calc.dart';
 
 /// Режим «Помогаю близкому»: без аккаунта и сервера. Считает, сколько человек
@@ -126,19 +126,11 @@ class _HelperScreenState extends State<HelperScreen> {
                                     ),
                                 onChanged: (_) =>
                                     setState(() => _priceTouched = true),
-                              ),
-                              const SizedBox(height: 12),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  for (final cur in currencyOptions)
-                                    AppChip(
-                                      label: cur,
-                                      selected: _currency == cur,
-                                      onTap: () => setState(() => _pick(cur)),
-                                    ),
-                                ],
+                                suffix: CurrencyButton(
+                                  currency: _currency,
+                                  onChanged: (cur) =>
+                                      setState(() => _pick(cur)),
+                                ),
                               ),
                             ],
                           ),

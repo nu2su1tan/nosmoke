@@ -218,3 +218,28 @@ void useRussianLocale() {
   b.platformDispatcher.localesTestValue = const [Locale('ru')];
   b.platformDispatcher.localeTestValue = const Locale('ru');
 }
+
+/// Открывает выбор валюты кнопкой в поле цены и выбирает валюту по коду
+/// («RUB») или, если передан [custom], вводит свою.
+Future<void> pickCurrency(
+  WidgetTester tester, {
+  String? code,
+  String? custom,
+}) async {
+  final button = find.byKey(const Key('currency-button')).first;
+  await tester.ensureVisible(button);
+  await tester.pumpAndSettle();
+  await tester.tap(button);
+  await tester.pumpAndSettle();
+  if (custom != null) {
+    await tester.enterText(find.byKey(const Key('currency-search')), custom);
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('currency-custom')));
+  } else {
+    final row = find.byKey(Key('currency-$code')).first;
+    await tester.ensureVisible(row);
+    await tester.pumpAndSettle();
+    await tester.tap(row);
+  }
+  await tester.pumpAndSettle();
+}

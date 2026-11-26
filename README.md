@@ -1,17 +1,71 @@
-# nosmoke
+# NoSmoke
 
-A new Flutter project.
+Помощник, чтобы бросить курить: счётчик дней без сигарет, SOS при тяге,
+дневник, таймлайн здоровья, достижения. iOS и Android, языки: ru, kk, en.
 
-## Getting Started
+## Разработка
 
-This project is a starting point for a Flutter application.
+```sh
+flutter pub get
+flutter test
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+Сервер сообщества — в `server/` (см. `server/README.md`).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Флаги сборки
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Флаг | Назначение |
+|---|---|
+| `--dart-define=PRIVACY_URL=https://…` | Ссылка на политику конфиденциальности (обязательна для сторов) |
+| `--dart-define=TERMS_URL=https://…` | Условия использования (по умолчанию — стандартный EULA Apple) |
+| `--dart-define=FIREBASE=true` | Включить Firebase Analytics (см. `docs/analytics.md`) |
+| `--dart-define=COMMUNITY=true` | Включить ленту и близких (нужен сервер) |
+
+## Релиз
+
+Чек-лист перед публикацией:
+
+1. Поднять `version` в `pubspec.yaml` (`1.0.0+1` → имя + номер сборки; номер всегда растёт).
+2. Опубликовать политику конфиденциальности (черновик — `docs/privacy-policy.md`) и передать её адрес в `PRIVACY_URL`.
+3. Создать подписки `nosmoke_premium_monthly` и `nosmoke_premium_yearly` в App Store Connect и Google Play Console.
+4. Тексты для сторов — `docs/store-listing.md`.
+
+### Android
+
+Создать ключ загрузки (один раз, хранить в надёжном месте, не в git):
+
+```sh
+keytool -genkey -v -keystore ~/nosmoke-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Файл `android/key.properties` (в `.gitignore`):
+
+```properties
+storeFile=/Users/<you>/nosmoke-upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Сборка:
+
+```sh
+flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
+  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://…
+```
+
+Без `key.properties` сборка подписывается debug-ключом, и Google Play её не примет.
+В Play Console заполнить декларацию Health Connect (чтение шагов и пульса покоя).
+
+### iOS
+
+В Xcode у App ID `kz.nosmoke.app` должна быть включена возможность HealthKit
+(entitlements уже в `ios/Runner/Runner.entitlements`) и In-App Purchase.
+
+```sh
+flutter build ipa --release --obfuscate --split-debug-info=build/symbols \
+  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://…
+```
+
+Загрузить `build/ios/ipa/*.ipa` через Transporter или Xcode Organizer.

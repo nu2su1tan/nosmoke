@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
-import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fakes.dart';
@@ -30,8 +29,7 @@ Future<(FakeNotificationService, FakeAnalytics)> _finishOnboarding(
   await tester.pumpAndSettle();
   await tester.tap(find.byType(AppButton)); // привычка
   await tester.pumpAndSettle();
-  await tester.tap(find.widgetWithText(AppChip, '₽'));
-  await tester.pump();
+  await pickCurrency(tester, code: 'RUB');
   await tester.tap(find.byType(AppButton)); // цена
   await tester.pumpAndSettle();
   await tester.tap(find.byType(AppButton)); // почему

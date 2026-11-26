@@ -74,18 +74,6 @@ class AppL10nRu extends AppL10n {
   String get onbPackPrice => 'Цена пачки';
 
   @override
-  String get onbCurrencyLabel => 'ВАЛЮТА';
-
-  @override
-  String get onbOtherCurrency => 'Другая';
-
-  @override
-  String get onbCustomCurrency => 'Своя валюта';
-
-  @override
-  String get onbCustomCurrencyHint => 'Например, сом';
-
-  @override
   String get onbCigsPerPack => 'сигарет в пачке';
 
   @override
@@ -669,9 +657,6 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get curTitle => 'Валюта';
-
-  @override
-  String get curCustom => 'Своя валюта';
 
   @override
   String get friendTitle => 'Кому звонить в трудную минуту?';
@@ -1671,4 +1656,45 @@ class AppL10nRu extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Помогает улучшать приложение: на каких шагах люди уходят, помогает ли SOS. Без имён, дневника и данных о здоровье.';
+
+  @override
+  String get pwLegal =>
+      'Подписка продлевается автоматически по указанной цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с аккаунта магазина. Управлять подпиской и отменить её можно в настройках аккаунта магазина.';
+
+  @override
+  String get pwTerms => 'Условия использования';
+
+  @override
+  String get pwPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get setPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get curSearch => 'Название или код';
+
+  @override
+  String get curSuggested => 'Предлагаем';
+
+  @override
+  String get curAll => 'Все валюты';
+
+  @override
+  String curUse(String value) {
+    return 'Использовать «$value»';
+  }
+
+  @override
+  String get curCustomHint =>
+      'Нет в списке? Введи символ или код, до 5 знаков.';
+
+  @override
+  String get curCustomName => 'Своя валюта';
+
+  @override
+  String get curNothing =>
+      'Ничего не нашлось. Введи символ или код короче — до 5 знаков.';
+
+  @override
+  String get curChoose => 'Валюта';
 }

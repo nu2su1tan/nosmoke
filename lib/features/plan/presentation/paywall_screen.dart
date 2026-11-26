@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../app/links.dart';
+
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
@@ -107,6 +109,25 @@ class _PaywallScreenState extends State<PaywallScreen> {
               label: tr.pwRestore,
               style: AppButtonStyle.text,
               onPressed: plan.restore,
+            ),
+            const SizedBox(height: 16),
+            Text(tr.pwLegal, style: t.caption),
+            const SizedBox(height: 8),
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                AppButton(
+                  label: tr.pwTerms,
+                  style: AppButtonStyle.text,
+                  onPressed: () => openExternalUrl(termsOfUseUrl),
+                ),
+                if (privacyPolicyUrl.isNotEmpty)
+                  AppButton(
+                    label: tr.pwPrivacyPolicy,
+                    style: AppButtonStyle.text,
+                    onPressed: () => openExternalUrl(privacyPolicyUrl),
+                  ),
+              ],
             ),
           ],
         ),

@@ -101,8 +101,7 @@ void main() {
     // Шаг «цена»: без валюты дальше нельзя.
     expect(find.text('Сколько стоит пачка?'), findsOneWidget);
     expect(tester.widget<AppButton>(find.byType(AppButton)).onPressed, isNull);
-    await tester.tap(find.widgetWithText(AppChip, '₽'));
-    await tester.pump();
+    await pickCurrency(tester, code: 'RUB');
     expect(
       tester.widget<AppButton>(find.byType(AppButton)).onPressed,
       isNotNull,
@@ -134,11 +133,9 @@ void main() {
     await tester.tap(find.byType(AppButton));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(AppChip, 'Другая'));
-    await tester.pump();
     expect(tester.widget<AppButton>(find.byType(AppButton)).onPressed, isNull);
-    await tester.enterText(find.byKey(const Key('custom-currency')), 'тг');
-    await tester.pump();
+    await pickCurrency(tester, custom: 'тг');
+    expect(find.text('тг'), findsOneWidget); // в кнопке валюты
     expect(
       tester.widget<AppButton>(find.byType(AppButton)).onPressed,
       isNotNull,
@@ -400,9 +397,10 @@ void main() {
     await _openTab(tester, 'Настройки');
     await tester.tap(find.text('Валюта'));
     await _settle(tester);
-    await tester.enterText(find.byKey(const Key('currency-field')), 'сом');
+    await tester.enterText(find.byKey(const Key('currency-search')), 'кирг');
     await tester.pump();
-    await tester.tap(find.text('Сохранить'));
+    expect(find.text('Киргизский сом'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('currency-KGS')));
     await _settle(tester);
     await _settle(tester);
 

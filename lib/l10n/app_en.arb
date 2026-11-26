@@ -21,10 +21,6 @@
   "onbPriceTitle": "How much does a pack cost?",
   "onbPriceSubtitle": "This is how we calculate how much money you'll save.",
   "onbPackPrice": "Pack price",
-  "onbCurrencyLabel": "CURRENCY",
-  "onbOtherCurrency": "Other",
-  "onbCustomCurrency": "Your currency",
-  "onbCustomCurrencyHint": "For example, CHF",
   "onbCigsPerPack": "cigarettes per pack",
   "onbYearsTitle": "How many years have you smoked?",
   "onbYears": "years",
@@ -358,7 +354,6 @@
   "setFriendNone": "Not set",
   "setRemoveContact": "Remove contact",
   "curTitle": "Currency",
-  "curCustom": "Your currency",
   "friendTitle": "Who to call in a hard moment?",
   "friendName": "Name",
   "friendPhone": "Phone",
@@ -989,5 +984,24 @@
   "shCardRowSub": "A picture for your story or chat",
   "setPrivacy": "Privacy",
   "setAnalytics": "Anonymous usage statistics",
-  "setAnalyticsSub": "Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data."
+  "setAnalyticsSub": "Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.",
+  "pwLegal": "Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.",
+  "pwTerms": "Terms of use",
+  "pwPrivacyPolicy": "Privacy policy",
+  "setPrivacyPolicy": "Privacy policy",
+  "curSearch": "Name or code",
+  "curSuggested": "Suggested",
+  "curAll": "All currencies",
+  "curUse": "Use «{value}»",
+  "@curUse": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "curCustomHint": "Not in the list? Type its symbol or code, up to 5 characters.",
+  "curCustomName": "Your currency",
+  "curNothing": "Nothing found. Use a shorter symbol or code, up to 5 characters.",
+  "curChoose": "Currency"
 }

@@ -168,8 +168,8 @@ void main() {
         final btn = find.byType(AppButton);
         // валюту выбираем, если кнопка заблокирована
         if (tester.widget<AppButton>(btn).onPressed == null) {
-          await tester.tap(find.text('₸').first, warnIfMissed: false);
-          await tester.pump();
+          await pickCurrency(tester, code: 'KZT');
+          _noErrors(tester, 'currency picker');
         }
         await tester.tap(btn, warnIfMissed: false);
         await _settle(tester);
