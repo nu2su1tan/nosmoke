@@ -6,6 +6,8 @@
 	<string>NoSmoke читает пульс покоя и шаги, чтобы показать, как меняется твоё здоровье после отказа от курения. Данные остаются на устройстве.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>NoSmoke ничего не записывает в Здоровье.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>
@@ -64,8 +66,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>

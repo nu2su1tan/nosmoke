@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../l10n/tr.dart';
 
 /// Платная подписка включается только при сборке с флагом:
@@ -17,6 +19,17 @@ enum PremiumFeature {
     PremiumFeature.widgets => tr.pfWidgets,
     PremiumFeature.healthMetrics => tr.pfHealth,
   };
+
+  /// Есть ли функция на текущей платформе. Виджет домашнего экрана пока
+  /// только на Android: на iOS нет Widget Extension, продавать его нельзя.
+  bool get isAvailable => switch (this) {
+    PremiumFeature.widgets => defaultTargetPlatform == TargetPlatform.android,
+    _ => true,
+  };
+
+  /// Функции подписки, доступные на текущей платформе (для пейвола).
+  static List<PremiumFeature> get available =>
+      values.where((f) => f.isAvailable).toList();
 }
 
 class PremiumProduct {

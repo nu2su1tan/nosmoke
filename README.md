@@ -21,6 +21,7 @@ flutter run
 | `--dart-define=TERMS_URL=https://…` | Условия использования (по умолчанию — стандартный EULA Apple) |
 | `--dart-define=FIREBASE=true` | Включить Firebase Analytics (см. `docs/analytics.md`) |
 | `--dart-define=COMMUNITY=true` | Включить ленту и близких (нужен сервер) |
+| `--dart-define=PAYWALL=true` | Включить платную подписку (сначала создать подписки в сторах, см. «Релиз») |
 
 ## Релиз
 

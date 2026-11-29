@@ -81,7 +81,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               padding: const EdgeInsets.only(top: 28),
               header: tr.pwIncluded,
               children: [
-                for (final f in PremiumFeature.values)
+                for (final f in PremiumFeature.available)
                   AppRow(
                     title: f.title,
                     leading: Icon(

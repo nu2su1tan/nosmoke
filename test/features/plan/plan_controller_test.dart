@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/features/plan/domain/entitlements.dart';
 import 'package:nosmoke/features/plan/presentation/plan_controller.dart';
@@ -69,5 +70,14 @@ void main() {
       'widgets',
       'healthMetrics',
     });
+  });
+
+  test('home screen widget is not sold on iOS (no Widget Extension)', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    expect(PremiumFeature.available, isNot(contains(PremiumFeature.widgets)));
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(PremiumFeature.available, PremiumFeature.values);
   });
 }
