@@ -52,6 +52,9 @@ Firebase включается только флагом сборки.
 
 ## Перед публикацией
 
+- Рекламный ID на Android отключён (`AndroidManifest.xml`: разрешение `AD_ID`
+  удалено, `google_analytics_adid_collection_enabled=false`). В Play Console в
+  декларации Advertising ID отвечайте «Нет».
 - Нужна политика конфиденциальности со ссылкой в сторах. Укажите, что собирается
   анонимная статистика использования (идентификатор приложения/устройства Firebase).
 - В App Store Connect заполните «App Privacy»: Usage Data → Product Interaction
