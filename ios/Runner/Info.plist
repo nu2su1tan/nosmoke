@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>NSHealthShareUsageDescription</key>
-	<string>NoSmoke читает пульс покоя и шаги, чтобы показать, как меняется твоё здоровье после отказа от курения. Данные остаются на устройстве.</string>
+	<string>NoSmoke reads your resting heart rate and steps to show how your health changes after you quit smoking. The data stays on your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>NoSmoke ничего не записывает в Здоровье.</string>
+	<string>NoSmoke does not write anything to Health.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -16,6 +16,12 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ru</string>
+		<string>kk</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>NoSmoke</string>
 	<key>CFBundleExecutable</key>
@@ -66,13 +72,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 </dict>
 </plist>

@@ -1,0 +1,3 @@
+/* Запрос доступа к Apple Health */
+"NSHealthShareUsageDescription" = "NoSmoke читает пульс покоя и шаги, чтобы показать, как меняется твоё здоровье после отказа от курения. Данные остаются на устройстве.";
+"NSHealthUpdateUsageDescription" = "NoSmoke ничего не записывает в Здоровье.";

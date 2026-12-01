@@ -17,7 +17,7 @@ flutter run
 
 | Флаг | Назначение |
 |---|---|
-| `--dart-define=PRIVACY_URL=https://…` | Ссылка на политику конфиденциальности (обязательна для сторов) |
+| `--dart-define=PRIVACY_URL=https://nu2su1tan.github.io/nosmoke/privacy-policy` | Ссылка на политику конфиденциальности (обязательна для сторов) |
 | `--dart-define=TERMS_URL=https://…` | Условия использования (по умолчанию — стандартный EULA Apple) |
 | `--dart-define=FIREBASE=true` | Включить Firebase Analytics (см. `docs/analytics.md`) |
 | `--dart-define=COMMUNITY=true` | Включить ленту и близких (нужен сервер) |
@@ -28,7 +28,7 @@ flutter run
 Чек-лист перед публикацией:
 
 1. Поднять `version` в `pubspec.yaml` (`1.0.0+1` → имя + номер сборки; номер всегда растёт).
-2. Опубликовать политику конфиденциальности (черновик — `docs/privacy-policy.md`) и передать её адрес в `PRIVACY_URL`.
+2. Политика конфиденциальности публикуется GitHub Pages из `docs/`: https://nu2su1tan.github.io/nosmoke/privacy-policy — этот адрес передавать в `PRIVACY_URL`. Ответы для анкет приватности — `docs/store-privacy.md`.
 3. Создать подписки `nosmoke_premium_monthly` и `nosmoke_premium_yearly` в App Store Connect и Google Play Console.
 4. Тексты для сторов — `docs/store-listing.md`.
 
@@ -53,7 +53,7 @@ keyPassword=...
 
 ```sh
 flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
-  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://…
+  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://nu2su1tan.github.io/nosmoke/privacy-policy
 ```
 
 Без `key.properties` сборка подписывается debug-ключом, и Google Play её не примет.
@@ -66,7 +66,7 @@ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
 
 ```sh
 flutter build ipa --release --obfuscate --split-debug-info=build/symbols \
-  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://…
+  --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://nu2su1tan.github.io/nosmoke/privacy-policy
 ```
 
 Загрузить `build/ios/ipa/*.ipa` через Transporter или Xcode Organizer.
