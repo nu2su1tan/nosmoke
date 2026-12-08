@@ -2080,4 +2080,104 @@ class AppL10nKk extends AppL10n {
   @override
   String get sosHealthFooter =>
       'SOS кемінде 30 секунд ашық болса, уақыт Apple Health-қа «Зейін минуттары» ретінде жазылады.';
+
+  @override
+  String get pfDoctor => 'Дәрігерге арналған есеп (PDF)';
+
+  @override
+  String get drRow => 'Дәрігерге есеп (PDF)';
+
+  @override
+  String get drRowSub =>
+      'Өтіл, үзілістер, құмарлық және триггерлер — қабылдауға';
+
+  @override
+  String get drTitle => 'Дәрігерге арналған есеп';
+
+  @override
+  String get drSubtitle => 'Темекіні тастау туралы қорытынды';
+
+  @override
+  String drCreated(String date) {
+    return 'Құрастырылды: $date';
+  }
+
+  @override
+  String get drBefore => 'Тастауға дейінгі темекі шегу';
+
+  @override
+  String get drYears => 'Темекі шегу өтілі';
+
+  @override
+  String get drPerDay => 'Күніне темекі';
+
+  @override
+  String get drMode => 'Тастау тәсілі';
+
+  @override
+  String get drStart => 'Тастау басталған күн';
+
+  @override
+  String get drProgress => 'Прогресс';
+
+  @override
+  String get drCleanDays => 'Темекісіз күндер';
+
+  @override
+  String get drStreak => 'Қазіргі темекісіз кезең';
+
+  @override
+  String get drBest => 'Ең ұзақ кезең';
+
+  @override
+  String get drAvoided => 'Шегілмеген темекі';
+
+  @override
+  String get drSmokedWeek => 'Жоспар бойынша шегілді, 7 күндегі орташа';
+
+  @override
+  String get drRelapses => 'Үзілістер';
+
+  @override
+  String get drRelTotal => 'Басынан бергі үзілістер';
+
+  @override
+  String drRelRecent(int n) {
+    return 'Соңғы $n күндегі үзілістер';
+  }
+
+  @override
+  String drRelCigs(int n) {
+    return '$n күнде үзілістерде шегілді';
+  }
+
+  @override
+  String get drRelLast => 'Соңғы үзіліс';
+
+  @override
+  String drCravings(int n) {
+    return 'Құмарлық (соңғы $n күн)';
+  }
+
+  @override
+  String get drCravCount => 'Жазылған құмарлық';
+
+  @override
+  String get drCravPassed => 'Темекісіз өтті';
+
+  @override
+  String get drCravStrength => 'Орташа күші (1–5)';
+
+  @override
+  String get drCravTriggers => 'Жиі триггерлер';
+
+  @override
+  String get drCravWhen => 'Көбіне тартады';
+
+  @override
+  String get drNote =>
+      'Есепті NoSmoke қолданбасы пайдаланушының жазбалары бойынша құрастырды, бұл медициналық құжат емес.';
+
+  @override
+  String get drShareText => 'NoSmoke-тан темекіні тастау туралы есебім';
 }

@@ -16,6 +16,7 @@ enum PremiumFeature {
   savingsGoals,
   voiceMessage,
   sosCustom,
+  doctorReport,
   weeklyReport,
   widgets,
   healthMetrics;
@@ -26,6 +27,7 @@ enum PremiumFeature {
     PremiumFeature.savingsGoals => tr.pfGoals,
     PremiumFeature.voiceMessage => tr.pfVoice,
     PremiumFeature.sosCustom => tr.pfSos,
+    PremiumFeature.doctorReport => tr.pfDoctor,
     PremiumFeature.weeklyReport => tr.pfWeekly,
     PremiumFeature.widgets => tr.pfWidgets,
     PremiumFeature.healthMetrics => tr.pfHealth,

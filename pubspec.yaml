@@ -52,6 +52,7 @@ dependencies:
   record: ^7.2.0
   audioplayers: ^6.8.1
   path_provider: ^2.1.6
+  pdf: ^3.13.1
 
 dev_dependencies:
   flutter_test:
@@ -79,6 +80,12 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Шрифт для PDF-отчёта: стандартные шрифты PDF не умеют кириллицу.
+  assets:
+    - assets/fonts/PT_Sans-Web-Regular.ttf
+    - assets/fonts/PT_Sans-Web-Bold.ttf
+    - assets/fonts/OFL.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:

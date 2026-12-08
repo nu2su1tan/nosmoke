@@ -94,6 +94,16 @@ class FakeSharer implements ShareService {
   @override
   Future<void> shareText(String text) async => shared.add(text);
 
+  final List<(String, Uint8List)> files = [];
+
+  @override
+  Future<void> shareFile(
+    Uint8List bytes, {
+    required String name,
+    required String mimeType,
+    String text = '',
+  }) async => files.add((name, bytes));
+
   @override
   Future<void> shareImage(Uint8List png, {String text = ''}) async {
     images.add(png.length);

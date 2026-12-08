@@ -492,6 +492,33 @@ void main() {
     });
   });
 
+  group('doctor report (PDF)', () {
+    testWidgets('settings share a PDF file', (tester) async {
+      final env = await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('doctor-report-row')));
+        await Future<void>.delayed(const Duration(seconds: 2));
+      });
+      await _settle(tester);
+      expect(env.sharer.files, hasLength(1));
+      expect(env.sharer.files.single.$1, startsWith('nosmoke-report-'));
+      expect(env.sharer.files.single.$1, endsWith('.pdf'));
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, the report needs NoSmoke+', (
+      tester,
+    ) async {
+      final env = await _pump(tester, paywall: true);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('doctor-report-row')));
+      expect(find.textContaining('Отчёт для врача в PDF'), findsWidgets);
+      expect(env.sharer.files, isEmpty);
+      await _dispose(tester);
+    });
+  });
+
   group('4. personal hints', () {
     testWidgets(
       'banner before the usual danger hour names the trigger and the helper',

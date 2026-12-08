@@ -4,6 +4,7 @@ import '../../../app/session.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
 import '../../../l10n/tr.dart';
+import '../../report/presentation/doctor_report_action.dart';
 import '../../sos/presentation/sos_settings_screen.dart';
 
 /// Настройки «под себя» (большей частью NoSmoke+): SOS, оформление, отчёт.
@@ -29,6 +30,14 @@ class PersonalSection extends StatelessWidget {
           leading: const Icon(CupertinoIcons.wind, size: 22),
           trailing: chevron,
           onTap: () => openSosSettings(context, session),
+        ),
+        AppRow(
+          key: const Key('doctor-report-row'),
+          title: tr.drRow,
+          subtitle: tr.drRowSub,
+          leading: const Icon(CupertinoIcons.doc_text, size: 22),
+          trailing: chevron,
+          onTap: () => shareDoctorReport(context, session),
         ),
       ],
     );

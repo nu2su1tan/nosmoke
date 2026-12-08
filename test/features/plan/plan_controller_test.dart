@@ -74,6 +74,7 @@ void main() {
       'savingsGoals',
       'voiceMessage',
       'sosCustom',
+      'doctorReport',
       'weeklyReport',
       'widgets',
       'healthMetrics',

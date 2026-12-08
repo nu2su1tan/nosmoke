@@ -6,6 +6,14 @@ abstract class ShareService {
 
   /// Картинка (PNG) с подписью, например карточка прогресса для сторис.
   Future<void> shareImage(Uint8List png, {String text = ''});
+
+  /// Файл (например, PDF-отчёт) с подписью.
+  Future<void> shareFile(
+    Uint8List bytes, {
+    required String name,
+    required String mimeType,
+    String text = '',
+  });
 }
 
 class SharePlusService implements ShareService {
@@ -33,6 +41,26 @@ class SharePlusService implements ShareService {
       );
     } catch (e) {
       debugPrint('Share image failed: $e');
+    }
+  }
+
+  @override
+  Future<void> shareFile(
+    Uint8List bytes, {
+    required String name,
+    required String mimeType,
+    String text = '',
+  }) async {
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          text: text.isEmpty ? null : text,
+          files: [XFile.fromData(bytes, mimeType: mimeType, name: name)],
+          fileNameOverrides: [name],
+        ),
+      );
+    } catch (e) {
+      debugPrint('Share file failed: $e');
     }
   }
 }

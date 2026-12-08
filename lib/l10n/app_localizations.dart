@@ -3716,6 +3716,186 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds.'**
   String get sosHealthFooter;
+
+  /// No description provided for @pfDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor report (PDF)'**
+  String get pfDoctor;
+
+  /// No description provided for @drRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Report for your doctor (PDF)'**
+  String get drRow;
+
+  /// No description provided for @drRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'History, slips, cravings and triggers for your visit'**
+  String get drRowSub;
+
+  /// No description provided for @drTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report for your doctor'**
+  String get drTitle;
+
+  /// No description provided for @drSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quitting smoking summary'**
+  String get drSubtitle;
+
+  /// No description provided for @drCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created: {date}'**
+  String drCreated(String date);
+
+  /// No description provided for @drBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking before quitting'**
+  String get drBefore;
+
+  /// No description provided for @drYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of smoking'**
+  String get drYears;
+
+  /// No description provided for @drPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes per day'**
+  String get drPerDay;
+
+  /// No description provided for @drMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Way of quitting'**
+  String get drMode;
+
+  /// No description provided for @drStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit date'**
+  String get drStart;
+
+  /// No description provided for @drProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get drProgress;
+
+  /// No description provided for @drCleanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoke-free days'**
+  String get drCleanDays;
+
+  /// No description provided for @drStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current smoke-free streak'**
+  String get drStreak;
+
+  /// No description provided for @drBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get drBest;
+
+  /// No description provided for @drAvoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes not smoked'**
+  String get drAvoided;
+
+  /// No description provided for @drSmokedWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoked by plan, daily average over 7 days'**
+  String get drSmokedWeek;
+
+  /// No description provided for @drRelapses.
+  ///
+  /// In en, this message translates to:
+  /// **'Slips'**
+  String get drRelapses;
+
+  /// No description provided for @drRelTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Slips since the start'**
+  String get drRelTotal;
+
+  /// No description provided for @drRelRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Slips in the last {n} days'**
+  String drRelRecent(int n);
+
+  /// No description provided for @drRelCigs.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoked in slips over {n} days'**
+  String drRelCigs(int n);
+
+  /// No description provided for @drRelLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last slip'**
+  String get drRelLast;
+
+  /// No description provided for @drCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings (last {n} days)'**
+  String drCravings(int n);
+
+  /// No description provided for @drCravCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings logged'**
+  String get drCravCount;
+
+  /// No description provided for @drCravPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Got through without smoking'**
+  String get drCravPassed;
+
+  /// No description provided for @drCravStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Average strength (1–5)'**
+  String get drCravStrength;
+
+  /// No description provided for @drCravTriggers.
+  ///
+  /// In en, this message translates to:
+  /// **'Common triggers'**
+  String get drCravTriggers;
+
+  /// No description provided for @drCravWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings peak'**
+  String get drCravWhen;
+
+  /// No description provided for @drNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by the NoSmoke app from the user\'s own logs. This is not a medical document.'**
+  String get drNote;
+
+  /// No description provided for @drShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'My quit-smoking report from NoSmoke'**
+  String get drShareText;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

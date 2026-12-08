@@ -1346,5 +1346,63 @@
   "sosSetTipAdd": "Add a tip",
   "setPersonal": "Make it yours",
   "sosHealthRow": "Log breathing to Health",
-  "sosHealthFooter": "Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds."
+  "sosHealthFooter": "Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds.",
+  "pfDoctor": "Doctor report (PDF)",
+  "drRow": "Report for your doctor (PDF)",
+  "drRowSub": "History, slips, cravings and triggers for your visit",
+  "drTitle": "Report for your doctor",
+  "drSubtitle": "Quitting smoking summary",
+  "drCreated": "Created: {date}",
+  "@drCreated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "drBefore": "Smoking before quitting",
+  "drYears": "Years of smoking",
+  "drPerDay": "Cigarettes per day",
+  "drMode": "Way of quitting",
+  "drStart": "Quit date",
+  "drProgress": "Progress",
+  "drCleanDays": "Smoke-free days",
+  "drStreak": "Current smoke-free streak",
+  "drBest": "Longest streak",
+  "drAvoided": "Cigarettes not smoked",
+  "drSmokedWeek": "Smoked by plan, daily average over 7 days",
+  "drRelapses": "Slips",
+  "drRelTotal": "Slips since the start",
+  "drRelRecent": "Slips in the last {n} days",
+  "drRelCigs": "Smoked in slips over {n} days",
+  "drRelLast": "Last slip",
+  "drCravings": "Cravings (last {n} days)",
+  "@drCravings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "drCravCount": "Cravings logged",
+  "drCravPassed": "Got through without smoking",
+  "drCravStrength": "Average strength (1–5)",
+  "drCravTriggers": "Common triggers",
+  "drCravWhen": "Cravings peak",
+  "drNote": "Created by the NoSmoke app from the user's own logs. This is not a medical document.",
+  "drShareText": "My quit-smoking report from NoSmoke",
+  "@drRelRecent": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@drRelCigs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

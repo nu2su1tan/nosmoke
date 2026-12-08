@@ -2170,4 +2170,103 @@ class AppL10nRu extends AppL10n {
   @override
   String get sosHealthFooter =>
       'Время в SOS попадёт в Apple Health как «Минуты осознанности», если SOS был открыт хотя бы 30 секунд.';
+
+  @override
+  String get pfDoctor => 'Отчёт для врача в PDF';
+
+  @override
+  String get drRow => 'Отчёт для врача (PDF)';
+
+  @override
+  String get drRowSub => 'Стаж, срывы, тяга и триггеры — для приёма';
+
+  @override
+  String get drTitle => 'Отчёт для врача';
+
+  @override
+  String get drSubtitle => 'Сводка по отказу от курения';
+
+  @override
+  String drCreated(String date) {
+    return 'Составлен: $date';
+  }
+
+  @override
+  String get drBefore => 'Курение до отказа';
+
+  @override
+  String get drYears => 'Стаж курения';
+
+  @override
+  String get drPerDay => 'Сигарет в день';
+
+  @override
+  String get drMode => 'Способ отказа';
+
+  @override
+  String get drStart => 'Начало отказа';
+
+  @override
+  String get drProgress => 'Прогресс';
+
+  @override
+  String get drCleanDays => 'Дней без сигарет';
+
+  @override
+  String get drStreak => 'Текущая серия без сигарет';
+
+  @override
+  String get drBest => 'Лучшая серия';
+
+  @override
+  String get drAvoided => 'Не выкурено сигарет';
+
+  @override
+  String get drSmokedWeek => 'Выкурено по плану, в среднем в день за 7 дней';
+
+  @override
+  String get drRelapses => 'Срывы';
+
+  @override
+  String get drRelTotal => 'Всего срывов с начала';
+
+  @override
+  String drRelRecent(int n) {
+    return 'Срывов за последние $n дней';
+  }
+
+  @override
+  String drRelCigs(int n) {
+    return 'Выкурено при срывах за $n дней';
+  }
+
+  @override
+  String get drRelLast => 'Последний срыв';
+
+  @override
+  String drCravings(int n) {
+    return 'Тяга (последние $n дней)';
+  }
+
+  @override
+  String get drCravCount => 'Записано эпизодов тяги';
+
+  @override
+  String get drCravPassed => 'Пережито без сигареты';
+
+  @override
+  String get drCravStrength => 'Средняя сила (1–5)';
+
+  @override
+  String get drCravTriggers => 'Частые триггеры';
+
+  @override
+  String get drCravWhen => 'Чаще всего тянет';
+
+  @override
+  String get drNote =>
+      'Отчёт составлен приложением NoSmoke по записям пользователя и не является медицинским документом.';
+
+  @override
+  String get drShareText => 'Мой отчёт об отказе от курения из NoSmoke';
 }

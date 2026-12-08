@@ -2149,4 +2149,103 @@ class AppL10nEn extends AppL10n {
   @override
   String get sosHealthFooter =>
       'Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds.';
+
+  @override
+  String get pfDoctor => 'Doctor report (PDF)';
+
+  @override
+  String get drRow => 'Report for your doctor (PDF)';
+
+  @override
+  String get drRowSub => 'History, slips, cravings and triggers for your visit';
+
+  @override
+  String get drTitle => 'Report for your doctor';
+
+  @override
+  String get drSubtitle => 'Quitting smoking summary';
+
+  @override
+  String drCreated(String date) {
+    return 'Created: $date';
+  }
+
+  @override
+  String get drBefore => 'Smoking before quitting';
+
+  @override
+  String get drYears => 'Years of smoking';
+
+  @override
+  String get drPerDay => 'Cigarettes per day';
+
+  @override
+  String get drMode => 'Way of quitting';
+
+  @override
+  String get drStart => 'Quit date';
+
+  @override
+  String get drProgress => 'Progress';
+
+  @override
+  String get drCleanDays => 'Smoke-free days';
+
+  @override
+  String get drStreak => 'Current smoke-free streak';
+
+  @override
+  String get drBest => 'Longest streak';
+
+  @override
+  String get drAvoided => 'Cigarettes not smoked';
+
+  @override
+  String get drSmokedWeek => 'Smoked by plan, daily average over 7 days';
+
+  @override
+  String get drRelapses => 'Slips';
+
+  @override
+  String get drRelTotal => 'Slips since the start';
+
+  @override
+  String drRelRecent(int n) {
+    return 'Slips in the last $n days';
+  }
+
+  @override
+  String drRelCigs(int n) {
+    return 'Smoked in slips over $n days';
+  }
+
+  @override
+  String get drRelLast => 'Last slip';
+
+  @override
+  String drCravings(int n) {
+    return 'Cravings (last $n days)';
+  }
+
+  @override
+  String get drCravCount => 'Cravings logged';
+
+  @override
+  String get drCravPassed => 'Got through without smoking';
+
+  @override
+  String get drCravStrength => 'Average strength (1–5)';
+
+  @override
+  String get drCravTriggers => 'Common triggers';
+
+  @override
+  String get drCravWhen => 'Cravings peak';
+
+  @override
+  String get drNote =>
+      'Created by the NoSmoke app from the user\'s own logs. This is not a medical document.';
+
+  @override
+  String get drShareText => 'My quit-smoking report from NoSmoke';
 }

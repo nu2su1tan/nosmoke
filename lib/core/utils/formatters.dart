@@ -107,3 +107,12 @@ String formatDecimal1(double v) {
   final s = v.toStringAsFixed(1);
   return tr.localeName.startsWith('en') ? s : s.replaceAll('.', ',');
 }
+
+/// «8 декабря 2026 г.» / «December 8, 2026»: дата с годом для документов.
+String formatFullDate(DateTime d) {
+  try {
+    return DateFormat.yMMMMd(tr.localeName).format(d);
+  } catch (_) {
+    return DateFormat.yMMMMd('ru').format(d);
+  }
+}
