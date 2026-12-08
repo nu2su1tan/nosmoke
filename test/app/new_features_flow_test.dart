@@ -159,18 +159,18 @@ void main() {
       final limit = int.parse(counter().data!);
       final normal = counter().style!.color;
 
-      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      await _tap(tester, find.text('Отметить сигарету'));
       expect(counter().data, '${limit - 1}');
       for (var i = 1; i < limit; i++) {
-        await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+        await _tap(tester, find.text('Отметить сигарету'));
       }
       expect(counter().data, '0');
       expect(counter().style!.color, normal);
 
-      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      await _tap(tester, find.text('Отметить сигарету'));
       expect(counter().data, '-1');
       expect(counter().style!.color, isNot(normal));
-      await _tap(tester, find.text('Я выкурил(а) ещё одну'));
+      await _tap(tester, find.text('Отметить сигарету'));
       expect(counter().data, '-2');
       await _dispose(tester);
     });
@@ -194,7 +194,7 @@ void main() {
       await _tap(tester, find.text('Сохранить'));
 
       expect(find.text('Кроссовки'), findsOneWidget);
-      expect(find.textContaining('из 50000 ₸'), findsOneWidget);
+      expect(find.textContaining('из 50\u00A0000\u00A0₸'), findsOneWidget);
       expect(find.textContaining('осталось примерно'), findsOneWidget);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('goal_v1'), contains('Кроссовки'));
@@ -287,8 +287,9 @@ void main() {
     ) async {
       await _pump(tester);
       await _tap(tester, find.text('Хочу курить — помогите'));
+      await _tap(tester, find.text('Тяга прошла'));
       await _tap(tester, find.widgetWithText(AppChip, 'Вода'));
-      await _tap(tester, find.text('Справился(ась)'));
+      await _tap(tester, find.text('Сохранить'));
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('diary_v1'), contains('"helped":"Вода"'));
 
@@ -320,7 +321,7 @@ void main() {
     ) async {
       await _pump(tester, profile: makeProfile(quitDate: _daysAgo(20)));
       await _tap(tester, find.text('Итоги недели'));
-      expect(find.text('ДНЕЙ БЕЗ СРЫВОВ'), findsOneWidget);
+      expect(find.text('Дней без срывов'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('report-clean-days'))).data,
         '7',
@@ -337,14 +338,31 @@ void main() {
       await _dispose(tester);
     });
 
-    testWidgets('share sends the summary text', (tester) async {
+    testWidgets('share sends a picture of the summary, not bare text', (
+      tester,
+    ) async {
       final env = await _pump(
         tester,
         profile: makeProfile(quitDate: _daysAgo(20)),
       );
       await _tap(tester, find.text('Итоги недели'));
       await _tap(tester, find.text('Поделиться итогами'));
-      expect(env.sharer.shared.single, contains('Дней без срывов: 7 из 7'));
+      // Сначала превью карточки, отправка — по кнопке.
+      final clean = tester.widget<Text>(
+        find.byKey(const Key('weekly-card-clean')),
+      );
+      expect(clean.data, '7');
+      expect(env.sharer.images, isEmpty);
+
+      // Снимок картинки идёт через движок, вне «поддельных часов» теста.
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('share-card-send')));
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      });
+      await tester.pump();
+      expect(env.sharer.images.single, greaterThan(0));
+      expect(env.sharer.imageCaptions.single, contains('#NoSmoke'));
+      expect(env.sharer.shared, isEmpty);
       await _dispose(tester);
     });
 
@@ -355,7 +373,7 @@ void main() {
       await _tap(tester, find.text('Итоги недели'));
       expect(find.text('NoSmoke+'), findsWidgets);
       expect(find.textContaining('входит в подписку'), findsOneWidget);
-      expect(find.text('ДНЕЙ БЕЗ СРЫВОВ'), findsNothing);
+      expect(find.text('Дней без срывов'), findsNothing);
       expect(find.textContaining('299'), findsOneWidget);
 
       await _tap(tester, find.textContaining('Месяц'));
@@ -819,7 +837,7 @@ void main() {
       await _tap(tester, find.text('Начать заново'));
       await _tap(tester, find.text('Удалить'));
 
-      expect(find.text('Ты уже сделал первый шаг'), findsOneWidget);
+      expect(find.text('Первый шаг уже сделан'), findsOneWidget);
       expect(env.server.db.users, isEmpty);
       expect(env.server.db.posts, isEmpty);
       final prefs = await SharedPreferences.getInstance();

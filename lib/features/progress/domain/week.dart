@@ -25,8 +25,9 @@ class WeekDay {
   final DayState state;
   final bool isToday;
 
-  /// Первая буква дня недели: П В С Ч П С В.
-  String get letter => tr.weekLetters[date.weekday - 1];
+  /// Короткое название дня недели: «Пн», «Вт»… (одна буква неоднозначна:
+  /// в русском две «С» и две «В»).
+  String get letter => tr.weekLetters.split(',')[date.weekday - 1];
 }
 
 /// Последние 7 дней (включая сегодня), от старых к новым.

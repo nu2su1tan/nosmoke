@@ -34,6 +34,8 @@ Future<(FakeNotificationService, FakeAnalytics)> _finishOnboarding(
   await tester.pumpAndSettle();
   await tester.tap(find.byType(AppButton)); // почему
   await tester.pumpAndSettle();
+  await tester.tap(find.byType(AppButton)); // когда тянет
+  await tester.pumpAndSettle();
   await tester.tap(find.byType(AppButton)); // способ
   await tester.pumpAndSettle();
   if (!reminders) {

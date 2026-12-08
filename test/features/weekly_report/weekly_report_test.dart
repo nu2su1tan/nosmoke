@@ -99,4 +99,44 @@ void main() {
     expect(text, contains('₸'));
     expect(text, endsWith('#NoSmoke'));
   });
+
+  test('ties are not presented as the hardest day or the main trigger', () {
+    // По одной записи в разные дни и с разными триггерами: явного лидера нет.
+    final r = buildWeeklyReport(
+      p,
+      [],
+      [
+        e(DateTime(2026, 11, 3, 9), t: Trigger.coffee),
+        e(DateTime(2026, 11, 4, 9), t: Trigger.stress),
+        e(DateTime(2026, 11, 5, 9), t: Trigger.alcohol),
+      ],
+      [],
+      now,
+    );
+    expect(r.hardestWeekday, isNull);
+    expect(r.topTrigger, isNull);
+  });
+
+  test('a clear leader seen at least twice is reported', () {
+    final r = buildWeeklyReport(
+      p,
+      [],
+      [
+        e(DateTime(2026, 11, 4, 9), t: Trigger.stress),
+        e(DateTime(2026, 11, 4, 18), t: Trigger.stress),
+        e(DateTime(2026, 11, 5, 9), t: Trigger.coffee),
+      ],
+      [],
+      now,
+    );
+    expect(r.hardestWeekday, DateTime.wednesday);
+    expect(r.topTrigger, Trigger.stress);
+  });
+
+  test('clearLeader needs two hits and no tie', () {
+    expect(clearLeader({'a': 1}), isNull);
+    expect(clearLeader({'a': 2, 'b': 2}), isNull);
+    expect(clearLeader({'a': 3, 'b': 2}), 'a');
+    expect(clearLeader(<String, int>{}), isNull);
+  });
 }

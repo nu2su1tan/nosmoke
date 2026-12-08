@@ -82,11 +82,11 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     }
   }
 
-  /// Меняет валюту: сохраняет профиль и пересоздаёт сессию с новым профилем.
-  Future<void> _changeCurrency(String currency) async {
+  /// Меняет план (валюту, цену, дату старта…): сохраняет профиль и
+  /// пересоздаёт сессию с новым профилем.
+  Future<void> _changeProfile(Profile updated) async {
     final old = _session;
     if (old == null) return;
-    final updated = old.profile.copyWith(currency: currency);
     await _store.save(updated);
     final session = await Session.start(updated, _services);
     if (!mounted) return;
@@ -145,7 +145,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
           : HomeShell(
               session: session,
               onReset: _reset,
-              onCurrencyChanged: _changeCurrency,
+              onProfileChanged: _changeProfile,
             ),
     );
   }

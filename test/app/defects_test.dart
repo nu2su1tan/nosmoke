@@ -70,7 +70,7 @@ void main() {
       await tester.tap(find.text('Повторить'));
       await tester.pump(const Duration(milliseconds: 100));
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.text('Ты уже сделал первый шаг'), findsOneWidget);
+      expect(find.text('Первый шаг уже сделан'), findsOneWidget);
     });
 
     test('failing notification service does not break session start', () async {

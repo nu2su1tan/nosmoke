@@ -36,7 +36,7 @@ class AppColors extends ThemeExtension<AppColors> {
     bg: Color(0xFFFBF8F4),
     ink: Color(0xFF1C1B1A),
     inkSecondary: Color(0xFF6B655E),
-    inkTertiary: Color(0xFFA9A29A),
+    inkTertiary: Color(0xFF77706A), // 4.6:1 к фону (WCAG AA)
     hairline: Color(0xFFE6E0D7),
     fill: Color(0xFFF1ECE4),
     accent: Color(0xFFE3112B),
@@ -48,7 +48,7 @@ class AppColors extends ThemeExtension<AppColors> {
     bg: Color(0xFF110F0E),
     ink: Color(0xFFF5F1EC),
     inkSecondary: Color(0xFFA09A92),
-    inkTertiary: Color(0xFF6E6862),
+    inkTertiary: Color(0xFF8E8780), // 5.4:1 к фону (WCAG AA)
     hairline: Color(0xFF332F2B),
     fill: Color(0xFF1F1C1A),
     accent: Color(0xFFFF453A),

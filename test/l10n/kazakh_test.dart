@@ -35,7 +35,7 @@ void main() {
 
   testWidgets('kazakh device language shows the Kazakh UI', (tester) async {
     await _pumpWithLocale(tester, const Locale('kk', 'KZ'));
-    expect(find.text('Сен алғашқы қадамды жасадың'), findsOneWidget);
+    expect(find.text('Алғашқы қадам жасалды'), findsOneWidget);
     await _close(tester);
   });
 
@@ -43,7 +43,7 @@ void main() {
     tester,
   ) async {
     await _pumpWithLocale(tester, const Locale('ru', 'KZ'));
-    expect(find.text('Ты уже сделал первый шаг'), findsOneWidget);
+    expect(find.text('Первый шаг уже сделан'), findsOneWidget);
     await _close(tester);
   });
 

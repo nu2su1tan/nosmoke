@@ -24,7 +24,7 @@ class AppL10nEn extends AppL10n {
   String get tabCommunity => 'Community';
 
   @override
-  String get tabChallenges => 'Challenges';
+  String get tabChallenges => 'Rewards';
 
   @override
   String get tabSettings => 'Settings';
@@ -49,7 +49,7 @@ class AppL10nEn extends AppL10n {
   String get onbStart => 'Start';
 
   @override
-  String get onbReady => 'I\'m ready';
+  String get onbReady => 'Let\'s go';
 
   @override
   String get onbSkip => 'Skip';
@@ -83,18 +83,18 @@ class AppL10nEn extends AppL10n {
   String get onbYears => 'years';
 
   @override
-  String get onbTriggersTitle => 'When is the craving strongest?';
+  String get onbTriggersTitle => 'When are cravings strongest?';
 
   @override
   String get onbTriggersSubtitle =>
-      'Pick everything that applies. You can skip this and add it later.';
+      'We\'ll send support before these moments. Pick everything that fits.';
 
   @override
   String get onbMotivationTitle => 'Why do you want to quit?';
 
   @override
   String get onbMotivationSubtitle =>
-      'We\'ll show this to you in a hard moment.';
+      'We\'ll show this when it gets hard. Your own words work best.';
 
   @override
   String get onbOwnWords => 'In your own words';
@@ -133,7 +133,7 @@ class AppL10nEn extends AppL10n {
   String get onbSumMode => 'Method';
 
   @override
-  String get onbSumByWeek => 'By week';
+  String get onbSumByWeek => 'Daily limit by week';
 
   @override
   String get onbSumMonth => 'You\'ll save in a month';
@@ -362,7 +362,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get progSmokedOne => 'I smoked one more';
+  String get progSmokedOne => 'Log a cigarette';
 
   @override
   String get goalHeader => 'Goal';
@@ -507,10 +507,10 @@ class AppL10nEn extends AppL10n {
   String get sosDistract => 'What to do instead';
 
   @override
-  String get sosWhatTriggered => 'WHAT TRIGGERED IT?';
+  String get sosWhatTriggered => 'What triggered it?';
 
   @override
-  String get sosWhatHelped => 'WHAT HELPED?';
+  String get sosWhatHelped => 'What helped?';
 
   @override
   String get sosCallFriend => 'Call a friend';
@@ -521,7 +521,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get sosOvercame => 'I made it';
+  String get sosOvercame => 'The craving passed';
 
   @override
   String get sosSmokedAnyway => 'I smoked anyway';
@@ -763,7 +763,7 @@ class AppL10nEn extends AppL10n {
   String get diaryNewEntry => 'New entry';
 
   @override
-  String get diaryIntensity => 'CRAVING STRENGTH';
+  String get diaryIntensity => 'Craving strength';
 
   @override
   String get diaryNote => 'Note';
@@ -997,7 +997,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String achProgDays(int cur, int val) {
-    return '$cur of $val days';
+    return 'Best streak: $cur of $val days';
   }
 
   @override
@@ -1033,7 +1033,7 @@ class AppL10nEn extends AppL10n {
   String get wd7 => 'Sunday';
 
   @override
-  String get weekLetters => 'MTWTFSS';
+  String get weekLetters => 'Mo,Tu,We,Th,Fr,Sa,Su';
 
   @override
   String get wrAdviceRelapse =>
@@ -1092,7 +1092,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get wrCleanDays => 'DAYS WITHOUT SLIPS';
+  String get wrCleanDays => 'Days without slips';
 
   @override
   String get wrAvoided => 'Not smoked';
@@ -1458,7 +1458,7 @@ class AppL10nEn extends AppL10n {
   String get cmTitle => 'Community';
 
   @override
-  String get cmTabChallenges => 'Challenges';
+  String get cmTabChallenges => 'Rewards';
 
   @override
   String get cmTabFeed => 'Feed';
@@ -1687,4 +1687,126 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get curChoose => 'Currency';
+
+  @override
+  String spanDHM(int d, int h, String m) {
+    return '${d}d ${h}h ${m}m';
+  }
+
+  @override
+  String spanHM(int h, String m) {
+    return '${h}h ${m}m';
+  }
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String progStreakNow(String span) {
+    return 'Current streak: $span';
+  }
+
+  @override
+  String progBest(int n, String unit) {
+    return ' · best streak: $n $unit';
+  }
+
+  @override
+  String get onbPriceNeeded => 'Enter the pack price and currency to continue';
+
+  @override
+  String sosPassesIn(String time) {
+    return 'The craving will ease in $time';
+  }
+
+  @override
+  String get sosLogTitle => 'The craving has passed';
+
+  @override
+  String get sosLogBody =>
+      'Note what triggered it and what helped. This is how the app finds your patterns.';
+
+  @override
+  String get setCigsPerDay => 'Cigarettes a day';
+
+  @override
+  String get setPackPrice => 'Pack price';
+
+  @override
+  String get setCigsPerPack => 'Cigarettes per pack';
+
+  @override
+  String get setPlanFooter =>
+      'Changes recalculate savings and health milestones.';
+
+  @override
+  String healthReachedOn(String date) {
+    return 'Reached $date';
+  }
+
+  @override
+  String get onbProp1 => 'Help the moment a craving hits: SOS and breathing';
+
+  @override
+  String get onbProp2 => 'How much money and health you get back';
+
+  @override
+  String get onbProp3 => 'Everything stays on your phone';
+
+  @override
+  String get onbOwnWordsHint =>
+      'For example: I want to run in the morning without gasping';
+
+  @override
+  String get onbCostNow => 'Right now cigarettes cost you';
+
+  @override
+  String onbPerMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get onbOtherDate => 'Pick a date';
+
+  @override
+  String onbSchedule(String schedule) {
+    return 'Daily limit by week: $schedule';
+  }
+
+  @override
+  String get onbYearSaved => 'You\'ll save in a year';
+
+  @override
+  String onbFirstWin(String time) {
+    return 'First win in $time';
+  }
+
+  @override
+  String get onbStartWhen => 'When do we start?';
+
+  @override
+  String yearsUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'years',
+      one: 'year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stepLess => 'Less';
+
+  @override
+  String get stepMore => 'More';
+
+  @override
+  String get wrCardCaption => 'My smoke-free week. #NoSmoke';
 }

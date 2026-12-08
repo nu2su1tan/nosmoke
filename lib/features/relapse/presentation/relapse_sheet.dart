@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/ui/app_button.dart';
+import '../../../core/ui/app_chip.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_overlays.dart';
 import '../../../core/ui/app_text_field.dart';
@@ -42,6 +43,7 @@ class _RelapseSheet extends StatefulWidget {
 
 class _RelapseSheetState extends State<_RelapseSheet> {
   int _count = 1;
+  Trigger? _trigger;
   final _note = TextEditingController();
 
   @override
@@ -85,9 +87,26 @@ class _RelapseSheetState extends State<_RelapseSheet> {
             ],
           ),
           const SizedBox(height: 20),
+          // Те же триггеры, что в дневнике и SOS: так срывы попадают в выводы.
+          Text(tr.relTrigger, style: t.label),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final trg in Trigger.values)
+                AppChip(
+                  label: trg.label,
+                  selected: _trigger == trg,
+                  onTap: () =>
+                      setState(() => _trigger = _trigger == trg ? null : trg),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
           AppTextField(
             controller: _note,
-            label: tr.relTrigger,
+            label: tr.diaryNote,
             placeholder: tr.onbOptional,
             maxLines: 2,
           ),
@@ -100,6 +119,7 @@ class _RelapseSheetState extends State<_RelapseSheet> {
                 at: DateTime.now(),
                 count: _count,
                 note: _note.text.trim(),
+                trigger: _trigger,
               ),
             ),
           ),

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../../core/services/analytics_service.dart';
+import '../../../core/services/share_service.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_overlays.dart';
 import '../../../l10n/tr.dart';
@@ -25,7 +26,7 @@ class ShareCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final days = snap.smokeFree.inDays;
+    final days = snap.cleanDays;
     return Container(
       width: 320,
       padding: const EdgeInsets.all(28),
@@ -109,23 +110,56 @@ class _Line extends StatelessWidget {
 /// виджета, который видит пользователь.
 Future<void> showShareCard(BuildContext context, Session session) {
   final snap = session.progressNow();
-  return showAppSheet<void>(
+  return showImageShareSheet(
     context,
-    builder: (_) => _ShareSheet(session: session, snap: snap),
+    title: tr.shCardTitle,
+    card: ShareCard(profile: session.profile, snap: snap),
+    sharer: session.services.sharer,
+    caption: tr.shCardCaption,
+    onShare: () => session.services.analytics.log(Ev.shareCard),
   );
 }
 
-class _ShareSheet extends StatefulWidget {
-  const _ShareSheet({required this.session, required this.snap});
+/// Лист с превью картинки и кнопкой «Поделиться»: отправляется PNG ровно
+/// того, что человек видит, с короткой подписью для чатов.
+Future<void> showImageShareSheet(
+  BuildContext context, {
+  required String title,
+  required Widget card,
+  required ShareService sharer,
+  String caption = '',
+  VoidCallback? onShare,
+}) => showAppSheet<void>(
+  context,
+  builder: (_) => _ImageShareSheet(
+    title: title,
+    card: card,
+    sharer: sharer,
+    caption: caption,
+    onShare: onShare,
+  ),
+);
 
-  final Session session;
-  final ProgressSnapshot snap;
+class _ImageShareSheet extends StatefulWidget {
+  const _ImageShareSheet({
+    required this.title,
+    required this.card,
+    required this.sharer,
+    required this.caption,
+    this.onShare,
+  });
+
+  final String title;
+  final Widget card;
+  final ShareService sharer;
+  final String caption;
+  final VoidCallback? onShare;
 
   @override
-  State<_ShareSheet> createState() => _ShareSheetState();
+  State<_ImageShareSheet> createState() => _ImageShareSheetState();
 }
 
-class _ShareSheetState extends State<_ShareSheet> {
+class _ImageShareSheetState extends State<_ImageShareSheet> {
   final _boundary = GlobalKey();
   bool _busy = false;
 
@@ -136,13 +170,13 @@ class _ShareSheetState extends State<_ShareSheet> {
       final b =
           _boundary.currentContext!.findRenderObject()!
               as RenderRepaintBoundary;
-      widget.session.services.analytics.log(Ev.shareCard);
+      widget.onShare?.call();
       final image = await b.toImage(pixelRatio: 3);
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
       if (data == null) return;
-      await widget.session.services.sharer.shareImage(
+      await widget.sharer.shareImage(
         data.buffer.asUint8List(),
-        text: tr.shCardCaption,
+        text: widget.caption,
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -155,11 +189,12 @@ class _ShareSheetState extends State<_ShareSheet> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SheetTitle(tr.shCardTitle),
+        SheetTitle(widget.title),
         const SizedBox(height: 12),
-        RepaintBoundary(
-          key: _boundary,
-          child: ShareCard(profile: widget.session.profile, snap: widget.snap),
+        // Карточка фиксированной ширины; на узком экране уменьшается целиком.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: RepaintBoundary(key: _boundary, child: widget.card),
         ),
         const SizedBox(height: 20),
         AppButton(

@@ -17,6 +17,7 @@ class ProgressSnapshot {
     required this.bestStreak,
     required this.streakActive,
     required this.relapseCount,
+    this.cleanDays = 0,
   });
 
   /// Наступила ли дата старта.
@@ -37,6 +38,10 @@ class ProgressSnapshot {
   /// Идёт ли серия: для «постепенно» — только после недели с лимитом 0.
   final bool streakActive;
   final int relapseCount;
+
+  /// Полных дней без сигарет с даты полного отказа: дни со срывом не
+  /// считаются, но и не обнуляют остальные. Главное число на экране.
+  final int cleanDays;
 }
 
 /// [smoked] — записи «выкурил(а) по плану» (режим постепенного отказа).
@@ -109,8 +114,20 @@ ProgressSnapshot computeProgress(
     if (current > best) best = current;
   }
 
+  // Полные дни (до вчера включительно) без срывов с даты полного отказа.
+  var cleanDays = 0;
+  if (streakActive) {
+    final relapseDays = {
+      for (final r in relapsed)
+        if (!r.at.isBefore(fullQuit)) dateOnly(r.at),
+    };
+    final completed = daysBetween(fullQuit, today);
+    cleanDays = completed - relapseDays.where((d) => d.isBefore(today)).length;
+  }
+
   return ProgressSnapshot(
     started: true,
+    cleanDays: cleanDays,
     daysInProgram: fullDays,
     cigsAvoided: cigsAvoided,
     moneySaved: cigsAvoided * p.pricePerCig,

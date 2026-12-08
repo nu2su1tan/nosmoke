@@ -120,7 +120,8 @@ Future<bool> confirmDestructive(
   return result ?? false;
 }
 
-/// Заголовок внутри шита.
+/// Заголовок внутри шита. Боковые отступы задаёт сам шит (24), иначе
+/// заголовок съезжает правее содержимого.
 class SheetTitle extends StatelessWidget {
   const SheetTitle(this.title, {super.key, this.subtitle});
 
@@ -131,7 +132,7 @@ class SheetTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.type;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+      padding: const EdgeInsets.fromLTRB(0, 20, 0, 8),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Column(

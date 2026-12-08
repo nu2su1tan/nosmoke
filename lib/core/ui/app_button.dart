@@ -29,6 +29,7 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.compact = false,
     this.height,
+    this.iconColor,
   });
 
   final String label;
@@ -42,6 +43,9 @@ class AppButton extends StatelessWidget {
 
   /// Явная высота, если нужна нестандартная.
   final double? height;
+
+  /// Цвет иконки, если он должен отличаться от текста.
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class AppButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (icon != null) ...[
-          Icon(icon, size: 20, color: fg),
+          Icon(icon, size: 20, color: iconColor ?? fg),
           const SizedBox(width: 8),
         ],
         Flexible(

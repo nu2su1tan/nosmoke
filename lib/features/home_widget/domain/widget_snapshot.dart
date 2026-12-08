@@ -50,7 +50,7 @@ WidgetSnapshot buildWidgetSnapshot(
     );
   }
   if (s.streakActive) {
-    final d = s.smokeFree.inDays;
+    final d = s.cleanDays;
     return WidgetSnapshot(
       title: tr.progSmokeFree,
       value: '$d',
