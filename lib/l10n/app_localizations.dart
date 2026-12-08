@@ -4556,6 +4556,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'I\'m so sorry it\'s this hard right now. This matters more than cigarettes. Please talk to someone close to you right now or call your country\'s emergency number. Help is available.'**
   String get coCrisis;
+
+  /// No description provided for @setLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get setLanguage;
+
+  /// Language option: follow the phone language
+  ///
+  /// In en, this message translates to:
+  /// **'Same as device'**
+  String get setLanguageSystem;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

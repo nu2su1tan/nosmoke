@@ -2618,4 +2618,10 @@ class AppL10nEn extends AppL10n {
   @override
   String get coCrisis =>
       'I\'m so sorry it\'s this hard right now. This matters more than cigarettes. Please talk to someone close to you right now or call your country\'s emergency number. Help is available.';
+
+  @override
+  String get setLanguage => 'Language';
+
+  @override
+  String get setLanguageSystem => 'Same as device';
 }

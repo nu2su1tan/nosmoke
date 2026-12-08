@@ -1545,5 +1545,10 @@
         "type": "int"
       }
     }
+  },
+  "setLanguage": "Language",
+  "setLanguageSystem": "Same as device",
+  "@setLanguageSystem": {
+    "description": "Language option: follow the phone language"
   }
 }

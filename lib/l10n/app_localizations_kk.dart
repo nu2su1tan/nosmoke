@@ -2550,4 +2550,10 @@ class AppL10nKk extends AppL10n {
   @override
   String get coCrisis =>
       'Саған қазір осыншалық ауыр болғанына қатты өкінемін. Бұл темекіден маңыздырақ. Өтінемін, дәл қазір жақын адаммен сөйлес немесе еліңдегі шұғыл қызметке хабарлас. Көмек бар.';
+
+  @override
+  String get setLanguage => 'Тіл';
+
+  @override
+  String get setLanguageSystem => 'Құрылғыдағыдай';
 }

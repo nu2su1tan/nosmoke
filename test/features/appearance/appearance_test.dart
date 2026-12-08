@@ -37,6 +37,31 @@ void main() {
     }
   });
 
+  test(
+    'language persists, survives a reset and can go back to the device',
+    () async {
+      final a = AppearanceController(FakeAppIconService());
+      await a.load();
+      expect(a.language, isNull);
+      expect(a.locale, isNull);
+
+      await a.setLanguage('kk');
+      await a.setLanguage('de'); // не переведено — игнорируем
+      final b = AppearanceController(FakeAppIconService());
+      await b.load();
+      expect(b.language, 'kk');
+      expect(b.locale, const Locale('kk'));
+
+      await b.reset();
+      expect(b.language, 'kk');
+
+      await b.setLanguage(null);
+      final c = AppearanceController(FakeAppIconService());
+      await c.load();
+      expect(c.language, isNull);
+    },
+  );
+
   test('palette and icon persist; reset goes back to classic', () async {
     final icons = FakeAppIconService();
     final a = AppearanceController(icons);

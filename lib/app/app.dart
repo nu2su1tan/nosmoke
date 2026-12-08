@@ -138,7 +138,9 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
       theme: buildAppTheme(Brightness.light, _appearance.palette),
       darkTheme: buildAppTheme(Brightness.dark, _appearance.palette),
       themeMode: ThemeMode.system,
-      // Язык берём с устройства; если его нет в списке, будет английский.
+      // Язык из настроек приложения, иначе с устройства; если его нет в
+      // списке, будет английский.
+      locale: _appearance.locale,
       supportedLocales: AppL10n.supportedLocales,
       localizationsDelegates: AppL10n.localizationsDelegates,
       builder: (context, child) {

@@ -37,6 +37,7 @@ class _Env {
     required this.health,
     required this.sharer,
     required this.system,
+    required this.notifications,
   });
 
   final InProcessServer server;
@@ -45,6 +46,7 @@ class _Env {
   final FakeHealthSource health;
   final FakeSharer sharer;
   final FakeSystemBridge system;
+  final FakeNotificationService notifications;
 }
 
 /// Открывает приложение сразу на главном экране с готовым профилем.
@@ -81,6 +83,7 @@ Future<_Env> _pump(
     health: health ?? FakeHealthSource(),
     sharer: FakeSharer(),
     system: FakeSystemBridge()..pendingSos = pendingSos,
+    notifications: FakeNotificationService(),
   );
   await tester.pumpWidget(
     NoSmokeApp(
@@ -91,6 +94,7 @@ Future<_Env> _pump(
         health: env.health,
         sharer: env.sharer,
         system: env.system,
+        notifications: env.notifications,
         paywall: paywall,
       ),
     ),
@@ -555,6 +559,49 @@ void main() {
       await _tap(tester, find.byKey(const Key('appearance-row')));
       await _tap(tester, find.byKey(const Key('palette-sage')));
       expect(find.textContaining('Темы и иконки приложения'), findsWidgets);
+      await _dispose(tester);
+    });
+  });
+
+  group('language', () {
+    testWidgets('switching the language redraws every screen at once', (
+      tester,
+    ) async {
+      final env = await _pump(
+        tester,
+        prefs: {'notifications_enabled_v1': true},
+      );
+      final before = env.notifications.scheduled.last.map((r) => r.title);
+      // Пустой дневник — константный виджет: сам он не перестроится.
+      await _tab(tester, 'Дневник');
+      expect(find.text('Пока пусто'), findsOneWidget);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('language-row')));
+      await _tap(tester, find.byKey(const Key('language-en')));
+      // Заголовок экрана, вкладки и строки настроек — уже по-английски.
+      expect(find.text('Settings'), findsWidgets);
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Настройки'), findsNothing);
+      expect(find.text('English'), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('language_v1'), 'en');
+      // Виджет на экране «Домой» и напоминания — тоже на новом языке.
+      expect(env.widgets.updates.last.toMap()['sos'], 'I want to smoke');
+      final after = env.notifications.scheduled.last.map((r) => r.title);
+      expect(after, isNotEmpty);
+      expect(after, isNot(before));
+      // Соседняя вкладка тоже перерисовалась, хотя её никто не трогал.
+      await _tab(tester, 'Home');
+      expect(find.text('I want to smoke — help'), findsOneWidget);
+      expect(find.text('Хочу курить — помогите'), findsNothing);
+      await _tab(tester, 'Diary');
+      expect(find.text('Nothing here yet'), findsOneWidget);
+      await _tab(tester, 'Settings');
+
+      await _tap(tester, find.byKey(const Key('language-row')));
+      await _tap(tester, find.byKey(const Key('language-system')));
+      expect(find.text('Настройки'), findsWidgets);
+      expect(prefs.getString('language_v1'), isNull);
       await _dispose(tester);
     });
   });

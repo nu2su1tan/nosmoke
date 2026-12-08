@@ -2638,4 +2638,10 @@ class AppL10nRu extends AppL10n {
   @override
   String get coCrisis =>
       'Мне очень жаль, что тебе сейчас так тяжело. Это важнее, чем сигареты. Пожалуйста, поговори прямо сейчас с близким человеком или позвони в экстренную службу своей страны. Помощь есть.';
+
+  @override
+  String get setLanguage => 'Язык';
+
+  @override
+  String get setLanguageSystem => 'Как на устройстве';
 }

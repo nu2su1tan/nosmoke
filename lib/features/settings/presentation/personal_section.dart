@@ -9,7 +9,8 @@ import '../../appearance/presentation/appearance_screen.dart';
 import '../../report/presentation/doctor_report_action.dart';
 import '../../sos/presentation/sos_settings_screen.dart';
 
-/// Настройки «под себя» (большей частью NoSmoke+): SOS, оформление, отчёт.
+/// Настройки «под себя» (большей частью NoSmoke+): SOS, оформление, язык,
+/// отчёт.
 class PersonalSection extends StatelessWidget {
   const PersonalSection({super.key, required this.session, this.appearance});
 
@@ -43,6 +44,15 @@ class PersonalSection extends StatelessWidget {
             trailing: chevron,
             onTap: () => openAppearance(context, appearance!, session.plan),
           ),
+        if (appearance != null)
+          AppRow(
+            key: const Key('language-row'),
+            title: tr.setLanguage,
+            subtitle: languageTitle(appearance!.language),
+            leading: const Icon(CupertinoIcons.globe, size: 22),
+            trailing: chevron,
+            onTap: () => pickLanguage(context, appearance!, session),
+          ),
         AppRow(
           key: const Key('doctor-report-row'),
           title: tr.drRow,
@@ -54,4 +64,47 @@ class PersonalSection extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Название языка на нём самом, чтобы его узнал человек, который не понимает
+/// текущий язык приложения.
+String languageTitle(String? code) => switch (code) {
+  'en' => 'English',
+  'ru' => 'Русский',
+  'kk' => 'Қазақша',
+  _ => tr.setLanguageSystem,
+};
+
+Future<void> pickLanguage(
+  BuildContext context,
+  AppearanceController appearance,
+  Session session,
+) async {
+  // Пустая строка — «как на устройстве»: null у pop означает отмену.
+  final picked = await showCupertinoModalPopup<String>(
+    context: context,
+    builder: (ctx) => CupertinoActionSheet(
+      title: Text(tr.setLanguage),
+      actions: [
+        for (final code in [null, ...AppearanceController.languages])
+          CupertinoActionSheetAction(
+            key: Key('language-${code ?? 'system'}'),
+            isDefaultAction: code == appearance.language,
+            onPressed: () => Navigator.pop(ctx, code ?? ''),
+            child: Text(languageTitle(code)),
+          ),
+      ],
+      cancelButton: CupertinoActionSheetAction(
+        onPressed: () => Navigator.pop(ctx),
+        child: Text(tr.cancel),
+      ),
+    ),
+  );
+  if (picked == null) return;
+  await appearance.setLanguage(picked.isEmpty ? null : picked);
+  // Новые строки появятся в `tr` на следующем кадре; после него пересоздаём
+  // напоминания, иначе они придут на старом языке.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => session.scheduler.refresh(),
+  );
 }
