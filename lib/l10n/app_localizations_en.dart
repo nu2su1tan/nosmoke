@@ -2092,4 +2092,54 @@ class AppL10nEn extends AppL10n {
   @override
   String get vcNoMic =>
       'No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone.';
+
+  @override
+  String get pfSos => 'Breathing techniques and your own SOS tips';
+
+  @override
+  String get brCalm => 'Calm';
+
+  @override
+  String get brBox => 'Box';
+
+  @override
+  String get brRelax => '4-7-8';
+
+  @override
+  String get brHold => 'Hold';
+
+  @override
+  String get brCalmSub =>
+      'In for 4 s, out for 6 s. A long exhale calms you down.';
+
+  @override
+  String get brBoxSub => 'In, hold, out, hold, 4 s each. Helps you focus.';
+
+  @override
+  String get brRelaxSub => 'In 4 s, hold 7 s, out 8 s. Helps you relax.';
+
+  @override
+  String get sosSetRow => 'SOS: breathing and your own tips';
+
+  @override
+  String get sosSetTitle => 'SOS settings';
+
+  @override
+  String get sosSetBreath => 'Breathing technique';
+
+  @override
+  String get sosSetTips => 'My tips';
+
+  @override
+  String get sosSetTipsFooter =>
+      'They\'ll come first in “What to do instead”. What works for you?';
+
+  @override
+  String get sosSetTipHint => 'E.g. eat an apple';
+
+  @override
+  String get sosSetTipAdd => 'Add a tip';
+
+  @override
+  String get setPersonal => 'Make it yours';
 }

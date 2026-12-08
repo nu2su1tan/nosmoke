@@ -2021,4 +2021,56 @@ class AppL10nKk extends AppL10n {
   @override
   String get vcNoMic =>
       'Микрофонға рұқсат жоқ. Телефон баптауларында рұқсат бер: Баптаулар → NoSmoke → Микрофон.';
+
+  @override
+  String get pfSos => 'SOS-та тыныс алу техникалары мен өз кеңестерің';
+
+  @override
+  String get brCalm => 'Тыныш';
+
+  @override
+  String get brBox => 'Шаршы';
+
+  @override
+  String get brRelax => '4-7-8';
+
+  @override
+  String get brHold => 'Ұстап тұр';
+
+  @override
+  String get brCalmSub =>
+      '4 с дем ал, 6 с дем шығар. Ұзақ дем шығару тыныштандырады.';
+
+  @override
+  String get brBoxSub =>
+      'Дем ал, ұста, шығар, ұста — әрқайсысы 4 с. Назарды жинайды.';
+
+  @override
+  String get brRelaxSub =>
+      '4 с дем ал, 7 с ұста, 8 с шығар. Босаңсуға көмектеседі.';
+
+  @override
+  String get sosSetRow => 'SOS: тыныс алу және өз кеңестерің';
+
+  @override
+  String get sosSetTitle => 'SOS баптаулары';
+
+  @override
+  String get sosSetBreath => 'Тыныс алу техникасы';
+
+  @override
+  String get sosSetTips => 'Менің кеңестерім';
+
+  @override
+  String get sosSetTipsFooter =>
+      'Олар «Немен алаңдауға болады» бөлімінде бірінші тұрады. Саған не көмектеседі?';
+
+  @override
+  String get sosSetTipHint => 'Мысалы: алма жеу';
+
+  @override
+  String get sosSetTipAdd => 'Кеңес қосу';
+
+  @override
+  String get setPersonal => 'Өзіңе бейімде';
 }

@@ -2112,4 +2112,55 @@ class AppL10nRu extends AppL10n {
   @override
   String get vcNoMic =>
       'Нет доступа к микрофону. Разреши его в настройках телефона: Настройки → NoSmoke → Микрофон.';
+
+  @override
+  String get pfSos => 'Свои техники дыхания и советы в SOS';
+
+  @override
+  String get brCalm => 'Спокойное';
+
+  @override
+  String get brBox => 'Квадрат';
+
+  @override
+  String get brRelax => '4-7-8';
+
+  @override
+  String get brHold => 'Задержка';
+
+  @override
+  String get brCalmSub => 'Вдох 4 с, выдох 6 с. Длинный выдох успокаивает.';
+
+  @override
+  String get brBoxSub =>
+      'Вдох, задержка, выдох, задержка — по 4 с. Собирает внимание.';
+
+  @override
+  String get brRelaxSub =>
+      'Вдох 4 с, задержка 7 с, выдох 8 с. Помогает расслабиться.';
+
+  @override
+  String get sosSetRow => 'SOS: дыхание и свои советы';
+
+  @override
+  String get sosSetTitle => 'Настройки SOS';
+
+  @override
+  String get sosSetBreath => 'Техника дыхания';
+
+  @override
+  String get sosSetTips => 'Мои советы';
+
+  @override
+  String get sosSetTipsFooter =>
+      'Они будут первыми в «Чем отвлечься». Что помогает именно тебе?';
+
+  @override
+  String get sosSetTipHint => 'Например: съесть яблоко';
+
+  @override
+  String get sosSetTipAdd => 'Добавить совет';
+
+  @override
+  String get setPersonal => 'Под себя';
 }

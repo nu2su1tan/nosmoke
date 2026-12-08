@@ -14,6 +14,7 @@ import '../../achievements/presentation/achievement_card.dart';
 import '../../community/presentation/community_screen.dart';
 import '../../diary/presentation/craving_analytics_screen.dart';
 import '../../plans/presentation/plans_screen.dart';
+import '../../settings/presentation/personal_section.dart';
 import '../../diary/presentation/diary_screen.dart';
 import '../../health/presentation/health_screen.dart';
 import '../../profile/domain/profile.dart';
@@ -140,6 +141,10 @@ class _HomeShellState extends State<HomeShell> {
             account: s.account,
             plan: s.plan,
             analytics: s.services.analytics,
+            personal: ListenableBuilder(
+              listenable: Listenable.merge([s.sosPrefs, s.plan]),
+              builder: (_, _) => PersonalSection(session: s),
+            ),
           ),
         ],
       ),

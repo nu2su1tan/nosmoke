@@ -73,6 +73,7 @@ void main() {
       'copingPlans',
       'savingsGoals',
       'voiceMessage',
+      'sosCustom',
       'weeklyReport',
       'widgets',
       'healthMetrics',

@@ -1328,5 +1328,21 @@
       }
     }
   },
-  "vcNoMic": "No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone."
+  "vcNoMic": "No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone.",
+  "pfSos": "Breathing techniques and your own SOS tips",
+  "brCalm": "Calm",
+  "brBox": "Box",
+  "brRelax": "4-7-8",
+  "brHold": "Hold",
+  "brCalmSub": "In for 4 s, out for 6 s. A long exhale calms you down.",
+  "brBoxSub": "In, hold, out, hold, 4 s each. Helps you focus.",
+  "brRelaxSub": "In 4 s, hold 7 s, out 8 s. Helps you relax.",
+  "sosSetRow": "SOS: breathing and your own tips",
+  "sosSetTitle": "SOS settings",
+  "sosSetBreath": "Breathing technique",
+  "sosSetTips": "My tips",
+  "sosSetTipsFooter": "They'll come first in “What to do instead”. What works for you?",
+  "sosSetTipHint": "E.g. eat an apple",
+  "sosSetTipAdd": "Add a tip",
+  "setPersonal": "Make it yours"
 }

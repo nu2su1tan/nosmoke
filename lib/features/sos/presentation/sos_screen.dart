@@ -18,6 +18,7 @@ import '../../../core/utils/formatters.dart';
 import '../../diary/domain/craving_entry.dart';
 import '../../diary/presentation/diary_controller.dart';
 import '../../plans/domain/coping_plan.dart';
+import '../domain/breathing.dart';
 import '../../voice/presentation/voice_controller.dart';
 import '../../voice/presentation/voice_widgets.dart';
 import '../../profile/domain/profile.dart';
@@ -75,14 +76,13 @@ class SosScreen extends StatefulWidget {
 
 class _SosScreenState extends State<SosScreen>
     with SingleTickerProviderStateMixin {
-  /// Один цикл дыхания: вдох 4 с, выдох 6 с. Длинный выдох успокаивает.
-  static const _inhale = 4;
-  static const _exhale = 6;
+  /// Техника из настроек SOS (по умолчанию вдох 4 с, выдох 6 с).
+  late final BreathingTechnique _tech = widget.session.sosPrefs.technique;
   late final AnimationController _breath = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: _inhale + _exhale),
+    duration: Duration(seconds: _tech.cycle),
   )..repeat();
-  bool _wasInhale = true;
+  BreathPhase _lastPhase = BreathPhase.inhale;
   Timer? _timer;
   Duration _left = cravingDuration;
 
@@ -97,9 +97,9 @@ class _SosScreenState extends State<SosScreen>
     });
     // Лёгкая вибрация на смене фазы: дышать можно с закрытыми глазами.
     _breath.addListener(() {
-      final inhale = _isInhale;
-      if (inhale != _wasInhale) {
-        _wasInhale = inhale;
+      final phase = _phase;
+      if (phase != _lastPhase) {
+        _lastPhase = phase;
         Haptics.light();
       }
     });
@@ -114,15 +114,11 @@ class _SosScreenState extends State<SosScreen>
     super.dispose();
   }
 
-  bool get _isInhale => _breath.value < _inhale / (_inhale + _exhale);
+  BreathPhase get _phase => _tech.at(_breath.value).$1;
 
   /// 0..1: размер круга в текущей фазе.
-  double get _breathScale {
-    const split = _inhale / (_inhale + _exhale);
-    final v = _breath.value;
-    final t = v < split ? v / split : 1 - (v - split) / (1 - split);
-    return Curves.easeInOut.transform(t);
-  }
+  double get _breathScale =>
+      Curves.easeInOut.transform(_tech.scaleAt(_breath.value));
 
   /// Планы «если — то»: первым — для главного триггера из дневника.
   List<CopingPlan> get _plans {
@@ -133,6 +129,9 @@ class _SosScreenState extends State<SosScreen>
       ...all.where((p) => p.trigger != top),
     ].take(3).toList();
   }
+
+  /// Свои советы первыми, потом стандартные.
+  List<String> get _tips => [...widget.session.sosPrefs.tips, ...sosTips];
 
   String get _motivation {
     final p = widget.profile;
@@ -204,7 +203,7 @@ class _SosScreenState extends State<SosScreen>
                     final size = 120 + 120 * eased;
                     return Semantics(
                       liveRegion: true,
-                      label: _isInhale ? tr.sosInhale : tr.sosExhale,
+                      label: breathLabel(_phase),
                       child: SizedBox(
                         height: 260,
                         child: Center(
@@ -219,16 +218,20 @@ class _SosScreenState extends State<SosScreen>
                               ),
                               border: Border.all(color: c.positive, width: 2),
                             ),
-                            child: Text(
-                              _isInhale ? tr.sosInhale : tr.sosExhale,
-                              style: t.headline,
-                            ),
+                            child: Text(breathLabel(_phase), style: t.headline),
                           ),
                         ),
                       ),
                     );
                   },
                 ),
+                if (_tech != BreathingTechnique.calm)
+                  Text(
+                    '${_tech.title} · ${_tech.pattern}',
+                    key: const Key('sos-technique'),
+                    textAlign: TextAlign.center,
+                    style: t.caption,
+                  ),
                 const SizedBox(height: 8),
                 Text(
                   done ? tr.sosWeakened : tr.sosPassesIn(time),
@@ -298,9 +301,9 @@ class _SosScreenState extends State<SosScreen>
                   padding: const EdgeInsets.only(top: 12),
                   header: tr.sosDistract,
                   children: [
-                    for (var i = 0; i < sosTips.length; i++)
+                    for (var i = 0; i < _tips.length; i++)
                       AppRow(
-                        title: sosTips[i],
+                        title: _tips[i],
                         leading: SizedBox(
                           width: 24,
                           child: Text(

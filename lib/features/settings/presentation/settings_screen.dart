@@ -35,6 +35,7 @@ class SettingsScreen extends StatelessWidget {
     required this.account,
     required this.plan,
     this.analytics = const NoAnalytics(),
+    this.personal,
   });
 
   final Profile profile;
@@ -44,6 +45,9 @@ class SettingsScreen extends StatelessWidget {
   final AccountController account;
   final PlanController plan;
   final AnalyticsService analytics;
+
+  /// Блок «Под себя» (SOS, оформление, отчёт); строится снаружи из сессии.
+  final Widget? personal;
 
   Future<void> _pickLimit(BuildContext context, int current) async {
     final v = await _pickNumber(
@@ -221,6 +225,7 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              ?personal,
               AppSection(
                 header: tr.setPlan,
                 footer: tr.setPlanFooter,

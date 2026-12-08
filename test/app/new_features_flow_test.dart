@@ -412,6 +412,49 @@ void main() {
     });
   });
 
+  group('SOS settings: breathing and own tips', () {
+    testWidgets('pick box breathing, add a tip, both show up in SOS', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('sos-settings-row')));
+      await _tap(tester, find.byKey(const Key('breath-box')));
+      await tester.enterText(
+        find.byKey(const Key('sos-tip-field')),
+        'Съесть яблоко',
+      );
+      await _settle(tester);
+      await _tap(tester, find.byKey(const Key('sos-tip-add')));
+      expect(find.text('Съесть яблоко'), findsOneWidget);
+      Navigator.of(tester.element(find.byKey(const Key('breath-box')))).pop();
+      await _settle(tester);
+
+      await _tab(tester, 'Главная');
+      await _tap(tester, find.text('Хочу курить — помогите'));
+      expect(find.text('Квадрат · 4-4-4-4'), findsOneWidget);
+      expect(find.text('Съесть яблоко'), findsOneWidget);
+      // Через 4 с вдох сменяется задержкой.
+      await tester.pump(const Duration(milliseconds: 4200));
+      expect(find.text('Задержка'), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, calm stays free, others need NoSmoke+', (
+      tester,
+    ) async {
+      await _pump(tester, paywall: true);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('sos-settings-row')));
+      await _tap(tester, find.byKey(const Key('breath-relax478')));
+      expect(
+        find.textContaining('Свои техники дыхания и советы в SOS'),
+        findsWidgets,
+      );
+      await _dispose(tester);
+    });
+  });
+
   group('4. personal hints', () {
     testWidgets(
       'banner before the usual danger hour names the trigger and the helper',

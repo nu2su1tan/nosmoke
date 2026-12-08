@@ -3608,6 +3608,102 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone.'**
   String get vcNoMic;
+
+  /// No description provided for @pfSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing techniques and your own SOS tips'**
+  String get pfSos;
+
+  /// No description provided for @brCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get brCalm;
+
+  /// No description provided for @brBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box'**
+  String get brBox;
+
+  /// No description provided for @brRelax.
+  ///
+  /// In en, this message translates to:
+  /// **'4-7-8'**
+  String get brRelax;
+
+  /// No description provided for @brHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get brHold;
+
+  /// No description provided for @brCalmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'In for 4 s, out for 6 s. A long exhale calms you down.'**
+  String get brCalmSub;
+
+  /// No description provided for @brBoxSub.
+  ///
+  /// In en, this message translates to:
+  /// **'In, hold, out, hold, 4 s each. Helps you focus.'**
+  String get brBoxSub;
+
+  /// No description provided for @brRelaxSub.
+  ///
+  /// In en, this message translates to:
+  /// **'In 4 s, hold 7 s, out 8 s. Helps you relax.'**
+  String get brRelaxSub;
+
+  /// No description provided for @sosSetRow.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS: breathing and your own tips'**
+  String get sosSetRow;
+
+  /// No description provided for @sosSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS settings'**
+  String get sosSetTitle;
+
+  /// No description provided for @sosSetBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing technique'**
+  String get sosSetBreath;
+
+  /// No description provided for @sosSetTips.
+  ///
+  /// In en, this message translates to:
+  /// **'My tips'**
+  String get sosSetTips;
+
+  /// No description provided for @sosSetTipsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll come first in “What to do instead”. What works for you?'**
+  String get sosSetTipsFooter;
+
+  /// No description provided for @sosSetTipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. eat an apple'**
+  String get sosSetTipHint;
+
+  /// No description provided for @sosSetTipAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tip'**
+  String get sosSetTipAdd;
+
+  /// No description provided for @setPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get setPersonal;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
