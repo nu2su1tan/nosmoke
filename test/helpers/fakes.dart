@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:nosmoke/features/voice/data/voice_service.dart';
 import 'package:nosmoke/app/session.dart';
 import 'package:nosmoke/features/health_data/data/health_source.dart';
 import 'package:nosmoke/features/health_data/domain/health_metrics.dart';
@@ -100,6 +101,38 @@ class FakeSharer implements ShareService {
   }
 }
 
+/// Запись «удаётся» без микрофона; [micAllowed] = false — доступа нет.
+class FakeVoiceService implements VoiceService {
+  bool micAllowed = true;
+  bool hasFile = false;
+  int plays = 0;
+  final _done = StreamController<void>.broadcast();
+
+  @override
+  Future<bool> startRecording() async => micAllowed;
+
+  @override
+  Future<bool> stopRecording({required bool keep}) async {
+    if (keep) hasFile = true;
+    return keep;
+  }
+
+  @override
+  Future<void> play() async => plays++;
+
+  @override
+  Future<void> stopPlaying() async {}
+
+  /// Имитирует окончание воспроизведения.
+  void finish() => _done.add(null);
+
+  @override
+  Stream<void> get playbackDone => _done.stream;
+
+  @override
+  Future<void> delete() async => hasFile = false;
+}
+
 class FakeWidgetService implements WidgetService {
   final List<WidgetSnapshot> updates = [];
   final StreamController<Uri?> clickController =
@@ -180,6 +213,7 @@ Services makeServices({
   FakePurchaseService? purchases,
   FakeHealthSource? health,
   FakeWidgetService? widgets,
+  FakeVoiceService? voice,
   http.Client Function()? httpClient,
   bool paywall = false,
 }) => Services(
@@ -190,6 +224,7 @@ Services makeServices({
   purchases: purchases ?? FakePurchaseService(),
   health: health ?? FakeHealthSource(),
   widgets: widgets ?? FakeWidgetService(),
+  voice: voice ?? FakeVoiceService(),
   httpClient: httpClient ?? offlineClient,
   paywall: paywall,
 );

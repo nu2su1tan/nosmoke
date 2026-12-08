@@ -1285,5 +1285,48 @@
   "goalsEmpty": "No goals yet. What do you want to spend your savings on?",
   "goalBuy": "Mark as bought",
   "goalFirst": "Save for this first",
-  "goalReachedBuy": "Goal reached! Mark it as bought when you buy it."
+  "goalReachedBuy": "Goal reached! Mark it as bought when you buy it.",
+  "pfVoice": "Voice message to yourself",
+  "vcRow": "A voice message to yourself",
+  "vcRowSub": "Record it in a calm moment, play it when it's hard",
+  "vcTitle": "Message to yourself",
+  "vcIntro": "Record 30–60 seconds: why you're quitting and what you'll tell yourself when it's hard. It will be in SOS. Your own voice works better than anyone's advice.",
+  "vcRecord": "Record",
+  "vcRerecord": "Record again",
+  "vcStopRec": "Stop recording",
+  "vcRecording": "Recording · {time}",
+  "@vcRecording": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "vcMax": "Up to {n} seconds.",
+  "@vcMax": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "vcListen": "Listen to yourself · {time}",
+  "@vcListen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "vcStopPlay": "Stop",
+  "vcDelete": "Delete message",
+  "vcRecordedOn": "Recorded: {date}",
+  "@vcRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vcNoMic": "No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone."
 }

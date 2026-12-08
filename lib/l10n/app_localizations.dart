@@ -3518,6 +3518,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Goal reached! Mark it as bought when you buy it.'**
   String get goalReachedBuy;
+
+  /// No description provided for @pfVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice message to yourself'**
+  String get pfVoice;
+
+  /// No description provided for @vcRow.
+  ///
+  /// In en, this message translates to:
+  /// **'A voice message to yourself'**
+  String get vcRow;
+
+  /// No description provided for @vcRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Record it in a calm moment, play it when it\'s hard'**
+  String get vcRowSub;
+
+  /// No description provided for @vcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to yourself'**
+  String get vcTitle;
+
+  /// No description provided for @vcIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Record 30–60 seconds: why you\'re quitting and what you\'ll tell yourself when it\'s hard. It will be in SOS. Your own voice works better than anyone\'s advice.'**
+  String get vcIntro;
+
+  /// No description provided for @vcRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get vcRecord;
+
+  /// No description provided for @vcRerecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record again'**
+  String get vcRerecord;
+
+  /// No description provided for @vcStopRec.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get vcStopRec;
+
+  /// No description provided for @vcRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording · {time}'**
+  String vcRecording(String time);
+
+  /// No description provided for @vcMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {n} seconds.'**
+  String vcMax(int n);
+
+  /// No description provided for @vcListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to yourself · {time}'**
+  String vcListen(String time);
+
+  /// No description provided for @vcStopPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get vcStopPlay;
+
+  /// No description provided for @vcDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message'**
+  String get vcDelete;
+
+  /// No description provided for @vcRecordedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {date}'**
+  String vcRecordedOn(String date);
+
+  /// No description provided for @vcNoMic.
+  ///
+  /// In en, this message translates to:
+  /// **'No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone.'**
+  String get vcNoMic;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

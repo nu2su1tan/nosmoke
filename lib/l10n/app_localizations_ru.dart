@@ -2056,4 +2056,60 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get goalReachedBuy => 'Цель достигнута! Отметь покупку, когда купишь.';
+
+  @override
+  String get pfVoice => 'Голосовое послание себе';
+
+  @override
+  String get vcRow => 'Послание себе голосом';
+
+  @override
+  String get vcRowSub =>
+      'Запиши в спокойную минуту — послушаешь, когда будет тяжело';
+
+  @override
+  String get vcTitle => 'Послание себе';
+
+  @override
+  String get vcIntro =>
+      'Запиши 30–60 секунд: зачем ты бросаешь и что скажешь себе, когда будет тяжело. Послание будет в SOS. Свой голос помогает лучше чужих советов.';
+
+  @override
+  String get vcRecord => 'Записать';
+
+  @override
+  String get vcRerecord => 'Перезаписать';
+
+  @override
+  String get vcStopRec => 'Остановить запись';
+
+  @override
+  String vcRecording(String time) {
+    return 'Идёт запись · $time';
+  }
+
+  @override
+  String vcMax(int n) {
+    return 'Не больше $n секунд.';
+  }
+
+  @override
+  String vcListen(String time) {
+    return 'Послушать себя · $time';
+  }
+
+  @override
+  String get vcStopPlay => 'Остановить';
+
+  @override
+  String get vcDelete => 'Удалить послание';
+
+  @override
+  String vcRecordedOn(String date) {
+    return 'Записано: $date';
+  }
+
+  @override
+  String get vcNoMic =>
+      'Нет доступа к микрофону. Разреши его в настройках телефона: Настройки → NoSmoke → Микрофон.';
 }

@@ -15,6 +15,7 @@ import '../../../core/widgets/tick_builder.dart';
 import '../../diary/domain/diary_insights.dart';
 import '../../goals/presentation/goal_sheet.dart';
 import '../../goals/presentation/goals_screen.dart';
+import '../../voice/presentation/voice_widgets.dart';
 import '../../health/domain/health_milestones.dart';
 import '../../plan/domain/maintenance.dart';
 import '../../profile/domain/profile.dart';
@@ -41,6 +42,7 @@ class ProgressScreen extends StatelessWidget {
         s.diary,
         s.goals,
         s.plans,
+        s.voice,
         s.supporters,
         s.settings,
       ]),
@@ -99,10 +101,10 @@ class ProgressScreen extends StatelessWidget {
                     if (snap.started && snap.streakActive)
                       _NextMilestone(s: snap),
                     if (snap.started) _GoalSection(session: s),
-                    if (profile.motivationText.isNotEmpty)
-                      AppSection(
-                        header: tr.yourReason,
-                        children: [
+                    AppSection(
+                      header: tr.yourReason,
+                      children: [
+                        if (profile.motivationText.isNotEmpty)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             child: Text(
@@ -110,8 +112,25 @@ class ProgressScreen extends StatelessWidget {
                               style: t.headline,
                             ),
                           ),
-                        ],
-                      ),
+                        if (s.voice.message != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6, bottom: 4),
+                            child: VoicePlayButton(voice: s.voice),
+                          ),
+                        AppRow(
+                          key: const Key('voice-row'),
+                          title: tr.vcRow,
+                          subtitle: s.voice.message == null
+                              ? tr.vcRowSub
+                              : tr.vcRecordedOn(
+                                  formatDayMonth(s.voice.message!.recordedAt),
+                                ),
+                          leading: const Icon(CupertinoIcons.mic, size: 22),
+                          trailing: const _Chevron(),
+                          onTap: () => openVoiceSheet(context, s),
+                        ),
+                      ],
+                    ),
                     AppSection(
                       header: tr.support,
                       children: [

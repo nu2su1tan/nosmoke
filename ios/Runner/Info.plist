@@ -4,6 +4,8 @@
 <dict>
 	<key>NSHealthShareUsageDescription</key>
 	<string>NoSmoke reads your resting heart rate and steps to show how your health changes after you quit smoking. The data stays on your device.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>NoSmoke records a voice message to yourself that you can play during a craving. The recording stays on your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>NoSmoke does not write anything to Health.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

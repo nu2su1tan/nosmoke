@@ -14,6 +14,7 @@ enum PremiumFeature {
   cravingAnalytics,
   copingPlans,
   savingsGoals,
+  voiceMessage,
   weeklyReport,
   widgets,
   healthMetrics;
@@ -22,6 +23,7 @@ enum PremiumFeature {
     PremiumFeature.cravingAnalytics => tr.pfCraving,
     PremiumFeature.copingPlans => tr.pfPlans,
     PremiumFeature.savingsGoals => tr.pfGoals,
+    PremiumFeature.voiceMessage => tr.pfVoice,
     PremiumFeature.weeklyReport => tr.pfWeekly,
     PremiumFeature.widgets => tr.pfWidgets,
     PremiumFeature.healthMetrics => tr.pfHealth,

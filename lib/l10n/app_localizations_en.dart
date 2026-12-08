@@ -2037,4 +2037,59 @@ class AppL10nEn extends AppL10n {
   @override
   String get goalReachedBuy =>
       'Goal reached! Mark it as bought when you buy it.';
+
+  @override
+  String get pfVoice => 'Voice message to yourself';
+
+  @override
+  String get vcRow => 'A voice message to yourself';
+
+  @override
+  String get vcRowSub => 'Record it in a calm moment, play it when it\'s hard';
+
+  @override
+  String get vcTitle => 'Message to yourself';
+
+  @override
+  String get vcIntro =>
+      'Record 30–60 seconds: why you\'re quitting and what you\'ll tell yourself when it\'s hard. It will be in SOS. Your own voice works better than anyone\'s advice.';
+
+  @override
+  String get vcRecord => 'Record';
+
+  @override
+  String get vcRerecord => 'Record again';
+
+  @override
+  String get vcStopRec => 'Stop recording';
+
+  @override
+  String vcRecording(String time) {
+    return 'Recording · $time';
+  }
+
+  @override
+  String vcMax(int n) {
+    return 'Up to $n seconds.';
+  }
+
+  @override
+  String vcListen(String time) {
+    return 'Listen to yourself · $time';
+  }
+
+  @override
+  String get vcStopPlay => 'Stop';
+
+  @override
+  String get vcDelete => 'Delete message';
+
+  @override
+  String vcRecordedOn(String date) {
+    return 'Recorded: $date';
+  }
+
+  @override
+  String get vcNoMic =>
+      'No microphone access. Allow it in your phone settings: Settings → NoSmoke → Microphone.';
 }

@@ -18,6 +18,8 @@ import '../../../core/utils/formatters.dart';
 import '../../diary/domain/craving_entry.dart';
 import '../../diary/presentation/diary_controller.dart';
 import '../../plans/domain/coping_plan.dart';
+import '../../voice/presentation/voice_controller.dart';
+import '../../voice/presentation/voice_widgets.dart';
 import '../../profile/domain/profile.dart';
 import '../../relapse/presentation/relapse_sheet.dart';
 import '../../settings/presentation/friend_dialog.dart';
@@ -107,6 +109,8 @@ class _SosScreenState extends State<SosScreen>
   void dispose() {
     _timer?.cancel();
     _breath.dispose();
+    final voice = widget.session.voice;
+    if (voice.state == VoiceState.playing) voice.stopPlaying();
     super.dispose();
   }
 
@@ -282,6 +286,12 @@ class _SosScreenState extends State<SosScreen>
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       child: Text('«$_motivation»', style: t.headline),
                     ),
+                    // Свой голос в момент тяги: работает и без подписки.
+                    if (widget.session.voice.message != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: VoicePlayButton(voice: widget.session.voice),
+                      ),
                   ],
                 ),
                 AppSection(

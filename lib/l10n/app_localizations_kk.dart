@@ -1966,4 +1966,59 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get goalReachedBuy => 'Мақсатқа жеттің! Сатып алғанда белгіле.';
+
+  @override
+  String get pfVoice => 'Өзіңе дауыстық хат';
+
+  @override
+  String get vcRow => 'Өзіңе дауыстық хат';
+
+  @override
+  String get vcRowSub => 'Тыныш сәтте жаз — қиын кезде тыңдайсың';
+
+  @override
+  String get vcTitle => 'Өзіңе хат';
+
+  @override
+  String get vcIntro =>
+      '30–60 секунд жаз: неге тастап жатырсың және қиын кезде өзіңе не айтасың. Хат SOS-та болады. Өз дауысың бөгде кеңестерден жақсы көмектеседі.';
+
+  @override
+  String get vcRecord => 'Жазу';
+
+  @override
+  String get vcRerecord => 'Қайта жазу';
+
+  @override
+  String get vcStopRec => 'Жазуды тоқтату';
+
+  @override
+  String vcRecording(String time) {
+    return 'Жазылып жатыр · $time';
+  }
+
+  @override
+  String vcMax(int n) {
+    return '$n секундтан аспайды.';
+  }
+
+  @override
+  String vcListen(String time) {
+    return 'Өзіңді тыңда · $time';
+  }
+
+  @override
+  String get vcStopPlay => 'Тоқтату';
+
+  @override
+  String get vcDelete => 'Хатты өшіру';
+
+  @override
+  String vcRecordedOn(String date) {
+    return 'Жазылды: $date';
+  }
+
+  @override
+  String get vcNoMic =>
+      'Микрофонға рұқсат жоқ. Телефон баптауларында рұқсат бер: Баптаулар → NoSmoke → Микрофон.';
 }

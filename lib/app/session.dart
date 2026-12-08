@@ -19,6 +19,8 @@ import '../features/home_widget/data/widget_service.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/notifications/data/reminder_scheduler.dart';
 import '../features/plans/data/plans_store.dart';
+import '../features/voice/data/voice_service.dart';
+import '../features/voice/presentation/voice_controller.dart';
 import '../features/plans/presentation/plans_controller.dart';
 import '../features/plan/data/purchase_service.dart';
 import '../features/plan/domain/entitlements.dart';
@@ -45,13 +47,15 @@ class Services {
     PurchaseService? purchases,
     HealthSource? health,
     WidgetService? widgets,
+    VoiceService? voice,
     this.httpClient = http.Client.new,
     this.paywall = paywallEnabled,
   }) : purchases =
            purchases ??
            (paywall ? StorePurchaseService() : NoPurchaseService()),
        health = health ?? PlatformHealthSource(),
-       widgets = widgets ?? HomeWidgetService();
+       widgets = widgets ?? HomeWidgetService(),
+       voice = voice ?? DeviceVoiceService();
 
   final NotificationService notifications;
   final PhoneDialer dialer;
@@ -60,6 +64,7 @@ class Services {
   final PurchaseService purchases;
   final HealthSource health;
   final WidgetService widgets;
+  final VoiceService voice;
   final http.Client Function() httpClient;
 
   /// Включена ли подписка (в тестах включается явно).
@@ -75,6 +80,7 @@ class Session {
     required this.smoked,
     required this.goals,
     required this.plans,
+    required this.voice,
     required this.settings,
     required this.challenges,
     required this.plan,
@@ -95,6 +101,9 @@ class Session {
 
   /// Планы «если — то» (NoSmoke+).
   final PlansController plans;
+
+  /// Голосовое послание себе.
+  final VoiceController voice;
   final SettingsController settings;
   final ChallengeController challenges;
   final PlanController plan;
@@ -112,6 +121,7 @@ class Session {
     final smoked = SmokedController(smokedStore());
     final goals = GoalController(goalStore());
     final plans = PlansController(plansStore());
+    final voice = VoiceController(services.voice);
     final settings = SettingsController(
       SettingsStore(),
       services.notifications,
@@ -128,6 +138,7 @@ class Session {
       smoked.load(),
       goals.load(),
       plans.load(),
+      voice.load(),
       settings.load(),
       plan.load(),
       account.load(),
@@ -171,6 +182,7 @@ class Session {
       smoked: smoked,
       goals: goals,
       plans: plans,
+      voice: voice,
       settings: settings,
       challenges: challenges,
       plan: plan,
@@ -205,6 +217,7 @@ class Session {
     await smoked.clear();
     await goals.clear();
     await plans.clear();
+    await voice.clear();
     await challenges.clear();
     await healthData.clear();
     await plan.clear();
@@ -220,6 +233,8 @@ class Session {
     relapses.dispose();
     smoked.dispose();
     goals.dispose();
+    plans.dispose();
+    voice.dispose();
     settings.dispose();
     plan.dispose();
     account.dispose();

@@ -337,6 +337,81 @@ void main() {
     });
   });
 
+  group('voice message to yourself', () {
+    testWidgets('record on the home screen, then play it in SOS', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await _tap(tester, find.byKey(const Key('voice-row')));
+      expect(find.text('Послание себе'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('voice-record')));
+      expect(find.byKey(const Key('voice-recording')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 8));
+      expect(
+        find.textContaining(RegExp(r'Идёт запись · 0:0[89]')),
+        findsOneWidget,
+      );
+      await _tap(tester, find.byKey(const Key('voice-stop-rec')));
+      // Кнопка и в листе, и на главной под ним.
+      expect(find.textContaining('Послушать себя · 0:'), findsNWidgets(2));
+      expect(find.text('Перезаписать'), findsOneWidget);
+
+      await tester.tapAt(const Offset(10, 10)); // закрыть лист
+      await _settle(tester);
+      // На главной появилась кнопка «Послушать себя».
+      expect(find.byKey(const Key('voice-play')), findsOneWidget);
+
+      await _tap(tester, find.text('Хочу курить — помогите'));
+      await _tap(tester, find.byKey(const Key('voice-play')).last);
+      expect(find.text('Остановить'), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('without microphone access the sheet explains what to do', (
+      tester,
+    ) async {
+      _tallScreen(tester);
+      SharedPreferences.setMockInitialValues({
+        'profile_v1': makeProfile(quitDate: _daysAgo(3)).encode(),
+      });
+      await tester.pumpWidget(
+        NoSmokeApp(
+          services: makeServices(voice: FakeVoiceService()..micAllowed = false),
+        ),
+      );
+      await _settle(tester);
+      await _tap(tester, find.byKey(const Key('voice-row')));
+      await _tap(tester, find.byKey(const Key('voice-record')));
+      expect(find.byKey(const Key('voice-no-mic')), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('recording needs NoSmoke+, listening does not', (tester) async {
+      await _pump(tester, paywall: true);
+      await _tap(tester, find.byKey(const Key('voice-row')));
+      expect(find.textContaining('Голосовое послание себе'), findsWidgets);
+      expect(find.byKey(const Key('voice-record')), findsNothing);
+      await _dispose(tester);
+
+      // Послание записано раньше (подписка закончилась): слушать можно.
+      await _pump(
+        tester,
+        paywall: true,
+        prefs: {
+          'voice_v1': jsonEncode({
+            'seconds': 30,
+            'recordedAt': DateTime(2026, 12, 1).toIso8601String(),
+          }),
+        },
+      );
+      expect(find.text('Послушать себя · 0:30'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('voice-row')));
+      expect(find.byKey(const Key('voice-record')), findsNothing);
+      expect(find.byKey(const Key('voice-delete')), findsOneWidget);
+      await _dispose(tester);
+    });
+  });
+
   group('4. personal hints', () {
     testWidgets(
       'banner before the usual danger hour names the trigger and the helper',
