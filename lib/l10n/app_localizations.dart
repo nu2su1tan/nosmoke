@@ -2289,6 +2289,24 @@ abstract class AppL10n {
   /// **'Restore purchases'**
   String get pwRestore;
 
+  /// No description provided for @pwPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is waiting for confirmation. NoSmoke+ turns on as soon as it goes through.'**
+  String get pwPending;
+
+  /// No description provided for @pwBuyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not go through. Try again later.'**
+  String get pwBuyFailed;
+
+  /// No description provided for @pwRestoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found for this account.'**
+  String get pwRestoreNone;
+
   /// No description provided for @wgSoon.
   ///
   /// In en, this message translates to:

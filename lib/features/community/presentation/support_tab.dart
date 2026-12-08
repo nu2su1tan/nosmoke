@@ -41,6 +41,16 @@ class _SupportTabState extends State<SupportTab> {
   }
 
   @override
+  void didUpdateWidget(SupportTab old) {
+    super.didUpdateWidget(old);
+    if (old.session != widget.session) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) s.supporters.refresh();
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final t = context.type;
     return ListenableBuilder(

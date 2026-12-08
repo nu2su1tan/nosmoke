@@ -1273,6 +1273,16 @@ class AppL10nEn extends AppL10n {
   String get pwRestore => 'Restore purchases';
 
   @override
+  String get pwPending =>
+      'Payment is waiting for confirmation. NoSmoke+ turns on as soon as it goes through.';
+
+  @override
+  String get pwBuyFailed => 'The purchase did not go through. Try again later.';
+
+  @override
+  String get pwRestoreNone => 'No active subscription found for this account.';
+
+  @override
   String get wgSoon => 'Starting soon';
 
   @override

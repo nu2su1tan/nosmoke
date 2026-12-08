@@ -33,6 +33,23 @@ void main() {
       expect(challengeProgress(week, joined, r, [], DateTime(2026, 1, 3)), 2);
     });
 
+    test('a finished streak still counts after a later relapse', () {
+      final r = [Relapse(at: DateTime(2026, 1, 10))];
+      final now = DateTime(2026, 1, 11);
+      expect(challengeProgress(week, joined, r, [], now), 1);
+      expect(challengeDone(week, joined, r, [], now), isTrue);
+      final early = [Relapse(at: DateTime(2026, 1, 5))];
+      expect(challengeDone(week, joined, early, [], now), isFalse);
+    });
+
+    test('unsorted relapses give the same streak', () {
+      final r = [
+        Relapse(at: DateTime(2026, 1, 4)),
+        Relapse(at: DateTime(2026, 1, 2)),
+      ];
+      expect(challengeProgress(week, joined, r, [], DateTime(2026, 1, 6)), 2);
+    });
+
     test('progress is capped at the goal', () {
       expect(challengeProgress(week, joined, [], [], DateTime(2026, 3, 1)), 7);
     });
@@ -85,6 +102,15 @@ void main() {
       await c.evaluate(DateTime(2026, 1, 11));
       expect(c.joinedFor('week')!.completedAt, isNotNull);
       expect(c.progressOf(week, DateTime(2026, 1, 11)), 7);
+    });
+
+    test('a relapse logged before any check keeps the finished week', () async {
+      // Неделя прошла, пока приложение было открыто, и проверки не было:
+      // срыв не должен отменить уже выполненный челлендж.
+      final now = DateTime.now();
+      await c.join('week', now.subtract(const Duration(days: 11)));
+      await relapses.add(Relapse(at: now.subtract(const Duration(days: 1))));
+      expect(c.joinedFor('week')!.completedAt, isNotNull);
     });
 
     test('not completed before the goal', () async {

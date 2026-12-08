@@ -1284,6 +1284,16 @@ class AppL10nRu extends AppL10n {
   String get pwRestore => 'Восстановить покупки';
 
   @override
+  String get pwPending =>
+      'Оплата ждёт подтверждения. NoSmoke+ включится, как только она пройдёт.';
+
+  @override
+  String get pwBuyFailed => 'Покупка не прошла. Попробуй позже.';
+
+  @override
+  String get pwRestoreNone => 'Активной подписки на этом аккаунте не нашлось.';
+
+  @override
   String get wgSoon => 'Скоро старт';
 
   @override

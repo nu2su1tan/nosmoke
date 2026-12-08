@@ -90,7 +90,11 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
                 for (final b in BreathingTechnique.values)
                   AppRow(
                     key: Key('breath-${b.name}'),
-                    title: b.free ? b.title : '${b.title} · NoSmoke+',
+                    title:
+                        b.free ||
+                            widget.session.plan.can(PremiumFeature.sosCustom)
+                        ? b.title
+                        : '${b.title} · NoSmoke+',
                     subtitle: _subtitle(b),
                     trailing: _prefs.technique == b
                         ? Icon(CupertinoIcons.checkmark_alt, color: c.positive)

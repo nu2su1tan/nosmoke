@@ -83,14 +83,7 @@ class ChallengeController extends ChangeNotifier {
   bool _isDone(JoinedChallenge j, DateTime now) {
     final def = challengeById(j.id);
     if (def == null) return false;
-    return challengeProgress(
-          def,
-          j.joinedAt,
-          _relapses.items,
-          _diary.entries,
-          now,
-        ) >=
-        def.goal;
+    return challengeDone(def, j.joinedAt, _relapses.items, _diary.entries, now);
   }
 
   Future<void> clear() async {

@@ -56,6 +56,19 @@ class _HomeShellState extends State<HomeShell> {
   AppLifecycleListener? _lifecycle;
 
   @override
+  void didUpdateWidget(HomeShell old) {
+    super.didUpdateWidget(old);
+    // После смены плана сессия пересоздаётся, а экран остаётся тем же:
+    // слушаем срывы уже в новой сессии.
+    if (old.session != widget.session && _seenLoaded) {
+      old.session.relapses.removeListener(_checkAchievements);
+      old.session.smoked.removeListener(_checkAchievements);
+      widget.session.relapses.addListener(_checkAchievements);
+      widget.session.smoked.addListener(_checkAchievements);
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
     final w = widget.session.services.widgets;
@@ -77,15 +90,17 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _initAchievements() async {
     _seen = await _achievementsStore.load();
+    if (!mounted) return;
     _seenLoaded = true;
     final s = widget.session;
     s.relapses.addListener(_checkAchievements);
     s.smoked.addListener(_checkAchievements);
     // Серия растёт со временем, поэтому проверяем и по таймеру.
-    _achievementTimer = Timer.periodic(
-      const Duration(seconds: 20),
-      (_) => _checkAchievements(),
-    );
+    _achievementTimer = Timer.periodic(const Duration(seconds: 20), (_) {
+      _checkAchievements();
+      // Челлендж «дней без срыва» тоже выполняется просто со временем.
+      widget.session.challenges.evaluate();
+    });
     _checkAchievements();
   }
 

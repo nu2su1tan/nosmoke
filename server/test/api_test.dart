@@ -485,6 +485,50 @@ void main() {
     );
   });
 
+  group('hardening', () {
+    test('a non-string text is rejected as empty, not a 500', () async {
+      final a = await user();
+      final (s1, b1) = await a.call('POST', '/posts', {'text': 42});
+      expect((s1, b1['error']), (422, 'empty'));
+      final (s2, _) = await a.call('POST', '/invites/accept', {'code': 7});
+      expect(s2, 404);
+      final (s3, _) = await a.call('POST', '/coach', {'messages': 'hi'});
+      expect(s3, 400);
+    });
+
+    test('deleting an account removes the cheers it sent', () async {
+      final owner = await user();
+      final friend = await user();
+      final code = (await owner.call('POST', '/invites')).$2['code'];
+      await friend.call('POST', '/invites/accept', {'code': code});
+      await friend.call('POST', '/cheers', {
+        'ownerId': owner.userId,
+        'text': 'Держись!',
+      });
+      expect((await friend.call('DELETE', '/account')).$1, 200);
+      expect(
+        ((await owner.call('GET', '/messages')).$2['messages'] as List),
+        isEmpty,
+      );
+    });
+
+    test('register limit uses the address the proxy appended', () async {
+      Future<int> register(String xff) async => (await handler(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/register'),
+          headers: {'x-forwarded-for': xff},
+        ),
+      )).statusCode;
+      for (var i = 0; i < 20; i++) {
+        expect(await register('$i.$i.$i.$i, 9.9.9.9'), 200);
+      }
+      // Подмена начала заголовка не обходит лимит.
+      expect(await register('1.2.3.4, 9.9.9.9'), 429);
+      expect(await register('8.8.8.8'), 200);
+    });
+  });
+
   group('coach proxy', () {
     test('returns the reply and passes cleaned history and context', () async {
       final a = await user();

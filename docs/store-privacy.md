@@ -22,7 +22,7 @@
 
 Не отмечать:
 - **Health & Fitness** — шаги и пульс читаются на устройстве и никуда не отправляются.
-- **Purchases** — оплату обрабатывает Apple, разработчик данные не получает.
+- **Purchases** — пока подписка выключена; с `PAYWALL=true` см. раздел ниже.
 - **User Content** (дневник, голосовое послание себе), **Financial Info** (суммы) — хранятся только на устройстве.
 - **Audio Data** — микрофон пишет послание в файл на устройстве, запись никуда не отправляется.
 
@@ -49,6 +49,27 @@ Play Console → App content → Health apps / Health Connect:
 - READ_STEPS, READ_RESTING_HEART_RATE — показать изменения здоровья после отказа от курения.
 - Данные не передаются, не используются для рекламы, хранятся только на устройстве.
 - Ссылка на политику — та же.
+
+## Если включена подписка (`PAYWALL=true`)
+
+Статус подписки проверяет RevenueCat. Добавить к ответам выше (и сверить со
+страницей RevenueCat «Apple App Privacy» / «Google Play Data Safety»):
+
+**App Store Connect:**
+
+| Тип данных | Связаны с личностью | Используются для трекинга | Цель |
+|---|---|---|---|
+| Purchases → Purchase History | Нет | Нет | App Functionality |
+| Identifiers → User ID (случайный ID RevenueCat) | Нет | Нет | App Functionality |
+
+Пункт «Purchases» в списке «Не отмечать» выше при этом больше не действует.
+
+**Google Play:**
+
+| Категория → тип | Собирается | Передаётся третьим лицам | Обязательно | Цель |
+|---|---|---|---|---|
+| Financial info → Purchase history | Да | Нет (RevenueCat — обработчик) | Да | App functionality |
+| Device or other IDs | Да | Нет | Да | App functionality |
 
 ## Возрастной рейтинг
 

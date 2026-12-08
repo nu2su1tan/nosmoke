@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nosmoke/features/plan/data/purchase_service.dart';
 import 'package:nosmoke/features/plan/domain/entitlements.dart';
 import 'package:nosmoke/features/plan/presentation/plan_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,19 @@ void main() {
     for (final f in PremiumFeature.values) {
       expect(plan.can(f), isTrue, reason: '$f');
     }
+    plan.dispose();
+  });
+
+  test('purchases still arrive after the session is recreated', () async {
+    // Сервис покупок общий; после смены плана старый контроллер закрывается.
+    final old = PlanController(store, paywall: true);
+    await old.load();
+    old.dispose();
+    final plan = PlanController(store, paywall: true);
+    await plan.load();
+    store.completePurchase();
+    await Future<void>.delayed(Duration.zero);
+    expect(plan.isPremium, isTrue);
     plan.dispose();
   });
 
@@ -57,10 +71,68 @@ void main() {
     expect(plan.products.map((p) => p.id), premiumProductIds);
     expect(plan.loading, isFalse);
 
-    expect(await plan.buy('nosmoke_premium_yearly'), isTrue);
-    await plan.restore();
+    expect(await plan.buy('nosmoke_premium_yearly'), PurchaseOutcome.purchased);
+    expect(plan.isPremium, isTrue);
+    expect(await plan.restore(), isTrue);
     expect(store.bought, ['nosmoke_premium_yearly']);
     expect(store.restores, 1);
+  });
+
+  test('a cancelled or pending purchase does not unlock anything', () async {
+    final plan = PlanController(store, paywall: true);
+    await plan.loadProducts();
+    store.outcome = PurchaseOutcome.cancelled;
+    expect(
+      await plan.buy('nosmoke_premium_monthly'),
+      PurchaseOutcome.cancelled,
+    );
+    store.outcome = PurchaseOutcome.pending;
+    expect(await plan.buy('nosmoke_premium_monthly'), PurchaseOutcome.pending);
+    expect(plan.isPremium, isFalse);
+    plan.dispose();
+  });
+
+  test('an expired subscription is turned off', () async {
+    final plan = PlanController(store, paywall: true);
+    store.completePurchase();
+    await Future<void>.delayed(Duration.zero);
+    expect(plan.isPremium, isTrue);
+
+    store.expire();
+    await Future<void>.delayed(Duration.zero);
+    expect(plan.isPremium, isFalse);
+    expect(plan.can(PremiumFeature.coach), isFalse);
+    plan.dispose();
+  });
+
+  test('on launch the store status replaces the saved one', () async {
+    SharedPreferences.setMockInitialValues({'premium_v1': true});
+    store.active = false; // подписка закончилась, пока приложение было закрыто
+    final plan = PlanController(store, paywall: true);
+    await plan.load();
+    await Future<void>.delayed(Duration.zero);
+    expect(plan.isPremium, isFalse);
+    plan.dispose();
+  });
+
+  test('offline launch keeps the saved status', () async {
+    SharedPreferences.setMockInitialValues({'premium_v1': true});
+    store.active = null;
+    final plan = PlanController(store, paywall: true);
+    await plan.load();
+    await Future<void>.delayed(Duration.zero);
+    expect(plan.isPremium, isTrue);
+    expect(await plan.restore(), isNull);
+    expect(plan.isPremium, isTrue);
+    plan.dispose();
+  });
+
+  test('restore with nothing to restore reports false', () async {
+    store.active = false;
+    final plan = PlanController(store, paywall: true);
+    expect(await plan.restore(), isFalse);
+    expect(plan.isPremium, isFalse);
+    plan.dispose();
   });
 
   test('a free core is never gated', () {

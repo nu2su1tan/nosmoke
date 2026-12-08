@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nosmoke/features/plan/data/purchase_service.dart';
 import 'package:nosmoke/features/sos/presentation/sos_screen.dart';
 import 'package:nosmoke/core/ui/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -453,6 +454,21 @@ void main() {
       await _dispose(tester);
     });
 
+    testWidgets('free build: no NoSmoke+ labels on SOS settings or themes', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('sos-settings-row')));
+      expect(find.textContaining('NoSmoke+'), findsNothing);
+      Navigator.of(tester.element(find.byKey(const Key('breath-box')))).pop();
+      await _settle(tester);
+      await _tap(tester, find.byKey(const Key('appearance-row')));
+      expect(find.byKey(const Key('palette-paper')), findsOneWidget);
+      expect(find.textContaining('NoSmoke+'), findsNothing);
+      await _dispose(tester);
+    });
+
     testWidgets('with the paywall on, calm stays free, others need NoSmoke+', (
       tester,
     ) async {
@@ -834,6 +850,25 @@ void main() {
       env.store.completePurchase();
       await _settle(tester);
       expect(find.textContaining('входит в подписку'), findsNothing);
+      await _dispose(tester);
+    });
+
+    testWidgets('paywall explains a failed buy and an empty restore', (
+      tester,
+    ) async {
+      final env = await _pump(tester, paywall: true);
+      await _tap(tester, find.text('Итоги недели'));
+      env.store.outcome = PurchaseOutcome.failed;
+      await _tap(tester, find.textContaining('Месяц'));
+      expect(find.text('Покупка не прошла. Попробуй позже.'), findsOneWidget);
+      env.store.active = false;
+      await _tap(tester, find.text('Восстановить покупки'));
+      expect(
+        find.text('Активной подписки на этом аккаунте не нашлось.'),
+        findsOneWidget,
+      );
+      // экран подписки остаётся открытым
+      expect(find.textContaining('входит в подписку'), findsOneWidget);
       await _dispose(tester);
     });
 

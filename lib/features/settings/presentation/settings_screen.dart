@@ -64,15 +64,21 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _update(Profile updated) => onProfileChanged(updated);
 
   Future<void> _pickStartDate(BuildContext context) async {
-    var value = profile.quitDate;
+    var value = dateOnly(profile.quitDate);
     final now = DateTime.now();
+    // Дата старта может быть раньше трёх лет назад (давний профиль) или
+    // позже 90 дней: колесо падает, если начальная дата вне границ.
+    var min = DateTime(now.year - 3);
+    var max = DateTime(now.year, now.month, now.day + 90);
+    if (value.isBefore(min)) min = value;
+    if (value.isAfter(max)) max = value;
     final ok = await _bottomPicker(
       context,
       CupertinoDatePicker(
         mode: CupertinoDatePickerMode.date,
         initialDateTime: value,
-        minimumDate: DateTime(now.year - 3),
-        maximumDate: DateTime(now.year, now.month, now.day + 90),
+        minimumDate: min,
+        maximumDate: max,
         onDateTimeChanged: (d) => value = d,
       ),
     );
@@ -457,10 +463,7 @@ class _PriceSheetState extends State<_PriceSheet> {
     super.dispose();
   }
 
-  double? get _value {
-    final v = parseDecimal(_ctrl.text);
-    return v != null && v > 0 ? v : null;
-  }
+  double? get _value => parsePackPrice(_ctrl.text);
 
   @override
   Widget build(BuildContext context) {

@@ -33,9 +33,16 @@ class FeedController extends ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      _posts = await repo.posts();
+      // Пост с жалобой остаётся скрытым у автора жалобы и после обновления:
+      // сервер прячет его для всех только после нескольких жалоб.
+      _posts = [
+        for (final p in await repo.posts())
+          if (!_reported.contains(p.id)) p,
+      ];
     } on ApiException catch (e) {
       _error = e.code;
+    } catch (_) {
+      _error = 'server';
     } finally {
       _loading = false;
       notifyListeners();

@@ -772,6 +772,9 @@
   "pwIncluded": "What's included",
   "pwStoreDown": "The store is unavailable right now. Try again later.",
   "pwRestore": "Restore purchases",
+  "pwPending": "Payment is waiting for confirmation. NoSmoke+ turns on as soon as it goes through.",
+  "pwBuyFailed": "The purchase did not go through. Try again later.",
+  "pwRestoreNone": "No active subscription found for this account.",
   "wgSoon": "Starting soon",
   "wgSaved": "Saved: {amount}",
   "@wgSaved": {

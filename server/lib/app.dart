@@ -57,6 +57,20 @@ Handler buildHandler(
 
   String iso(DateTime t) => t.toUtc().toIso8601String();
 
+  /// Строковое поле запроса; число или объект вместо строки — как пустое.
+  String? str(Map<String, dynamic> j, String k) {
+    final v = j[k];
+    return v is String ? v : null;
+  }
+
+  /// Адрес клиента. Caddy дописывает настоящий адрес в конец
+  /// X-Forwarded-For, а начало заголовка может подделать сам клиент.
+  String clientIp(Request req) {
+    final xff = req.headers['x-forwarded-for'];
+    if (xff == null || xff.trim().isEmpty) return 'local';
+    return xff.split(',').last.trim();
+  }
+
   Map<String, dynamic> postJson(Map<String, dynamic> p, String me) => {
     'id': p['id'],
     'nick': p['nick'],
@@ -77,11 +91,7 @@ Handler buildHandler(
   r.get('/health', (Request req) => _json({'ok': true}));
 
   r.post('/register', (Request req) async {
-    limit(
-      'register:${req.headers['x-forwarded-for'] ?? 'local'}',
-      20,
-      const Duration(hours: 1),
-    );
+    limit('register:${clientIp(req)}', 20, const Duration(hours: 1));
     final id = randomId(rnd);
     final user = {
       'id': id,
@@ -108,14 +118,15 @@ Handler buildHandler(
   r.post('/posts', (Request req) async {
     final u = auth(req);
     final j = await body(req);
-    final m = moderate(j['text'] as String?);
+    final text = str(j, 'text');
+    final m = moderate(text);
     if (!m.isOk) throw _HttpError(422, m.error!);
     limit('post:${u['id']}', 10, const Duration(hours: 1));
     final post = {
       'id': randomId(rnd),
       'userId': u['id'],
       'nick': u['nick'],
-      'text': (j['text'] as String).trim(),
+      'text': text!.trim(),
       'at': iso(clock()),
       'likes': <String>[],
       'reports': <String>[],
@@ -183,14 +194,15 @@ Handler buildHandler(
     final u = auth(req);
     findPost(id);
     final j = await body(req);
-    final m = moderate(j['text'] as String?, maxLength: maxCommentLength);
+    final text = str(j, 'text');
+    final m = moderate(text, maxLength: maxCommentLength);
     if (!m.isOk) throw _HttpError(422, m.error!);
     limit('comment:${u['id']}', 30, const Duration(hours: 1));
     final c = {
       'id': randomId(rnd),
       'userId': u['id'],
       'nick': u['nick'],
-      'text': (j['text'] as String).trim(),
+      'text': text!.trim(),
       'at': iso(clock()),
     };
     db.comments.putIfAbsent(id, () => []).add(c);
@@ -222,7 +234,7 @@ Handler buildHandler(
     final u = auth(req);
     final j = await body(req);
     limit('accept:${u['id']}', 10, const Duration(hours: 1));
-    final code = (j['code'] as String? ?? '').trim().toUpperCase();
+    final code = (str(j, 'code') ?? '').trim().toUpperCase();
     final inv = db.invites[code];
     if (inv == null || inv['used'] == true) {
       throw _HttpError(404, 'invalid_code');
@@ -324,18 +336,20 @@ Handler buildHandler(
   r.post('/cheers', (Request req) async {
     final u = auth(req);
     final j = await body(req);
-    final ownerId = j['ownerId'] as String? ?? '';
+    final ownerId = str(j, 'ownerId') ?? '';
     if (!linked(ownerId, u['id'] as String)) {
       throw _HttpError(403, 'not_linked');
     }
-    final m = moderate(j['text'] as String?, maxLength: maxCheerLength);
+    final text = str(j, 'text');
+    final m = moderate(text, maxLength: maxCheerLength);
     if (!m.isOk) throw _HttpError(422, m.error!);
     limit('cheer:${u['id']}', 20, const Duration(days: 1));
     db.messages.add({
       'id': randomId(rnd),
       'ownerId': ownerId,
+      'fromId': u['id'],
       'nick': u['nick'],
-      'text': (j['text'] as String).trim(),
+      'text': text!.trim(),
       'at': iso(clock()),
     });
     db.save();
@@ -397,7 +411,8 @@ Handler buildHandler(
     db.links.removeWhere((l) => l['ownerId'] == me || l['supporterId'] == me);
     db.invites.removeWhere((_, i) => i['ownerId'] == me);
     db.progress.remove(me);
-    db.messages.removeWhere((m) => m['ownerId'] == me);
+    // И полученные, и отправленные ободрения (в них псевдоним человека).
+    db.messages.removeWhere((m) => m['ownerId'] == me || m['fromId'] == me);
     db.users.remove(me);
     db.save();
     return _json({'ok': true});
@@ -409,10 +424,11 @@ Handler buildHandler(
     final backend = coach;
     if (backend == null) throw _HttpError(503, 'coach_unavailable');
     final j = await body(req);
-    final messages = sanitizeMessages(j['messages'] as List? ?? []);
+    final raw = j['messages'];
+    final messages = sanitizeMessages(raw is List ? raw : const []);
     if (messages.isEmpty) throw _HttpError(400, 'no_messages');
     limit('coach:${u['id']}', 40, const Duration(hours: 1));
-    var context = (j['context'] as String? ?? '').trim();
+    var context = (str(j, 'context') ?? '').trim();
     if (context.length > 1500) context = context.substring(0, 1500);
     try {
       return _json({'reply': await backend.reply(messages, context)});

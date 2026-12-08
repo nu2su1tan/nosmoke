@@ -189,6 +189,7 @@ class ProgressScreen extends StatelessWidget {
                               context,
                               profile: profile,
                               relapses: s.relapses,
+                              smoked: s.smoked.items,
                             ),
                           ),
                         ),

@@ -53,6 +53,9 @@ class SupportersController extends ChangeNotifier {
       _unread = results[2] as List<CheerMessage>;
     } on ApiException catch (e) {
       _error = e.code;
+    } catch (_) {
+      // Неожиданный ответ сервера: показываем ошибку, а не падаем.
+      _error = 'server';
     } finally {
       _loading = false;
       notifyListeners();

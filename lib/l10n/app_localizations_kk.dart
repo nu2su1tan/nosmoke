@@ -1247,6 +1247,16 @@ class AppL10nKk extends AppL10n {
   String get pwRestore => 'Сатып алуларды қалпына келтіру';
 
   @override
+  String get pwPending =>
+      'Төлем растауды күтіп тұр. Ол өткен бойда NoSmoke+ қосылады.';
+
+  @override
+  String get pwBuyFailed => 'Сатып алу өтпеді. Кейінірек қайталап көр.';
+
+  @override
+  String get pwRestoreNone => 'Бұл аккаунтта белсенді жазылым табылмады.';
+
+  @override
   String get wgSoon => 'Жақында басталады';
 
   @override

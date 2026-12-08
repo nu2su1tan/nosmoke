@@ -20,6 +20,7 @@ class Db {
 
   /// Журнал действий для ограничения частоты: ключ -> метки времени (мс).
   final Map<String, List<int>> actions = {};
+  int _checks = 0;
 
   static Db load(String? path) {
     final db = Db(path: path);
@@ -75,6 +76,14 @@ class Db {
   /// true, если действие [key] за последний [window] выполнено меньше [limit]
   /// раз; при этом записывает его.
   bool allow(String key, int limit, Duration window, DateTime now) {
+    // Ключей по одному на пользователя и действие: время от времени убираем
+    // те, где не было действий больше суток, чтобы журнал не рос вечно.
+    if (++_checks % 1000 == 0) {
+      final stale = now
+          .subtract(const Duration(days: 2))
+          .millisecondsSinceEpoch;
+      actions.removeWhere((_, l) => l.isEmpty || l.last < stale);
+    }
     final cutoff = now.subtract(window).millisecondsSinceEpoch;
     final list = actions.putIfAbsent(key, () => []);
     list.removeWhere((t) => t < cutoff);

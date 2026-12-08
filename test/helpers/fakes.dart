@@ -246,23 +246,45 @@ class FakePurchaseService implements PurchaseService {
     PremiumProduct(id: 'nosmoke_premium_yearly', title: 'Год', price: '1990 ₸'),
   ];
 
-  /// Имитирует успешную покупку.
-  void completePurchase() => _premium.add(true);
+  /// Что вернёт магазин на вопрос о статусе (null — нет сети).
+  bool? active;
+
+  /// Чем закончится следующая покупка.
+  PurchaseOutcome outcome = PurchaseOutcome.purchased;
+
+  /// Имитирует успешную покупку (событие от магазина).
+  void completePurchase() {
+    active = true;
+    _premium.add(true);
+  }
+
+  /// Имитирует окончание или отмену подписки.
+  void expire() {
+    active = false;
+    _premium.add(false);
+  }
 
   @override
   Stream<bool> get premiumChanges => _premium.stream;
 
   @override
+  Future<bool?> status() async => active;
+
+  @override
   Future<List<PremiumProduct>> products() async => available;
 
   @override
-  Future<bool> buy(String productId) async {
+  Future<PurchaseOutcome> buy(String productId) async {
     bought.add(productId);
-    return true;
+    if (outcome == PurchaseOutcome.purchased) active = true;
+    return outcome;
   }
 
   @override
-  Future<void> restore() async => restores++;
+  Future<bool?> restore() async {
+    restores++;
+    return active;
+  }
 
   @override
   void dispose() => _premium.close();

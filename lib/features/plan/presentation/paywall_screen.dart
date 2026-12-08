@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart' show ScaffoldMessenger, SnackBar;
 
 import '../../../app/links.dart';
 
@@ -7,6 +8,7 @@ import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/ui/large_title_page.dart';
+import '../data/purchase_service.dart';
 import '../domain/entitlements.dart';
 import 'plan_controller.dart';
 import '../../../l10n/tr.dart';
@@ -58,6 +60,32 @@ class _PaywallScreenState extends State<PaywallScreen> {
     super.dispose();
   }
 
+  /// Новое сообщение сразу заменяет прежнее, а не ждёт в очереди.
+  void _say(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _buy(String id) async {
+    switch (await widget.plan.buy(id)) {
+      case PurchaseOutcome.purchased:
+      case PurchaseOutcome.cancelled:
+        break; // экран закроется сам; отмену не комментируем
+      case PurchaseOutcome.pending:
+        _say(tr.pwPending);
+      case PurchaseOutcome.failed:
+        _say(tr.pwBuyFailed);
+    }
+  }
+
+  Future<void> _restore() async {
+    final active = await widget.plan.restore();
+    if (active == null) _say(tr.pwStoreDown);
+    if (active == false) _say(tr.pwRestoreNone);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.type;
@@ -101,14 +129,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
               for (final p in plan.products) ...[
                 AppButton(
                   label: '${p.title} · ${p.price}',
-                  onPressed: () => plan.buy(p.id),
+                  onPressed: () => _buy(p.id),
                 ),
                 const SizedBox(height: 8),
               ],
             AppButton(
               label: tr.pwRestore,
               style: AppButtonStyle.text,
-              onPressed: plan.restore,
+              onPressed: _restore,
             ),
             const SizedBox(height: 16),
             Text(tr.pwLegal, style: t.caption),

@@ -62,7 +62,7 @@ class Services {
     this.paywall = paywallEnabled,
   }) : purchases =
            purchases ??
-           (paywall ? StorePurchaseService() : NoPurchaseService()),
+           (paywall ? createPurchaseService() : NoPurchaseService()),
        health = health ?? PlatformHealthSource(),
        widgets = widgets ?? HomeWidgetService(),
        voice = voice ?? DeviceVoiceService();
@@ -223,7 +223,6 @@ class Session {
     );
   }
 
-  /// Снимок прогресса «сейчас» с учётом записей «выкурил(а) по плану».
   /// Новый разговор с ИИ-коучем. Без подписки — [freeCoachPerDay] ответа в день.
   CoachController newCoachChat() => CoachController(
     remote: () {
@@ -239,6 +238,7 @@ class Session {
     unlimited: () => plan.can(PremiumFeature.coach),
   );
 
+  /// Снимок прогресса «сейчас» с учётом записей «выкурил(а) по плану».
   ProgressSnapshot progressNow([DateTime? now]) => computeProgress(
     profile,
     relapses.items,

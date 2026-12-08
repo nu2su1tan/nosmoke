@@ -69,7 +69,10 @@ class AppearanceScreen extends StatelessWidget {
                 for (final p in AppPalette.values)
                   AppRow(
                     key: Key('palette-${p.name}'),
-                    title: p == AppPalette.paper
+                    // Метка подписки — только если тема действительно закрыта.
+                    title:
+                        p == AppPalette.paper ||
+                            plan.can(PremiumFeature.appearance)
                         ? paletteTitle(p)
                         : '${paletteTitle(p)} · NoSmoke+',
                     leading: _Swatch(

@@ -36,6 +36,17 @@ class _FeedTabState extends State<FeedTab> {
   }
 
   @override
+  void didUpdateWidget(FeedTab old) {
+    super.didUpdateWidget(old);
+    // Новая сессия (после смены плана) приходит с пустой лентой.
+    if (old.session != widget.session) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) feed.refresh();
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final s = widget.session;
     return ListenableBuilder(

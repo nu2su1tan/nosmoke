@@ -73,6 +73,7 @@ Future<void> openSos(BuildContext context, {required Session session}) async {
       context,
       profile: session.profile,
       relapses: session.relapses,
+      smoked: session.smoked.items,
     );
   }
 }

@@ -22,6 +22,7 @@ flutter run
 | `--dart-define=FIREBASE=true` | Включить Firebase Analytics (см. `docs/analytics.md`) |
 | `--dart-define=COMMUNITY=true` | Включить ленту и близких (нужен сервер) |
 | `--dart-define=PAYWALL=true` | Включить платную подписку (сначала создать подписки в сторах, см. «Релиз») |
+| `--dart-define=RC_IOS_KEY=appl_…` / `RC_ANDROID_KEY=goog_…` | Публичные SDK-ключи RevenueCat (нужны вместе с `PAYWALL`) |
 
 ## Релиз
 
@@ -29,7 +30,12 @@ flutter run
 
 1. Поднять `version` в `pubspec.yaml` (`1.0.0+1` → имя + номер сборки; номер всегда растёт).
 2. Политика конфиденциальности публикуется GitHub Pages из `docs/`: https://nu2su1tan.github.io/nosmoke/privacy-policy — этот адрес передавать в `PRIVACY_URL`. Ответы для анкет приватности — `docs/store-privacy.md`.
-3. Создать подписки `nosmoke_premium_monthly` и `nosmoke_premium_yearly` в App Store Connect и Google Play Console.
+3. Подписка (если сборка с `PAYWALL=true`):
+   - создать подписки `nosmoke_premium_monthly` и `nosmoke_premium_yearly` в App Store Connect и Google Play Console;
+   - вступить в App Store Small Business Program и программу Google Play с комиссией 15%;
+   - в RevenueCat создать проект, подключить оба стора (App Store: ключ In-App Purchase; Google Play: сервисный аккаунт), создать право доступа (entitlement) `premium` и привязать к нему обе подписки;
+   - взять публичные SDK-ключи (Project settings → API keys) и передать их в сборку флагами `RC_IOS_KEY` и `RC_ANDROID_KEY`;
+   - для отмен и возвратов в реальном времени включить в RevenueCat уведомления App Store Server Notifications и Google Real-time developer notifications.
 4. Тексты для сторов — `docs/store-listing.md`.
 
 ### Android

@@ -8,6 +8,7 @@ import '../../../core/ui/app_overlays.dart';
 import '../../../core/ui/app_text_field.dart';
 import '../../../core/ui/app_type.dart';
 import '../../profile/domain/profile.dart';
+import '../../smoked/domain/smoked_entry.dart';
 import '../../progress/domain/progress.dart';
 import '../domain/relapse.dart';
 import 'relapse_controller.dart';
@@ -18,6 +19,7 @@ Future<void> showRelapseSheet(
   BuildContext context, {
   required Profile profile,
   required RelapseController relapses,
+  List<SmokedEntry> smoked = const [],
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   final result = await showAppSheet<Relapse>(
@@ -26,7 +28,12 @@ Future<void> showRelapseSheet(
   );
   if (result == null) return;
   await relapses.add(result);
-  final s = computeProgress(profile, relapses.items, DateTime.now());
+  final s = computeProgress(
+    profile,
+    relapses.items,
+    DateTime.now(),
+    smoked: smoked,
+  );
   messenger.showSnackBar(
     SnackBar(
       content: Text(tr.relMsg(s.daysInProgram, profile.money(s.moneySaved))),

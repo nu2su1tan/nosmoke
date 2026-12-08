@@ -12,7 +12,8 @@ class RelapseController extends ChangeNotifier {
   List<Relapse> get items => List.unmodifiable(_items);
 
   Future<void> load() async {
-    _items = await _store.load();
+    _items = await _store.load()
+      ..sort((a, b) => a.at.compareTo(b.at));
     notifyListeners();
   }
 

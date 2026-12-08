@@ -92,7 +92,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   AppL10n get l => AppL10n.of(context);
 
-  double get _price => parseDecimal(_priceCtrl.text) ?? 0;
+  double get _price => parsePackPrice(_priceCtrl.text) ?? 0;
 
   String get _currencyValue => _currency.trim();
 

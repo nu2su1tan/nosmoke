@@ -93,6 +93,10 @@ void main() {
       (server.db.posts.single['reports'] as List),
       contains(account.account!.userId),
     );
+    // Одной жалобы мало, чтобы сервер скрыл пост, но у автора жалобы он
+    // не возвращается после обновления ленты.
+    await feed.refresh();
+    expect(feed.posts, isEmpty);
   });
 
   test('remove deletes my post', () async {

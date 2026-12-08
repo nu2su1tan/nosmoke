@@ -125,7 +125,7 @@ int challengeProgress(
   final value = switch (def.kind) {
     ChallengeKind.noRelapseDays => () {
       var start = joinedAt;
-      for (final r in relapses) {
+      for (final r in _sortedRelapses(relapses)) {
         if (r.at.isAfter(start) && !r.at.isAfter(now)) start = r.at;
       }
       return now.isBefore(start) ? 0 : now.difference(start).inDays;
@@ -138,4 +138,35 @@ int challengeProgress(
           .length,
   };
   return value > def.goal ? def.goal : value;
+}
+
+List<Relapse> _sortedRelapses(List<Relapse> relapses) =>
+    [...relapses]..sort((a, b) => a.at.compareTo(b.at));
+
+/// Выполнен ли челлендж к моменту [now]. Для серии без срывов засчитывается
+/// любая серия не короче цели с момента вступления, даже если потом был
+/// срыв: иначе срыв, записанный раньше проверки, «отменял» бы победу.
+bool challengeDone(
+  ChallengeDef def,
+  DateTime joinedAt,
+  List<Relapse> relapses,
+  List<CravingEntry> diary,
+  DateTime now,
+) {
+  if (def.kind != ChallengeKind.noRelapseDays) {
+    return challengeProgress(def, joinedAt, relapses, diary, now) >= def.goal;
+  }
+  var start = joinedAt;
+  var best = Duration.zero;
+  for (final r in _sortedRelapses(relapses)) {
+    if (!r.at.isAfter(start) || r.at.isAfter(now)) continue;
+    final gap = r.at.difference(start);
+    if (gap > best) best = gap;
+    start = r.at;
+  }
+  if (!now.isBefore(start)) {
+    final current = now.difference(start);
+    if (current > best) best = current;
+  }
+  return best.inDays >= def.goal;
 }
