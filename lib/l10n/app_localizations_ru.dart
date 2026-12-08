@@ -1993,4 +1993,67 @@ class AppL10nRu extends AppL10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pfGoals => 'Несколько целей накопления';
+
+  @override
+  String get goalsTitle => 'Мои цели';
+
+  @override
+  String get goalsAll => 'Все цели и покупки';
+
+  @override
+  String goalsAllSub(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ещё $n цели в очереди',
+      many: 'Ещё $n целей в очереди',
+      few: 'Ещё $n цели в очереди',
+      one: 'Ещё $n цель в очереди',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalsIntro =>
+      'Сэкономленное копится на цели по очереди: сначала на первую, потом на следующую.';
+
+  @override
+  String get goalsQueue => 'Копишь на';
+
+  @override
+  String get goalsAdd => 'Новая цель';
+
+  @override
+  String get goalsBought => 'Куплено на сэкономленное';
+
+  @override
+  String goalsBoughtOn(String amount, String date) {
+    return '$amount · $date';
+  }
+
+  @override
+  String goalsSpent(String amount) {
+    return 'Вместо сигарет на себя уже потрачено $amount.';
+  }
+
+  @override
+  String goalsFree(String amount) {
+    return 'Ещё не распределено: $amount';
+  }
+
+  @override
+  String get goalsEmpty =>
+      'Пока нет целей. На что хочешь потратить сэкономленное?';
+
+  @override
+  String get goalBuy => 'Отметить покупку';
+
+  @override
+  String get goalFirst => 'Копить сначала на это';
+
+  @override
+  String get goalReachedBuy => 'Цель достигнута! Отметь покупку, когда купишь.';
 }

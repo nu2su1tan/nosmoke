@@ -1975,4 +1975,66 @@ class AppL10nEn extends AppL10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pfGoals => 'Multiple savings goals';
+
+  @override
+  String get goalsTitle => 'My goals';
+
+  @override
+  String get goalsAll => 'All goals and purchases';
+
+  @override
+  String goalsAllSub(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more goals in the queue',
+      one: '$n more goal in the queue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalsIntro =>
+      'Savings fill your goals in order: the first one, then the next.';
+
+  @override
+  String get goalsQueue => 'Saving for';
+
+  @override
+  String get goalsAdd => 'New goal';
+
+  @override
+  String get goalsBought => 'Bought with your savings';
+
+  @override
+  String goalsBoughtOn(String amount, String date) {
+    return '$amount · $date';
+  }
+
+  @override
+  String goalsSpent(String amount) {
+    return 'You\'ve already spent $amount on yourself instead of cigarettes.';
+  }
+
+  @override
+  String goalsFree(String amount) {
+    return 'Not assigned yet: $amount';
+  }
+
+  @override
+  String get goalsEmpty =>
+      'No goals yet. What do you want to spend your savings on?';
+
+  @override
+  String get goalBuy => 'Mark as bought';
+
+  @override
+  String get goalFirst => 'Save for this first';
+
+  @override
+  String get goalReachedBuy =>
+      'Goal reached! Mark it as bought when you buy it.';
 }

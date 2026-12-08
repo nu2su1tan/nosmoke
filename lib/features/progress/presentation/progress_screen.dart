@@ -13,8 +13,8 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/utils/plural.dart';
 import '../../../core/widgets/tick_builder.dart';
 import '../../diary/domain/diary_insights.dart';
-import '../../goals/domain/savings_goal.dart';
 import '../../goals/presentation/goal_sheet.dart';
+import '../../goals/presentation/goals_screen.dart';
 import '../../health/domain/health_milestones.dart';
 import '../../plan/domain/maintenance.dart';
 import '../../profile/domain/profile.dart';
@@ -98,7 +98,7 @@ class ProgressScreen extends StatelessWidget {
                     ),
                     if (snap.started && snap.streakActive)
                       _NextMilestone(s: snap),
-                    if (snap.started) _GoalSection(session: s, saved: snap),
+                    if (snap.started) _GoalSection(session: s),
                     if (profile.motivationText.isNotEmpty)
                       AppSection(
                         header: tr.yourReason,
@@ -235,18 +235,28 @@ class _SmokedButton extends StatelessWidget {
 
 /// Цель накопления.
 class _GoalSection extends StatelessWidget {
-  const _GoalSection({required this.session, required this.saved});
+  const _GoalSection({required this.session});
 
   final Session session;
-  final ProgressSnapshot saved;
 
   @override
   Widget build(BuildContext context) {
     final t = context.type;
     final c = context.colors;
-    final goal = session.goals.goal;
-    final profile = session.profile;
-    if (goal == null) {
+    final w = sessionWallet(session);
+    final allRow = w.active.length > 1 || w.bought.isNotEmpty
+        ? AppRow(
+            key: const Key('goals-all'),
+            title: tr.goalsAll,
+            subtitle: w.active.length > 1
+                ? tr.goalsAllSub(w.active.length - 1)
+                : null,
+            leading: const Icon(CupertinoIcons.square_stack_3d_up, size: 22),
+            trailing: const _Chevron(),
+            onTap: () => openGoals(context, session),
+          )
+        : null;
+    if (w.active.isEmpty) {
       return AppSection(
         header: tr.goalHeader,
         children: [
@@ -255,23 +265,26 @@ class _GoalSection extends StatelessWidget {
             subtitle: tr.goalSetSub,
             leading: const Icon(CupertinoIcons.flag, size: 22),
             trailing: const _Chevron(),
-            onTap: () => showGoalSheet(context, session),
+            onTap: () => addGoal(context, session),
           ),
+          ?allRow,
         ],
       );
     }
-    final status = goalStatus(
-      goal,
-      saved.moneySaved,
-      saved.streakActive ? profile.dailyCost : 0,
-    );
+    final goal = w.active.first;
+    final status = w.statuses.first;
     return AppSection(
       header: tr.goalHeader,
       children: [
         AppRow(
           title: goal.title,
           trailing: const _Chevron(),
-          onTap: () => showGoalSheet(context, session),
+          onTap: () => showGoalSheet(
+            context,
+            session,
+            goal: goal,
+            reached: status.reached,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 14),
@@ -285,22 +298,21 @@ class _GoalSection extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 status.reached
-                    ? tr.goalReached(profile.money(goal.target))
-                    : tr.goalProgress(
-                            profile.money(saved.moneySaved),
-                            profile.money(goal.target),
-                          ) +
-                          (status.daysLeft == null
-                              ? ''
-                              : tr.goalDaysLeft(
-                                  status.daysLeft!,
-                                  daysWord(status.daysLeft!),
-                                )),
+                    ? tr.goalReached(session.profile.money(goal.target))
+                    : goalStatusText(session, goal, status),
                 style: t.callout,
               ),
             ],
           ),
         ),
+        allRow ??
+            AppRow(
+              key: const Key('goals-add-more'),
+              title: tr.goalsAdd,
+              leading: const Icon(CupertinoIcons.plus, size: 22),
+              trailing: const _Chevron(),
+              onTap: () => addGoal(context, session),
+            ),
       ],
     );
   }

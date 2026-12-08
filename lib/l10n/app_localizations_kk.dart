@@ -1911,4 +1911,59 @@ class AppL10nKk extends AppL10n {
   String plCount(int n) {
     return '$n жоспар';
   }
+
+  @override
+  String get pfGoals => 'Бірнеше жинақ мақсаты';
+
+  @override
+  String get goalsTitle => 'Мақсаттарым';
+
+  @override
+  String get goalsAll => 'Барлық мақсаттар мен сатып алулар';
+
+  @override
+  String goalsAllSub(int n) {
+    return 'Кезекте тағы $n мақсат';
+  }
+
+  @override
+  String get goalsIntro =>
+      'Үнемделген ақша мақсаттарға кезекпен жиналады: алдымен біріншісіне, содан кейін келесісіне.';
+
+  @override
+  String get goalsQueue => 'Жинап жатырсың';
+
+  @override
+  String get goalsAdd => 'Жаңа мақсат';
+
+  @override
+  String get goalsBought => 'Үнемделген ақшаға алынды';
+
+  @override
+  String goalsBoughtOn(String amount, String date) {
+    return '$amount · $date';
+  }
+
+  @override
+  String goalsSpent(String amount) {
+    return 'Темекінің орнына өзіңе $amount жұмсалды.';
+  }
+
+  @override
+  String goalsFree(String amount) {
+    return 'Әлі бөлінбеген: $amount';
+  }
+
+  @override
+  String get goalsEmpty =>
+      'Әзірге мақсат жоқ. Үнемделген ақшаны неге жұмсағың келеді?';
+
+  @override
+  String get goalBuy => 'Сатып алынды деп белгілеу';
+
+  @override
+  String get goalFirst => 'Алдымен осыған жинау';
+
+  @override
+  String get goalReachedBuy => 'Мақсатқа жеттің! Сатып алғанда белгіле.';
 }

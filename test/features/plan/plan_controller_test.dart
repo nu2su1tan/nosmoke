@@ -65,11 +65,13 @@ void main() {
 
   test('a free core is never gated', () {
     // SOS, счётчик, дневник, срывы, челленджи и напоминания не входят в подписку.
-    // Платные только подробная аналитика и планы «если — то»: сам дневник,
-    // его закономерности и SOS бесплатны.
+    // Платные только подробная аналитика, планы «если — то» и вторая и
+    // следующие цели: сам дневник, его закономерности, SOS и одна цель
+    // бесплатны.
     expect(PremiumFeature.values.map((f) => f.name).toSet(), {
       'cravingAnalytics',
       'copingPlans',
+      'savingsGoals',
       'weeklyReport',
       'widgets',
       'healthMetrics',

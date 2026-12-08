@@ -1239,5 +1239,51 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pfGoals": "Multiple savings goals",
+  "goalsTitle": "My goals",
+  "goalsAll": "All goals and purchases",
+  "goalsAllSub": "{n, plural, one{{n} more goal in the queue} other{{n} more goals in the queue}}",
+  "@goalsAllSub": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goalsIntro": "Savings fill your goals in order: the first one, then the next.",
+  "goalsQueue": "Saving for",
+  "goalsAdd": "New goal",
+  "goalsBought": "Bought with your savings",
+  "goalsBoughtOn": "{amount} · {date}",
+  "@goalsBoughtOn": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsSpent": "You've already spent {amount} on yourself instead of cigarettes.",
+  "@goalsSpent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsFree": "Not assigned yet: {amount}",
+  "@goalsFree": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsEmpty": "No goals yet. What do you want to spend your savings on?",
+  "goalBuy": "Mark as bought",
+  "goalFirst": "Save for this first",
+  "goalReachedBuy": "Goal reached! Mark it as bought when you buy it."
 }

@@ -254,6 +254,89 @@ void main() {
     });
   });
 
+  group('savings goals: queue and purchases', () {
+    Map<String, Object> goals(List<Map<String, Object>> gs) => {
+      'goal_v1': jsonEncode(gs),
+    };
+    final created = DateTime(2026, 1, 1).toIso8601String();
+
+    testWidgets('mark a reached goal as bought; it moves to the history', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        prefs: goals([
+          {'title': 'Книга', 'target': 100, 'createdAt': created},
+        ]),
+      );
+      await _tap(tester, find.text('Книга'));
+      await _tap(tester, find.byKey(const Key('goal-buy')));
+      expect(find.text('Поставить цель'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('goals-all')));
+      expect(find.text('Куплено на сэкономленное'), findsOneWidget);
+      expect(find.text('Книга'), findsOneWidget);
+      expect(find.byKey(const Key('goals-spent')), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('a second goal joins the queue and can go first', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        prefs: goals([
+          {'title': 'Кроссовки', 'target': 50000, 'createdAt': created},
+        ]),
+      );
+      await _tap(tester, find.byKey(const Key('goals-add-more')));
+      await tester.enterText(find.byKey(const Key('goal-title')), 'Наушники');
+      await tester.enterText(find.byKey(const Key('goal-amount')), '20000');
+      await tester.pump();
+      await _tap(tester, find.text('Сохранить'));
+      expect(find.text('Кроссовки'), findsOneWidget); // первая в очереди
+      expect(find.textContaining('1 цель в очереди'), findsOneWidget);
+
+      await _tap(tester, find.byKey(const Key('goals-all')));
+      await _tap(tester, find.byKey(const Key('goals-active-1')));
+      await _tap(tester, find.byKey(const Key('goal-first')));
+      final first = tester.widget<Text>(
+        find
+            .descendant(
+              of: find.byKey(const Key('goals-active-0')),
+              matching: find.byType(Text),
+            )
+            .first,
+      );
+      expect(first.data, 'Наушники');
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, a second goal needs NoSmoke+', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        paywall: true,
+        prefs: goals([
+          {'title': 'Кроссовки', 'target': 50000, 'createdAt': created},
+        ]),
+      );
+      await _tap(tester, find.byKey(const Key('goals-add-more')));
+      expect(find.textContaining('Несколько целей накопления'), findsWidgets);
+      expect(find.byKey(const Key('goal-title')), findsNothing);
+      await _dispose(tester);
+    });
+
+    testWidgets('the first goal stays free with the paywall on', (
+      tester,
+    ) async {
+      await _pump(tester, paywall: true);
+      await _tap(tester, find.text('Поставить цель'));
+      expect(find.byKey(const Key('goal-title')), findsOneWidget);
+      await _dispose(tester);
+    });
+  });
+
   group('4. personal hints', () {
     testWidgets(
       'banner before the usual danger hour names the trigger and the helper',

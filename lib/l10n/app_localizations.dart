@@ -3428,6 +3428,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{n, plural, one{{n} plan} other{{n} plans}}'**
   String plCount(int n);
+
+  /// No description provided for @pfGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple savings goals'**
+  String get pfGoals;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All goals and purchases'**
+  String get goalsAll;
+
+  /// No description provided for @goalsAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} more goal in the queue} other{{n} more goals in the queue}}'**
+  String goalsAllSub(int n);
+
+  /// No description provided for @goalsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings fill your goals in order: the first one, then the next.'**
+  String get goalsIntro;
+
+  /// No description provided for @goalsQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving for'**
+  String get goalsQueue;
+
+  /// No description provided for @goalsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalsAdd;
+
+  /// No description provided for @goalsBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought with your savings'**
+  String get goalsBought;
+
+  /// No description provided for @goalsBoughtOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · {date}'**
+  String goalsBoughtOn(String amount, String date);
+
+  /// No description provided for @goalsSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already spent {amount} on yourself instead of cigarettes.'**
+  String goalsSpent(String amount);
+
+  /// No description provided for @goalsFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned yet: {amount}'**
+  String goalsFree(String amount);
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet. What do you want to spend your savings on?'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as bought'**
+  String get goalBuy;
+
+  /// No description provided for @goalFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for this first'**
+  String get goalFirst;
+
+  /// No description provided for @goalReachedBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached! Mark it as bought when you buy it.'**
+  String get goalReachedBuy;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

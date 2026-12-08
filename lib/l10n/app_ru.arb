@@ -564,5 +564,20 @@
   "plIfThen": "Если {trigger} — {action}",
   "plSosHeader": "Твой план",
   "riskYourPlan": "Твой план: {action}.",
-  "plCount": "{n, plural, one{{n} план} few{{n} плана} many{{n} планов} other{{n} плана}}"
+  "plCount": "{n, plural, one{{n} план} few{{n} плана} many{{n} планов} other{{n} плана}}",
+  "pfGoals": "Несколько целей накопления",
+  "goalsTitle": "Мои цели",
+  "goalsAll": "Все цели и покупки",
+  "goalsAllSub": "{n, plural, one{Ещё {n} цель в очереди} few{Ещё {n} цели в очереди} many{Ещё {n} целей в очереди} other{Ещё {n} цели в очереди}}",
+  "goalsIntro": "Сэкономленное копится на цели по очереди: сначала на первую, потом на следующую.",
+  "goalsQueue": "Копишь на",
+  "goalsAdd": "Новая цель",
+  "goalsBought": "Куплено на сэкономленное",
+  "goalsBoughtOn": "{amount} · {date}",
+  "goalsSpent": "Вместо сигарет на себя уже потрачено {amount}.",
+  "goalsFree": "Ещё не распределено: {amount}",
+  "goalsEmpty": "Пока нет целей. На что хочешь потратить сэкономленное?",
+  "goalBuy": "Отметить покупку",
+  "goalFirst": "Копить сначала на это",
+  "goalReachedBuy": "Цель достигнута! Отметь покупку, когда купишь."
 }
