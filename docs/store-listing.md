@@ -69,4 +69,4 @@
 5. Режим «Помогаю близкому»
 6. Карточка прогресса для сторис
 
-Скриншоты генерируются тестом `test/screenshots/screenshots_test.dart`.
+Скриншоты для стора (RU и EN, 1320×2868) лежат в `store/screenshots/`, генерируются `integration_test/store_shots_test.dart` (команда в начале файла).
