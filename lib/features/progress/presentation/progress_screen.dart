@@ -15,6 +15,7 @@ import '../../../core/widgets/tick_builder.dart';
 import '../../diary/domain/diary_insights.dart';
 import '../../goals/presentation/goal_sheet.dart';
 import '../../goals/presentation/goals_screen.dart';
+import '../../program/presentation/program_widgets.dart';
 import '../../voice/presentation/voice_widgets.dart';
 import '../../health/domain/health_milestones.dart';
 import '../../plan/domain/maintenance.dart';
@@ -43,6 +44,8 @@ class ProgressScreen extends StatelessWidget {
         s.goals,
         s.plans,
         s.voice,
+        s.program,
+        s.plan,
         s.supporters,
         s.settings,
       ]),
@@ -100,6 +103,7 @@ class ProgressScreen extends StatelessWidget {
                     ),
                     if (snap.started && snap.streakActive)
                       _NextMilestone(s: snap),
+                    ProgramCard(session: s, now: now),
                     if (snap.started) _GoalSection(session: s),
                     AppSection(
                       header: tr.yourReason,

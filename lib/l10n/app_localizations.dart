@@ -3980,6 +3980,432 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The red SOS button and green success marks stay the same: they show what matters.'**
   String get apFooter;
+
+  /// No description provided for @pfProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day program'**
+  String get pfProgram;
+
+  /// No description provided for @pgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day program'**
+  String get pgTitle;
+
+  /// No description provided for @pgDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} of 30'**
+  String pgDay(int n);
+
+  /// No description provided for @pgDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pgDone;
+
+  /// No description provided for @pgDoneMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get pgDoneMark;
+
+  /// No description provided for @pgOpensIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in {n} {unit}'**
+  String pgOpensIn(int n, String unit);
+
+  /// No description provided for @pgAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Full program'**
+  String get pgAll;
+
+  /// No description provided for @pgProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of 30 completed'**
+  String pgProgress(int done);
+
+  /// No description provided for @pgFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Program complete! 30 days done.'**
+  String get pgFinished;
+
+  /// No description provided for @pgBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'The program starts on your first smoke-free day.'**
+  String get pgBefore;
+
+  /// No description provided for @pg1T.
+  ///
+  /// In en, this message translates to:
+  /// **'A clean space'**
+  String get pg1T;
+
+  /// No description provided for @pg1B.
+  ///
+  /// In en, this message translates to:
+  /// **'Get rid of everything that reminds you of smoking: lighters, ashtrays, packs in pockets and the car.'**
+  String get pg1B;
+
+  /// No description provided for @pg2T.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep water close'**
+  String get pg2T;
+
+  /// No description provided for @pg2B.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink 8 glasses of water today. When a craving hits, take a few sips of cold water.'**
+  String get pg2B;
+
+  /// No description provided for @pg3T.
+  ///
+  /// In en, this message translates to:
+  /// **'The hardest days'**
+  String get pg3T;
+
+  /// No description provided for @pg3B.
+  ///
+  /// In en, this message translates to:
+  /// **'Days 2–3 are usually the hardest as nicotine leaves your body. At the first craving, open SOS and finish the breathing.'**
+  String get pg3B;
+
+  /// No description provided for @pg4T.
+  ///
+  /// In en, this message translates to:
+  /// **'A new ritual'**
+  String get pg4T;
+
+  /// No description provided for @pg4B.
+  ///
+  /// In en, this message translates to:
+  /// **'Which moment of the day is most tied to smoking? Invent a new ritual for it.'**
+  String get pg4B;
+
+  /// No description provided for @pg5T.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell someone'**
+  String get pg5T;
+
+  /// No description provided for @pg5B.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell one person you\'re quitting and ask them to support you when it\'s hard.'**
+  String get pg5B;
+
+  /// No description provided for @pg6T.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get pg6T;
+
+  /// No description provided for @pg6B.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes of brisk walking eases cravings. Take a walk instead of a smoke break today.'**
+  String get pg6B;
+
+  /// No description provided for @pg7T.
+  ///
+  /// In en, this message translates to:
+  /// **'One week'**
+  String get pg7T;
+
+  /// No description provided for @pg7B.
+  ///
+  /// In en, this message translates to:
+  /// **'A week done! See how much you\'ve saved and choose what to spend it on.'**
+  String get pg7B;
+
+  /// No description provided for @pg8T.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee, differently'**
+  String get pg8T;
+
+  /// No description provided for @pg8B.
+  ///
+  /// In en, this message translates to:
+  /// **'If coffee is a trigger, change the place, the mug or the time. Make coffee a different ritual.'**
+  String get pg8B;
+
+  /// No description provided for @pg9T.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get pg9T;
+
+  /// No description provided for @pg9B.
+  ///
+  /// In en, this message translates to:
+  /// **'Quitting can disturb sleep. Go to bed at the same time and skip coffee after 3 pm.'**
+  String get pg9B;
+
+  /// No description provided for @pg10T.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get pg10T;
+
+  /// No description provided for @pg10B.
+  ///
+  /// In en, this message translates to:
+  /// **'A cigarette doesn\'t relieve stress, only nicotine withdrawal. When tense, try breathing instead.'**
+  String get pg10B;
+
+  /// No description provided for @pg11T.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get pg11T;
+
+  /// No description provided for @pg11B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appetite may grow. Keep healthy snacks handy: nuts, carrots, apples.'**
+  String get pg11B;
+
+  /// No description provided for @pg12T.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get pg12T;
+
+  /// No description provided for @pg12B.
+  ///
+  /// In en, this message translates to:
+  /// **'In the first weeks alcohol greatly raises the risk of a slip. Plan how your next get-together will go.'**
+  String get pg12B;
+
+  /// No description provided for @pg13T.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving diary'**
+  String get pg13T;
+
+  /// No description provided for @pg13B.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, log every craving: what came before it and what helped.'**
+  String get pg13B;
+
+  /// No description provided for @pg14T.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks'**
+  String get pg14T;
+
+  /// No description provided for @pg14B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your circulation is improving. Take the stairs — notice a difference?'**
+  String get pg14B;
+
+  /// No description provided for @pg15T.
+  ///
+  /// In en, this message translates to:
+  /// **'The trap thought'**
+  String get pg15T;
+
+  /// No description provided for @pg15B.
+  ///
+  /// In en, this message translates to:
+  /// **'“Just one won\'t hurt” is the main trap. Write down in advance what you\'ll answer yourself.'**
+  String get pg15B;
+
+  /// No description provided for @pg16T.
+  ///
+  /// In en, this message translates to:
+  /// **'A reward'**
+  String get pg16T;
+
+  /// No description provided for @pg16B.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat yourself to something with the money you\'ve saved.'**
+  String get pg16B;
+
+  /// No description provided for @pg17T.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy hands'**
+  String get pg17T;
+
+  /// No description provided for @pg17B.
+  ///
+  /// In en, this message translates to:
+  /// **'Find something for your hands: a pen, a grip trainer, beads. Keep it where the pack used to be.'**
+  String get pg17B;
+
+  /// No description provided for @pg18T.
+  ///
+  /// In en, this message translates to:
+  /// **'Taste and smell'**
+  String get pg18T;
+
+  /// No description provided for @pg18B.
+  ///
+  /// In en, this message translates to:
+  /// **'Flavors are getting brighter. Try a new dish today.'**
+  String get pg18B;
+
+  /// No description provided for @pg19T.
+  ///
+  /// In en, this message translates to:
+  /// **'A short no'**
+  String get pg19T;
+
+  /// No description provided for @pg19B.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a line for smoking friends: “Thanks, I don\'t smoke.” The shorter, the easier.'**
+  String get pg19B;
+
+  /// No description provided for @pg20T.
+  ///
+  /// In en, this message translates to:
+  /// **'A slip isn\'t failure'**
+  String get pg20T;
+
+  /// No description provided for @pg20B.
+  ///
+  /// In en, this message translates to:
+  /// **'If you slipped, look at what caused it and add an if–then plan for that situation.'**
+  String get pg20B;
+
+  /// No description provided for @pg21T.
+  ///
+  /// In en, this message translates to:
+  /// **'Three weeks'**
+  String get pg21T;
+
+  /// No description provided for @pg21B.
+  ///
+  /// In en, this message translates to:
+  /// **'The new habit is settling in. Think about what has changed since day one.'**
+  String get pg21B;
+
+  /// No description provided for @pg22T.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing before bed'**
+  String get pg22T;
+
+  /// No description provided for @pg22B.
+  ///
+  /// In en, this message translates to:
+  /// **'Try 4-7-8 before bed: in for 4 s, hold for 7 s, out for 8 s.'**
+  String get pg22B;
+
+  /// No description provided for @pg23T.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your story'**
+  String get pg23T;
+
+  /// No description provided for @pg23B.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell someone about your journey. It strengthens your own decision too.'**
+  String get pg23B;
+
+  /// No description provided for @pg24T.
+  ///
+  /// In en, this message translates to:
+  /// **'Against boredom'**
+  String get pg24T;
+
+  /// No description provided for @pg24B.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a list of 5 things to do when you get bored.'**
+  String get pg24B;
+
+  /// No description provided for @pg25T.
+  ///
+  /// In en, this message translates to:
+  /// **'A year ahead'**
+  String get pg25T;
+
+  /// No description provided for @pg25B.
+  ///
+  /// In en, this message translates to:
+  /// **'Work out how much you\'ll save in a year and set a big goal.'**
+  String get pg25B;
+
+  /// No description provided for @pg26T.
+  ///
+  /// In en, this message translates to:
+  /// **'A new morning'**
+  String get pg26T;
+
+  /// No description provided for @pg26B.
+  ///
+  /// In en, this message translates to:
+  /// **'Design a smoke-free morning: a glass of water, a stretch, your favorite music.'**
+  String get pg26B;
+
+  /// No description provided for @pg27T.
+  ///
+  /// In en, this message translates to:
+  /// **'Lungs are clearing'**
+  String get pg27T;
+
+  /// No description provided for @pg27B.
+  ///
+  /// In en, this message translates to:
+  /// **'Coughing may increase as your lungs clear. Spend more time outdoors.'**
+  String get pg27B;
+
+  /// No description provided for @pg28T.
+  ///
+  /// In en, this message translates to:
+  /// **'A message to the future'**
+  String get pg28T;
+
+  /// No description provided for @pg28B.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a voice message about who you\'ll be a year from now without cigarettes.'**
+  String get pg28B;
+
+  /// No description provided for @pg29T.
+  ///
+  /// In en, this message translates to:
+  /// **'Risky days'**
+  String get pg29T;
+
+  /// No description provided for @pg29B.
+  ///
+  /// In en, this message translates to:
+  /// **'Think about upcoming holidays and trips: what will help you not slip?'**
+  String get pg29B;
+
+  /// No description provided for @pg30T.
+  ///
+  /// In en, this message translates to:
+  /// **'One month!'**
+  String get pg30T;
+
+  /// No description provided for @pg30B.
+  ///
+  /// In en, this message translates to:
+  /// **'A month done, and it gets easier from here. Celebrate and keep going: the hardest part is behind you.'**
+  String get pg30B;
+
+  /// No description provided for @pgOpenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Open this day'**
+  String get pgOpenDay;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

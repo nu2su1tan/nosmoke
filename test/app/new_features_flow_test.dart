@@ -553,6 +553,37 @@ void main() {
     });
   });
 
+  group('30-day program', () {
+    testWidgets('today\'s task on the home screen can be marked done', (
+      tester,
+    ) async {
+      await _pump(tester, profile: makeProfile(quitDate: _daysAgo(1)));
+      expect(find.text('День 2 из 30'), findsOneWidget);
+      expect(find.text('Вода под рукой'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('program-done')));
+      expect(find.text('Выполнено'), findsOneWidget);
+      expect(find.text('Выполнено 1 из 30'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('program-all')));
+      expect(find.byKey(const Key('program-day-30')), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, day 4 and later are locked', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        paywall: true,
+        profile: makeProfile(quitDate: _daysAgo(5)),
+      );
+      expect(find.text('День 6 из 30'), findsOneWidget);
+      expect(find.byKey(const Key('program-done')), findsNothing);
+      await _tap(tester, find.byKey(const Key('program-unlock')));
+      expect(find.textContaining('Программа на 30 дней'), findsWidgets);
+      await _dispose(tester);
+    });
+  });
+
   group('4. personal hints', () {
     testWidgets(
       'banner before the usual danger hour names the trigger and the helper',

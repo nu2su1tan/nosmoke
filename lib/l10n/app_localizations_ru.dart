@@ -2312,4 +2312,249 @@ class AppL10nRu extends AppL10n {
   @override
   String get apFooter =>
       'Красная кнопка SOS и зелёные отметки успеха не меняются: они подсказывают, что важно.';
+
+  @override
+  String get pfProgram => 'Программа на 30 дней';
+
+  @override
+  String get pgTitle => 'Программа на 30 дней';
+
+  @override
+  String pgDay(int n) {
+    return 'День $n из 30';
+  }
+
+  @override
+  String get pgDone => 'Сделано';
+
+  @override
+  String get pgDoneMark => 'Выполнено';
+
+  @override
+  String pgOpensIn(int n, String unit) {
+    return 'Откроется через $n $unit';
+  }
+
+  @override
+  String get pgAll => 'Вся программа';
+
+  @override
+  String pgProgress(int done) {
+    return 'Выполнено $done из 30';
+  }
+
+  @override
+  String get pgFinished => 'Программа пройдена! 30 дней позади.';
+
+  @override
+  String get pgBefore => 'Программа начнётся в первый день без сигарет.';
+
+  @override
+  String get pg1T => 'Чистое пространство';
+
+  @override
+  String get pg1B =>
+      'Убери всё, что напоминает о сигаретах: зажигалки, пепельницы, пачки в карманах и в машине.';
+
+  @override
+  String get pg2T => 'Вода под рукой';
+
+  @override
+  String get pg2B =>
+      'Выпей сегодня 8 стаканов воды. Когда тянет, сделай несколько глотков холодной воды.';
+
+  @override
+  String get pg3T => 'Самые трудные дни';
+
+  @override
+  String get pg3B =>
+      'Дни 2–3 обычно самые тяжёлые: никотин уходит из организма. При первой тяге открой SOS и пройди дыхание до конца.';
+
+  @override
+  String get pg4T => 'Новый ритуал';
+
+  @override
+  String get pg4B =>
+      'Какой момент дня сильнее всего связан с сигаретой? Придумай для него новый ритуал.';
+
+  @override
+  String get pg5T => 'Скажи близкому';
+
+  @override
+  String get pg5B =>
+      'Расскажи одному человеку, что бросаешь, и попроси поддержать в трудную минуту.';
+
+  @override
+  String get pg6T => 'Движение';
+
+  @override
+  String get pg6B =>
+      '10 минут быстрой ходьбы снижают тягу. Пройдись сегодня вместо перекура.';
+
+  @override
+  String get pg7T => 'Первая неделя';
+
+  @override
+  String get pg7B =>
+      'Неделя позади! Посмотри, сколько уже сэкономлено, и выбери, на что потратить.';
+
+  @override
+  String get pg8T => 'Кофе по-новому';
+
+  @override
+  String get pg8B =>
+      'Если кофе — триггер, поменяй место, кружку или время. Пусть кофе станет другим ритуалом.';
+
+  @override
+  String get pg9T => 'Сон';
+
+  @override
+  String get pg9B =>
+      'Отказ может сбивать сон. Ложись в одно время и не пей кофе после 15:00.';
+
+  @override
+  String get pg10T => 'Стресс';
+
+  @override
+  String get pg10B =>
+      'Сигарета не снимает стресс, она снимает только отмену никотина. При напряжении попробуй дыхание.';
+
+  @override
+  String get pg11T => 'Перекус';
+
+  @override
+  String get pg11B =>
+      'Аппетит может вырасти. Держи под рукой полезный перекус: орехи, морковь, яблоки.';
+
+  @override
+  String get pg12T => 'Алкоголь';
+
+  @override
+  String get pg12B =>
+      'В первые недели алкоголь сильно повышает риск срыва. Продумай, как пройдёт ближайшая встреча.';
+
+  @override
+  String get pg13T => 'Дневник тяги';
+
+  @override
+  String get pg13B =>
+      'Сегодня записывай каждую тягу: что было перед ней и что помогло.';
+
+  @override
+  String get pg14T => 'Две недели';
+
+  @override
+  String get pg14B =>
+      'Кровообращение улучшается. Поднимись по лестнице — заметна ли разница?';
+
+  @override
+  String get pg15T => 'Мысль-ловушка';
+
+  @override
+  String get pg15B =>
+      '«Одна не повредит» — главная ловушка. Напиши заранее, что ответишь себе на эту мысль.';
+
+  @override
+  String get pg16T => 'Награда';
+
+  @override
+  String get pg16B => 'Порадуй себя чем-то на сэкономленные деньги.';
+
+  @override
+  String get pg17T => 'Занять руки';
+
+  @override
+  String get pg17B =>
+      'Найди предмет для рук: ручка, эспандер, чётки. Держи его там, где раньше была пачка.';
+
+  @override
+  String get pg18T => 'Вкус и запах';
+
+  @override
+  String get pg18B => 'Вкусы стали ярче. Попробуй сегодня новое блюдо.';
+
+  @override
+  String get pg19T => 'Короткий отказ';
+
+  @override
+  String get pg19B =>
+      'Подготовь фразу для курящей компании: «Спасибо, я не курю». Чем короче, тем легче.';
+
+  @override
+  String get pg20T => 'Срыв — не провал';
+
+  @override
+  String get pg20B =>
+      'Если был срыв, разбери, что его вызвало, и добавь план «если — то» на этот случай.';
+
+  @override
+  String get pg21T => 'Три недели';
+
+  @override
+  String get pg21B =>
+      'Новая привычка закрепляется. Вспомни, что изменилось с первого дня.';
+
+  @override
+  String get pg22T => 'Дыхание перед сном';
+
+  @override
+  String get pg22B =>
+      'Попробуй технику 4-7-8 перед сном: вдох 4 с, задержка 7 с, выдох 8 с.';
+
+  @override
+  String get pg23T => 'Поделись опытом';
+
+  @override
+  String get pg23B =>
+      'Расскажи кому-нибудь о своём пути. Это укрепляет и твоё решение.';
+
+  @override
+  String get pg24T => 'Против скуки';
+
+  @override
+  String get pg24B => 'Составь список из 5 дел на случай, когда станет скучно.';
+
+  @override
+  String get pg25T => 'Год вперёд';
+
+  @override
+  String get pg25B =>
+      'Посчитай, сколько сэкономишь за год, и поставь большую цель.';
+
+  @override
+  String get pg26T => 'Новое утро';
+
+  @override
+  String get pg26B =>
+      'Придумай утро без сигареты: стакан воды, растяжка, любимая музыка.';
+
+  @override
+  String get pg27T => 'Лёгкие очищаются';
+
+  @override
+  String get pg27B =>
+      'Кашель может усилиться — так лёгкие очищаются. Больше гуляй на свежем воздухе.';
+
+  @override
+  String get pg28T => 'Послание в будущее';
+
+  @override
+  String get pg28B => 'Запиши голосом, каким ты будешь через год без сигарет.';
+
+  @override
+  String get pg29T => 'Рискованные дни';
+
+  @override
+  String get pg29B =>
+      'Подумай о ближайших праздниках и поездках: что поможет не сорваться?';
+
+  @override
+  String get pg30T => 'Месяц!';
+
+  @override
+  String get pg30B =>
+      'Месяц позади, дальше становится легче. Отметь это и продолжай: самое трудное уже пройдено.';
+
+  @override
+  String get pgOpenDay => 'Открыть день';
 }

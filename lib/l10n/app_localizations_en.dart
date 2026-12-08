@@ -2291,4 +2291,251 @@ class AppL10nEn extends AppL10n {
   @override
   String get apFooter =>
       'The red SOS button and green success marks stay the same: they show what matters.';
+
+  @override
+  String get pfProgram => '30-day program';
+
+  @override
+  String get pgTitle => '30-day program';
+
+  @override
+  String pgDay(int n) {
+    return 'Day $n of 30';
+  }
+
+  @override
+  String get pgDone => 'Done';
+
+  @override
+  String get pgDoneMark => 'Completed';
+
+  @override
+  String pgOpensIn(int n, String unit) {
+    return 'Opens in $n $unit';
+  }
+
+  @override
+  String get pgAll => 'Full program';
+
+  @override
+  String pgProgress(int done) {
+    return '$done of 30 completed';
+  }
+
+  @override
+  String get pgFinished => 'Program complete! 30 days done.';
+
+  @override
+  String get pgBefore => 'The program starts on your first smoke-free day.';
+
+  @override
+  String get pg1T => 'A clean space';
+
+  @override
+  String get pg1B =>
+      'Get rid of everything that reminds you of smoking: lighters, ashtrays, packs in pockets and the car.';
+
+  @override
+  String get pg2T => 'Keep water close';
+
+  @override
+  String get pg2B =>
+      'Drink 8 glasses of water today. When a craving hits, take a few sips of cold water.';
+
+  @override
+  String get pg3T => 'The hardest days';
+
+  @override
+  String get pg3B =>
+      'Days 2–3 are usually the hardest as nicotine leaves your body. At the first craving, open SOS and finish the breathing.';
+
+  @override
+  String get pg4T => 'A new ritual';
+
+  @override
+  String get pg4B =>
+      'Which moment of the day is most tied to smoking? Invent a new ritual for it.';
+
+  @override
+  String get pg5T => 'Tell someone';
+
+  @override
+  String get pg5B =>
+      'Tell one person you\'re quitting and ask them to support you when it\'s hard.';
+
+  @override
+  String get pg6T => 'Move';
+
+  @override
+  String get pg6B =>
+      '10 minutes of brisk walking eases cravings. Take a walk instead of a smoke break today.';
+
+  @override
+  String get pg7T => 'One week';
+
+  @override
+  String get pg7B =>
+      'A week done! See how much you\'ve saved and choose what to spend it on.';
+
+  @override
+  String get pg8T => 'Coffee, differently';
+
+  @override
+  String get pg8B =>
+      'If coffee is a trigger, change the place, the mug or the time. Make coffee a different ritual.';
+
+  @override
+  String get pg9T => 'Sleep';
+
+  @override
+  String get pg9B =>
+      'Quitting can disturb sleep. Go to bed at the same time and skip coffee after 3 pm.';
+
+  @override
+  String get pg10T => 'Stress';
+
+  @override
+  String get pg10B =>
+      'A cigarette doesn\'t relieve stress, only nicotine withdrawal. When tense, try breathing instead.';
+
+  @override
+  String get pg11T => 'Snacks';
+
+  @override
+  String get pg11B =>
+      'Your appetite may grow. Keep healthy snacks handy: nuts, carrots, apples.';
+
+  @override
+  String get pg12T => 'Alcohol';
+
+  @override
+  String get pg12B =>
+      'In the first weeks alcohol greatly raises the risk of a slip. Plan how your next get-together will go.';
+
+  @override
+  String get pg13T => 'Craving diary';
+
+  @override
+  String get pg13B =>
+      'Today, log every craving: what came before it and what helped.';
+
+  @override
+  String get pg14T => 'Two weeks';
+
+  @override
+  String get pg14B =>
+      'Your circulation is improving. Take the stairs — notice a difference?';
+
+  @override
+  String get pg15T => 'The trap thought';
+
+  @override
+  String get pg15B =>
+      '“Just one won\'t hurt” is the main trap. Write down in advance what you\'ll answer yourself.';
+
+  @override
+  String get pg16T => 'A reward';
+
+  @override
+  String get pg16B =>
+      'Treat yourself to something with the money you\'ve saved.';
+
+  @override
+  String get pg17T => 'Busy hands';
+
+  @override
+  String get pg17B =>
+      'Find something for your hands: a pen, a grip trainer, beads. Keep it where the pack used to be.';
+
+  @override
+  String get pg18T => 'Taste and smell';
+
+  @override
+  String get pg18B => 'Flavors are getting brighter. Try a new dish today.';
+
+  @override
+  String get pg19T => 'A short no';
+
+  @override
+  String get pg19B =>
+      'Prepare a line for smoking friends: “Thanks, I don\'t smoke.” The shorter, the easier.';
+
+  @override
+  String get pg20T => 'A slip isn\'t failure';
+
+  @override
+  String get pg20B =>
+      'If you slipped, look at what caused it and add an if–then plan for that situation.';
+
+  @override
+  String get pg21T => 'Three weeks';
+
+  @override
+  String get pg21B =>
+      'The new habit is settling in. Think about what has changed since day one.';
+
+  @override
+  String get pg22T => 'Breathing before bed';
+
+  @override
+  String get pg22B =>
+      'Try 4-7-8 before bed: in for 4 s, hold for 7 s, out for 8 s.';
+
+  @override
+  String get pg23T => 'Share your story';
+
+  @override
+  String get pg23B =>
+      'Tell someone about your journey. It strengthens your own decision too.';
+
+  @override
+  String get pg24T => 'Against boredom';
+
+  @override
+  String get pg24B => 'Make a list of 5 things to do when you get bored.';
+
+  @override
+  String get pg25T => 'A year ahead';
+
+  @override
+  String get pg25B =>
+      'Work out how much you\'ll save in a year and set a big goal.';
+
+  @override
+  String get pg26T => 'A new morning';
+
+  @override
+  String get pg26B =>
+      'Design a smoke-free morning: a glass of water, a stretch, your favorite music.';
+
+  @override
+  String get pg27T => 'Lungs are clearing';
+
+  @override
+  String get pg27B =>
+      'Coughing may increase as your lungs clear. Spend more time outdoors.';
+
+  @override
+  String get pg28T => 'A message to the future';
+
+  @override
+  String get pg28B =>
+      'Record a voice message about who you\'ll be a year from now without cigarettes.';
+
+  @override
+  String get pg29T => 'Risky days';
+
+  @override
+  String get pg29B =>
+      'Think about upcoming holidays and trips: what will help you not slip?';
+
+  @override
+  String get pg30T => 'One month!';
+
+  @override
+  String get pg30B =>
+      'A month done, and it gets easier from here. Celebrate and keep going: the hardest part is behind you.';
+
+  @override
+  String get pgOpenDay => 'Open this day';
 }

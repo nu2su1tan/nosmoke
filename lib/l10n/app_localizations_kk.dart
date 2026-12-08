@@ -2223,4 +2223,250 @@ class AppL10nKk extends AppL10n {
   @override
   String get apFooter =>
       'Қызыл SOS батырмасы мен жасыл белгілер өзгермейді: олар маңыздысын көрсетеді.';
+
+  @override
+  String get pfProgram => '30 күндік бағдарлама';
+
+  @override
+  String get pgTitle => '30 күндік бағдарлама';
+
+  @override
+  String pgDay(int n) {
+    return '30 күннің $n-і';
+  }
+
+  @override
+  String get pgDone => 'Орындалды';
+
+  @override
+  String get pgDoneMark => 'Орындалды';
+
+  @override
+  String pgOpensIn(int n, String unit) {
+    return '$n $unit кейін ашылады';
+  }
+
+  @override
+  String get pgAll => 'Бүкіл бағдарлама';
+
+  @override
+  String pgProgress(int done) {
+    return '30-дан $done орындалды';
+  }
+
+  @override
+  String get pgFinished => 'Бағдарлама аяқталды! 30 күн артта.';
+
+  @override
+  String get pgBefore => 'Бағдарлама темекісіз бірінші күні басталады.';
+
+  @override
+  String get pg1T => 'Таза орта';
+
+  @override
+  String get pg1B =>
+      'Темекіні еске салатынның бәрін алып таста: оттықтар, күлсалғыштар, қалта мен көліктегі қораптар.';
+
+  @override
+  String get pg2T => 'Су жаныңда болсын';
+
+  @override
+  String get pg2B =>
+      'Бүгін 8 стақан су іш. Тартқанда суық судан бірнеше жұтым жаса.';
+
+  @override
+  String get pg3T => 'Ең қиын күндер';
+
+  @override
+  String get pg3B =>
+      '2–3 күндер әдетте ең ауыр: никотин ағзадан шығады. Алғашқы құмарлықта SOS-ты ашып, тыныс алуды соңына дейін жаса.';
+
+  @override
+  String get pg4T => 'Жаңа әдет';
+
+  @override
+  String get pg4B =>
+      'Күннің қай сәті темекімен ең қатты байланысты? Оған жаңа әдет ойлап тап.';
+
+  @override
+  String get pg5T => 'Жақыныңа айт';
+
+  @override
+  String get pg5B =>
+      'Бір адамға тастап жатқаныңды айтып, қиын сәтте қолдауын сұра.';
+
+  @override
+  String get pg6T => 'Қозғалыс';
+
+  @override
+  String get pg6B =>
+      '10 минут жылдам жүру құмарлықты басады. Бүгін темекі үзілісінің орнына серуенде.';
+
+  @override
+  String get pg7T => 'Бірінші апта';
+
+  @override
+  String get pg7B =>
+      'Бір апта артта! Қанша үнемделгенін қарап, неге жұмсайтыныңды таңда.';
+
+  @override
+  String get pg8T => 'Кофе басқаша';
+
+  @override
+  String get pg8B =>
+      'Кофе триггер болса, орнын, кесесін не уақытын өзгерт. Кофе басқа әдетке айналсын.';
+
+  @override
+  String get pg9T => 'Ұйқы';
+
+  @override
+  String get pg9B =>
+      'Тастау ұйқыны бұзуы мүмкін. Бір уақытта жат, 15:00-ден кейін кофе ішпе.';
+
+  @override
+  String get pg10T => 'Стресс';
+
+  @override
+  String get pg10B =>
+      'Темекі стрессті емес, тек никотинге деген зәруді басады. Қобалжығанда тыныс алуды көр.';
+
+  @override
+  String get pg11T => 'Жеңіл тамақ';
+
+  @override
+  String get pg11B =>
+      'Тәбет артуы мүмкін. Пайдалы тағамды жаныңда ұста: жаңғақ, сәбіз, алма.';
+
+  @override
+  String get pg12T => 'Алкоголь';
+
+  @override
+  String get pg12B =>
+      'Алғашқы апталарда алкоголь үзіліс қаупін қатты арттырады. Келесі кездесудің қалай өтетінін ойлап қой.';
+
+  @override
+  String get pg13T => 'Құмарлық күнделігі';
+
+  @override
+  String get pg13B =>
+      'Бүгін әр құмарлықты жаз: алдында не болды және не көмектесті.';
+
+  @override
+  String get pg14T => 'Екі апта';
+
+  @override
+  String get pg14B =>
+      'Қан айналымы жақсарып келеді. Баспалдақпен көтеріл — айырмашылық бар ма?';
+
+  @override
+  String get pg15T => 'Тұзақ ой';
+
+  @override
+  String get pg15B =>
+      '«Біреуі зиян емес» — басты тұзақ. Бұл ойға не жауап беретініңді алдын ала жаз.';
+
+  @override
+  String get pg16T => 'Сыйлық';
+
+  @override
+  String get pg16B => 'Үнемделген ақшаға өзіңді бірдеңемен қуант.';
+
+  @override
+  String get pg17T => 'Қолды бос қалдырма';
+
+  @override
+  String get pg17B =>
+      'Қолға бір зат тап: қалам, эспандер, тәспі. Оны бұрын қорап тұрған жерде ұста.';
+
+  @override
+  String get pg18T => 'Дәм мен иіс';
+
+  @override
+  String get pg18B => 'Дәмдер айқындала түсті. Бүгін жаңа тағам татып көр.';
+
+  @override
+  String get pg19T => 'Қысқа бас тарту';
+
+  @override
+  String get pg19B =>
+      'Темекі шегетін ортаға сөз дайында: «Рақмет, мен шекпеймін». Неғұрлым қысқа, соғұрлым оңай.';
+
+  @override
+  String get pg20T => 'Үзіліс — жеңіліс емес';
+
+  @override
+  String get pg20B =>
+      'Үзіліс болса, оған не себеп болғанын талдап, осы жағдайға «егер — онда» жоспарын қос.';
+
+  @override
+  String get pg21T => 'Үш апта';
+
+  @override
+  String get pg21B =>
+      'Жаңа әдет бекіп келеді. Бірінші күннен бері не өзгергенін есіңе ал.';
+
+  @override
+  String get pg22T => 'Ұйқы алдында тыныс алу';
+
+  @override
+  String get pg22B =>
+      'Ұйықтар алдында 4-7-8 техникасын көр: 4 с дем ал, 7 с ұста, 8 с шығар.';
+
+  @override
+  String get pg23T => 'Тәжірибеңмен бөліс';
+
+  @override
+  String get pg23B =>
+      'Біреуге өз жолың туралы айт. Бұл өз шешіміңді де нығайтады.';
+
+  @override
+  String get pg24T => 'Зерігуге қарсы';
+
+  @override
+  String get pg24B => 'Зеріккен кезге арналған 5 істің тізімін жаса.';
+
+  @override
+  String get pg25T => 'Бір жыл алда';
+
+  @override
+  String get pg25B =>
+      'Бір жылда қанша үнемдейтініңді есептеп, үлкен мақсат қой.';
+
+  @override
+  String get pg26T => 'Жаңа таң';
+
+  @override
+  String get pg26B =>
+      'Темекісіз таңды ойлап тап: бір стақан су, созылу, сүйікті әуен.';
+
+  @override
+  String get pg27T => 'Өкпе тазаруда';
+
+  @override
+  String get pg27B =>
+      'Жөтел күшеюі мүмкін — өкпе осылай тазарады. Таза ауада көбірек серуенде.';
+
+  @override
+  String get pg28T => 'Болашаққа хат';
+
+  @override
+  String get pg28B =>
+      'Бір жылдан кейін темекісіз қандай болатыныңды дауыспен жаз.';
+
+  @override
+  String get pg29T => 'Қауіпті күндер';
+
+  @override
+  String get pg29B =>
+      'Жақын мерекелер мен сапарлар туралы ойла: үзіліс жасамауға не көмектеседі?';
+
+  @override
+  String get pg30T => 'Бір ай!';
+
+  @override
+  String get pg30B =>
+      'Бір ай артта, әрі қарай жеңілдейді. Мұны атап өтіп, жалғастыр: ең қиыны өтті.';
+
+  @override
+  String get pgOpenDay => 'Күнді ашу';
 }

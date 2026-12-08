@@ -18,6 +18,7 @@ enum PremiumFeature {
   sosCustom,
   doctorReport,
   appearance,
+  program,
   weeklyReport,
   widgets,
   healthMetrics;
@@ -30,6 +31,7 @@ enum PremiumFeature {
     PremiumFeature.sosCustom => tr.pfSos,
     PremiumFeature.doctorReport => tr.pfDoctor,
     PremiumFeature.appearance => tr.pfAppearance,
+    PremiumFeature.program => tr.pfProgram,
     PremiumFeature.weeklyReport => tr.pfWeekly,
     PremiumFeature.widgets => tr.pfWidgets,
     PremiumFeature.healthMetrics => tr.pfHealth,

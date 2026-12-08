@@ -1,0 +1,36 @@
+// Сгенерировано из текстов программы; правьте тексты в app_*.arb.
+import '../../../l10n/tr.dart';
+
+/// Заголовок и задание на каждый из 30 дней.
+List<(String, String)> get programDays => [
+  (tr.pg1T, tr.pg1B),
+  (tr.pg2T, tr.pg2B),
+  (tr.pg3T, tr.pg3B),
+  (tr.pg4T, tr.pg4B),
+  (tr.pg5T, tr.pg5B),
+  (tr.pg6T, tr.pg6B),
+  (tr.pg7T, tr.pg7B),
+  (tr.pg8T, tr.pg8B),
+  (tr.pg9T, tr.pg9B),
+  (tr.pg10T, tr.pg10B),
+  (tr.pg11T, tr.pg11B),
+  (tr.pg12T, tr.pg12B),
+  (tr.pg13T, tr.pg13B),
+  (tr.pg14T, tr.pg14B),
+  (tr.pg15T, tr.pg15B),
+  (tr.pg16T, tr.pg16B),
+  (tr.pg17T, tr.pg17B),
+  (tr.pg18T, tr.pg18B),
+  (tr.pg19T, tr.pg19B),
+  (tr.pg20T, tr.pg20B),
+  (tr.pg21T, tr.pg21B),
+  (tr.pg22T, tr.pg22B),
+  (tr.pg23T, tr.pg23B),
+  (tr.pg24T, tr.pg24B),
+  (tr.pg25T, tr.pg25B),
+  (tr.pg26T, tr.pg26B),
+  (tr.pg27T, tr.pg27B),
+  (tr.pg28T, tr.pg28B),
+  (tr.pg29T, tr.pg29B),
+  (tr.pg30T, tr.pg30B),
+];

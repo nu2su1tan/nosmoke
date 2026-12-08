@@ -76,6 +76,7 @@ void main() {
       'sosCustom',
       'doctorReport',
       'appearance',
+      'program',
       'weeklyReport',
       'widgets',
       'healthMetrics',

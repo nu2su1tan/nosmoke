@@ -1418,5 +1418,100 @@
   "apIconGraphite": "Graphite",
   "apIconOcean": "Ocean",
   "apIconViolet": "Violet",
-  "apFooter": "The red SOS button and green success marks stay the same: they show what matters."
+  "apFooter": "The red SOS button and green success marks stay the same: they show what matters.",
+  "pfProgram": "30-day program",
+  "pgTitle": "30-day program",
+  "pgDay": "Day {n} of 30",
+  "@pgDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pgDone": "Done",
+  "pgDoneMark": "Completed",
+  "pgOpensIn": "Opens in {n} {unit}",
+  "@pgOpensIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "pgAll": "Full program",
+  "pgProgress": "{done} of 30 completed",
+  "@pgProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "pgFinished": "Program complete! 30 days done.",
+  "pgBefore": "The program starts on your first smoke-free day.",
+  "pg1T": "A clean space",
+  "pg1B": "Get rid of everything that reminds you of smoking: lighters, ashtrays, packs in pockets and the car.",
+  "pg2T": "Keep water close",
+  "pg2B": "Drink 8 glasses of water today. When a craving hits, take a few sips of cold water.",
+  "pg3T": "The hardest days",
+  "pg3B": "Days 2–3 are usually the hardest as nicotine leaves your body. At the first craving, open SOS and finish the breathing.",
+  "pg4T": "A new ritual",
+  "pg4B": "Which moment of the day is most tied to smoking? Invent a new ritual for it.",
+  "pg5T": "Tell someone",
+  "pg5B": "Tell one person you're quitting and ask them to support you when it's hard.",
+  "pg6T": "Move",
+  "pg6B": "10 minutes of brisk walking eases cravings. Take a walk instead of a smoke break today.",
+  "pg7T": "One week",
+  "pg7B": "A week done! See how much you've saved and choose what to spend it on.",
+  "pg8T": "Coffee, differently",
+  "pg8B": "If coffee is a trigger, change the place, the mug or the time. Make coffee a different ritual.",
+  "pg9T": "Sleep",
+  "pg9B": "Quitting can disturb sleep. Go to bed at the same time and skip coffee after 3 pm.",
+  "pg10T": "Stress",
+  "pg10B": "A cigarette doesn't relieve stress, only nicotine withdrawal. When tense, try breathing instead.",
+  "pg11T": "Snacks",
+  "pg11B": "Your appetite may grow. Keep healthy snacks handy: nuts, carrots, apples.",
+  "pg12T": "Alcohol",
+  "pg12B": "In the first weeks alcohol greatly raises the risk of a slip. Plan how your next get-together will go.",
+  "pg13T": "Craving diary",
+  "pg13B": "Today, log every craving: what came before it and what helped.",
+  "pg14T": "Two weeks",
+  "pg14B": "Your circulation is improving. Take the stairs — notice a difference?",
+  "pg15T": "The trap thought",
+  "pg15B": "“Just one won't hurt” is the main trap. Write down in advance what you'll answer yourself.",
+  "pg16T": "A reward",
+  "pg16B": "Treat yourself to something with the money you've saved.",
+  "pg17T": "Busy hands",
+  "pg17B": "Find something for your hands: a pen, a grip trainer, beads. Keep it where the pack used to be.",
+  "pg18T": "Taste and smell",
+  "pg18B": "Flavors are getting brighter. Try a new dish today.",
+  "pg19T": "A short no",
+  "pg19B": "Prepare a line for smoking friends: “Thanks, I don't smoke.” The shorter, the easier.",
+  "pg20T": "A slip isn't failure",
+  "pg20B": "If you slipped, look at what caused it and add an if–then plan for that situation.",
+  "pg21T": "Three weeks",
+  "pg21B": "The new habit is settling in. Think about what has changed since day one.",
+  "pg22T": "Breathing before bed",
+  "pg22B": "Try 4-7-8 before bed: in for 4 s, hold for 7 s, out for 8 s.",
+  "pg23T": "Share your story",
+  "pg23B": "Tell someone about your journey. It strengthens your own decision too.",
+  "pg24T": "Against boredom",
+  "pg24B": "Make a list of 5 things to do when you get bored.",
+  "pg25T": "A year ahead",
+  "pg25B": "Work out how much you'll save in a year and set a big goal.",
+  "pg26T": "A new morning",
+  "pg26B": "Design a smoke-free morning: a glass of water, a stretch, your favorite music.",
+  "pg27T": "Lungs are clearing",
+  "pg27B": "Coughing may increase as your lungs clear. Spend more time outdoors.",
+  "pg28T": "A message to the future",
+  "pg28B": "Record a voice message about who you'll be a year from now without cigarettes.",
+  "pg29T": "Risky days",
+  "pg29B": "Think about upcoming holidays and trips: what will help you not slip?",
+  "pg30T": "One month!",
+  "pg30B": "A month done, and it gets easier from here. Celebrate and keep going: the hardest part is behind you.",
+  "pgOpenDay": "Open this day"
 }

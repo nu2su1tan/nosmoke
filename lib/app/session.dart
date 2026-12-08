@@ -20,6 +20,7 @@ import '../features/notifications/data/notification_service.dart';
 import '../features/notifications/data/reminder_scheduler.dart';
 import '../features/plans/data/plans_store.dart';
 import '../features/appearance/data/app_icon_service.dart';
+import '../features/program/presentation/program_controller.dart';
 import '../features/sos/data/sos_prefs_controller.dart';
 import '../features/voice/data/voice_service.dart';
 import '../features/voice/presentation/voice_controller.dart';
@@ -86,6 +87,7 @@ class Session {
     required this.plans,
     required this.voice,
     required this.sosPrefs,
+    required this.program,
     required this.settings,
     required this.challenges,
     required this.plan,
@@ -112,6 +114,9 @@ class Session {
 
   /// Техника дыхания и свои советы в SOS.
   final SosPrefsController sosPrefs;
+
+  /// Отмеченные дни программы на 30 дней.
+  final ProgramController program;
   final SettingsController settings;
   final ChallengeController challenges;
   final PlanController plan;
@@ -131,6 +136,7 @@ class Session {
     final plans = PlansController(plansStore());
     final voice = VoiceController(services.voice);
     final sosPrefs = SosPrefsController();
+    final program = ProgramController();
     final settings = SettingsController(
       SettingsStore(),
       services.notifications,
@@ -149,6 +155,7 @@ class Session {
       plans.load(),
       voice.load(),
       sosPrefs.load(),
+      program.load(),
       settings.load(),
       plan.load(),
       account.load(),
@@ -194,6 +201,7 @@ class Session {
       plans: plans,
       voice: voice,
       sosPrefs: sosPrefs,
+      program: program,
       settings: settings,
       challenges: challenges,
       plan: plan,
@@ -230,6 +238,7 @@ class Session {
     await plans.clear();
     await voice.clear();
     await sosPrefs.clear();
+    await program.clear();
     await challenges.clear();
     await healthData.clear();
     await plan.clear();
@@ -248,6 +257,7 @@ class Session {
     plans.dispose();
     voice.dispose();
     sosPrefs.dispose();
+    program.dispose();
     settings.dispose();
     plan.dispose();
     account.dispose();
