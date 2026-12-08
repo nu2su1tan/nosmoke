@@ -2269,4 +2269,47 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get drShareText => 'Мой отчёт об отказе от курения из NoSmoke';
+
+  @override
+  String get pfAppearance => 'Темы и иконки приложения';
+
+  @override
+  String get apRow => 'Оформление';
+
+  @override
+  String get apTitle => 'Оформление';
+
+  @override
+  String get apTheme => 'Цветовая тема';
+
+  @override
+  String get apIcon => 'Иконка приложения';
+
+  @override
+  String get apPaper => 'Бумага';
+
+  @override
+  String get apStone => 'Камень';
+
+  @override
+  String get apSage => 'Шалфей';
+
+  @override
+  String get apSky => 'Небо';
+
+  @override
+  String get apIconClassic => 'Классика';
+
+  @override
+  String get apIconGraphite => 'Графит';
+
+  @override
+  String get apIconOcean => 'Океан';
+
+  @override
+  String get apIconViolet => 'Фиалка';
+
+  @override
+  String get apFooter =>
+      'Красная кнопка SOS и зелёные отметки успеха не меняются: они подсказывают, что важно.';
 }

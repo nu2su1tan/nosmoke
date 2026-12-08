@@ -2180,4 +2180,47 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get drShareText => 'NoSmoke-тан темекіні тастау туралы есебім';
+
+  @override
+  String get pfAppearance => 'Тақырыптар мен белгішелер';
+
+  @override
+  String get apRow => 'Безендіру';
+
+  @override
+  String get apTitle => 'Безендіру';
+
+  @override
+  String get apTheme => 'Түс тақырыбы';
+
+  @override
+  String get apIcon => 'Қолданба белгішесі';
+
+  @override
+  String get apPaper => 'Қағаз';
+
+  @override
+  String get apStone => 'Тас';
+
+  @override
+  String get apSage => 'Жалбыз';
+
+  @override
+  String get apSky => 'Аспан';
+
+  @override
+  String get apIconClassic => 'Классика';
+
+  @override
+  String get apIconGraphite => 'Графит';
+
+  @override
+  String get apIconOcean => 'Мұхит';
+
+  @override
+  String get apIconViolet => 'Шегіргүл';
+
+  @override
+  String get apFooter =>
+      'Қызыл SOS батырмасы мен жасыл белгілер өзгермейді: олар маңыздысын көрсетеді.';
 }

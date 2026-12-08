@@ -15,6 +15,7 @@ import '../../community/presentation/community_screen.dart';
 import '../../diary/presentation/craving_analytics_screen.dart';
 import '../../plans/presentation/plans_screen.dart';
 import '../../settings/presentation/personal_section.dart';
+import '../../appearance/presentation/appearance_controller.dart';
 import '../../diary/presentation/diary_screen.dart';
 import '../../health/presentation/health_screen.dart';
 import '../../profile/domain/profile.dart';
@@ -30,9 +31,13 @@ class HomeShell extends StatefulWidget {
     required this.session,
     required this.onReset,
     required this.onProfileChanged,
+    this.appearance,
   });
 
   final Session session;
+
+  /// Тема и иконка (живут дольше сессии).
+  final AppearanceController? appearance;
   final Future<void> Function() onReset;
   final Future<void> Function(Profile profile) onProfileChanged;
 
@@ -142,8 +147,13 @@ class _HomeShellState extends State<HomeShell> {
             plan: s.plan,
             analytics: s.services.analytics,
             personal: ListenableBuilder(
-              listenable: Listenable.merge([s.sosPrefs, s.plan]),
-              builder: (_, _) => PersonalSection(session: s),
+              listenable: Listenable.merge([
+                s.sosPrefs,
+                s.plan,
+                ?widget.appearance,
+              ]),
+              builder: (_, _) =>
+                  PersonalSection(session: s, appearance: widget.appearance),
             ),
           ),
         ],

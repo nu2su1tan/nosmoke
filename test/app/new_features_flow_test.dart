@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nosmoke/core/ui/app_colors.dart';
+import 'package:flutter/material.dart';
 import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
@@ -515,6 +517,38 @@ void main() {
       await _tap(tester, find.byKey(const Key('doctor-report-row')));
       expect(find.textContaining('Отчёт для врача в PDF'), findsWidgets);
       expect(env.sharer.files, isEmpty);
+      await _dispose(tester);
+    });
+  });
+
+  group('appearance: themes and icons', () {
+    testWidgets('pick a theme and an icon; the app recolors', (tester) async {
+      await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('appearance-row')));
+      await _tap(tester, find.byKey(const Key('palette-sky')));
+      final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
+      expect(
+        scaffold.backgroundColor ??
+            Theme.of(
+              tester.element(find.byType(Scaffold).first),
+            ).scaffoldBackgroundColor,
+        AppPalette.sky.colors(Brightness.light).bg,
+      );
+      await _tap(tester, find.byKey(const Key('icon-ocean')));
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('appearance_v1'), contains('"icon":"ocean"'));
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, only the classic look is free', (
+      tester,
+    ) async {
+      await _pump(tester, paywall: true);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('appearance-row')));
+      await _tap(tester, find.byKey(const Key('palette-sage')));
+      expect(find.textContaining('Темы и иконки приложения'), findsWidgets);
       await _dispose(tester);
     });
   });

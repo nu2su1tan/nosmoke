@@ -96,6 +96,39 @@ class AppColors extends ThemeExtension<AppColors> {
   }
 }
 
+/// Цветовая тема (NoSmoke+). Меняет только фон, подложки и линии: красный
+/// SOS и зелёный «успех» несут смысл и остаются прежними.
+enum AppPalette {
+  paper(
+    light: (Color(0xFFFBF8F4), Color(0xFFF1ECE4), Color(0xFFE6E0D7)),
+    dark: (Color(0xFF110F0E), Color(0xFF1F1C1A), Color(0xFF332F2B)),
+  ),
+  stone(
+    light: (Color(0xFFF7F7F8), Color(0xFFECEDEF), Color(0xFFDDDFE3)),
+    dark: (Color(0xFF0F1012), Color(0xFF1C1D20), Color(0xFF303237)),
+  ),
+  sage(
+    light: (Color(0xFFF6F8F3), Color(0xFFEAEFE5), Color(0xFFDAE2D3)),
+    dark: (Color(0xFF0E110E), Color(0xFF1B201B), Color(0xFF2E362E)),
+  ),
+  sky(
+    light: (Color(0xFFF5F7FB), Color(0xFFE8EDF5), Color(0xFFD8E0EC)),
+    dark: (Color(0xFF0D1015), Color(0xFF1A1F27), Color(0xFF2D3440)),
+  );
+
+  const AppPalette({required this.light, required this.dark});
+
+  /// Фон, подложка, линии.
+  final (Color, Color, Color) light;
+  final (Color, Color, Color) dark;
+
+  AppColors colors(Brightness b) {
+    final base = b == Brightness.dark ? AppColors.dark : AppColors.light;
+    final (bg, fill, hairline) = b == Brightness.dark ? dark : light;
+    return base.copyWith(bg: bg, fill: fill, hairline: hairline);
+  }
+}
+
 extension AppColorsContext on BuildContext {
   AppColors get colors =>
       Theme.of(this).extension<AppColors>() ?? AppColors.light;

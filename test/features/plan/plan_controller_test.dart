@@ -75,6 +75,7 @@ void main() {
       'voiceMessage',
       'sosCustom',
       'doctorReport',
+      'appearance',
       'weeklyReport',
       'widgets',
       'healthMetrics',

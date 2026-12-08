@@ -3896,6 +3896,90 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'My quit-smoking report from NoSmoke'**
   String get drShareText;
+
+  /// No description provided for @pfAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'App themes and icons'**
+  String get pfAppearance;
+
+  /// No description provided for @apRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get apRow;
+
+  /// No description provided for @apTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get apTitle;
+
+  /// No description provided for @apTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Color theme'**
+  String get apTheme;
+
+  /// No description provided for @apIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get apIcon;
+
+  /// No description provided for @apPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get apPaper;
+
+  /// No description provided for @apStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get apStone;
+
+  /// No description provided for @apSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get apSage;
+
+  /// No description provided for @apSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get apSky;
+
+  /// No description provided for @apIconClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get apIconClassic;
+
+  /// No description provided for @apIconGraphite.
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get apIconGraphite;
+
+  /// No description provided for @apIconOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get apIconOcean;
+
+  /// No description provided for @apIconViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get apIconViolet;
+
+  /// No description provided for @apFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'The red SOS button and green success marks stay the same: they show what matters.'**
+  String get apFooter;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

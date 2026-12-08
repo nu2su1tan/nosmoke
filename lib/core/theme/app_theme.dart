@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import '../ui/app_colors.dart';
 import '../ui/app_type.dart';
 
-ThemeData buildAppTheme(Brightness brightness) {
-  final c = brightness == Brightness.dark ? AppColors.dark : AppColors.light;
+ThemeData buildAppTheme(
+  Brightness brightness, [
+  AppPalette palette = AppPalette.paper,
+]) {
+  final c = palette.colors(brightness);
   final t = AppType(c);
   final base = ThemeData(brightness: brightness, useMaterial3: true);
 

@@ -84,6 +84,7 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             AppSection(
+              padding: const EdgeInsets.only(top: 12),
               header: tr.sosSetBreath,
               children: [
                 for (final b in BreathingTechnique.values)

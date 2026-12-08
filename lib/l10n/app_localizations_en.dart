@@ -2248,4 +2248,47 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get drShareText => 'My quit-smoking report from NoSmoke';
+
+  @override
+  String get pfAppearance => 'App themes and icons';
+
+  @override
+  String get apRow => 'Appearance';
+
+  @override
+  String get apTitle => 'Appearance';
+
+  @override
+  String get apTheme => 'Color theme';
+
+  @override
+  String get apIcon => 'App icon';
+
+  @override
+  String get apPaper => 'Paper';
+
+  @override
+  String get apStone => 'Stone';
+
+  @override
+  String get apSage => 'Sage';
+
+  @override
+  String get apSky => 'Sky';
+
+  @override
+  String get apIconClassic => 'Classic';
+
+  @override
+  String get apIconGraphite => 'Graphite';
+
+  @override
+  String get apIconOcean => 'Ocean';
+
+  @override
+  String get apIconViolet => 'Violet';
+
+  @override
+  String get apFooter =>
+      'The red SOS button and green success marks stay the same: they show what matters.';
 }

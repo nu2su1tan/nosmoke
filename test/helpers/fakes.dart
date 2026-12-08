@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:nosmoke/features/appearance/data/app_icon_service.dart';
 import 'package:nosmoke/features/voice/data/voice_service.dart';
 import 'package:nosmoke/app/session.dart';
 import 'package:nosmoke/features/health_data/data/health_source.dart';
@@ -108,6 +109,21 @@ class FakeSharer implements ShareService {
   Future<void> shareImage(Uint8List png, {String text = ''}) async {
     images.add(png.length);
     imageCaptions.add(text);
+  }
+}
+
+class FakeAppIconService implements AppIconService {
+  FakeAppIconService({this.supported = true});
+
+  @override
+  bool supported;
+  final List<AppIconChoice> changes = [];
+
+  @override
+  Future<bool> set(AppIconChoice icon) async {
+    if (!supported) return false;
+    changes.add(icon);
+    return true;
   }
 }
 
@@ -236,6 +252,7 @@ Services makeServices({
   FakeHealthSource? health,
   FakeWidgetService? widgets,
   FakeVoiceService? voice,
+  FakeAppIconService? appIcon,
   http.Client Function()? httpClient,
   bool paywall = false,
 }) => Services(
@@ -247,6 +264,7 @@ Services makeServices({
   health: health ?? FakeHealthSource(),
   widgets: widgets ?? FakeWidgetService(),
   voice: voice ?? FakeVoiceService(),
+  appIcon: appIcon ?? FakeAppIconService(),
   httpClient: httpClient ?? offlineClient,
   paywall: paywall,
 );

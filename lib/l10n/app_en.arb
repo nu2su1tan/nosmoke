@@ -1404,5 +1404,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pfAppearance": "App themes and icons",
+  "apRow": "Appearance",
+  "apTitle": "Appearance",
+  "apTheme": "Color theme",
+  "apIcon": "App icon",
+  "apPaper": "Paper",
+  "apStone": "Stone",
+  "apSage": "Sage",
+  "apSky": "Sky",
+  "apIconClassic": "Classic",
+  "apIconGraphite": "Graphite",
+  "apIconOcean": "Ocean",
+  "apIconViolet": "Violet",
+  "apFooter": "The red SOS button and green success marks stay the same: they show what matters."
 }

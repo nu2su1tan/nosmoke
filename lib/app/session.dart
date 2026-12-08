@@ -19,6 +19,7 @@ import '../features/home_widget/data/widget_service.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/notifications/data/reminder_scheduler.dart';
 import '../features/plans/data/plans_store.dart';
+import '../features/appearance/data/app_icon_service.dart';
 import '../features/sos/data/sos_prefs_controller.dart';
 import '../features/voice/data/voice_service.dart';
 import '../features/voice/presentation/voice_controller.dart';
@@ -49,6 +50,7 @@ class Services {
     HealthSource? health,
     WidgetService? widgets,
     VoiceService? voice,
+    this.appIcon = const PlatformAppIconService(),
     this.httpClient = http.Client.new,
     this.paywall = paywallEnabled,
   }) : purchases =
@@ -66,6 +68,7 @@ class Services {
   final HealthSource health;
   final WidgetService widgets;
   final VoiceService voice;
+  final AppIconService appIcon;
   final http.Client Function() httpClient;
 
   /// Включена ли подписка (в тестах включается явно).

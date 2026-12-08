@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/tr.dart';
 import '../core/ui/app_button.dart';
 import '../core/ui/app_type.dart';
+import '../features/appearance/presentation/appearance_controller.dart';
 import '../features/home/presentation/home_shell.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
@@ -27,6 +28,9 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   late final ProfileStore _store = widget.store ?? ProfileStore();
   late final Services _services =
       widget.services ?? Services(notifications: LocalNotificationService());
+  late final AppearanceController _appearance = AppearanceController(
+    _services.appIcon,
+  );
   Session? _session;
   bool _loading = true;
   bool _failed = false;
@@ -39,6 +43,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
 
   Future<void> _bootstrap() async {
     try {
+      await _appearance.load();
       final profile = await _store.load();
       final session = profile == null
           ? null
@@ -97,6 +102,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   Future<void> _reset() async {
     final old = _session;
     await old?.wipe();
+    await _appearance.reset();
     await _store.clear();
     if (!mounted) return;
     setState(() => _session = null);
@@ -112,17 +118,25 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   @override
   void dispose() {
     _session?.dispose();
+    _appearance.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final session = _session;
+    return ListenableBuilder(
+      listenable: _appearance,
+      builder: (context, _) => _app(session),
+    );
+  }
+
+  Widget _app(Session? session) {
     return MaterialApp(
       onGenerateTitle: (c) => AppL10n.of(c).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(Brightness.light),
-      darkTheme: buildAppTheme(Brightness.dark),
+      theme: buildAppTheme(Brightness.light, _appearance.palette),
+      darkTheme: buildAppTheme(Brightness.dark, _appearance.palette),
       themeMode: ThemeMode.system,
       // Язык берём с устройства; если его нет в списке, будет английский.
       supportedLocales: AppL10n.supportedLocales,
@@ -144,6 +158,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
             )
           : HomeShell(
               session: session,
+              appearance: _appearance,
               onReset: _reset,
               onProfileChanged: _changeProfile,
             ),
