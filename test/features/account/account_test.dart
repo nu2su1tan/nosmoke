@@ -60,6 +60,36 @@ void main() {
     expect(a.connected, isTrue);
   });
 
+  test('a stored local dev server is replaced by the build server', () async {
+    await AccountStore().save(
+      const RemoteAccount(
+        baseUrl: 'http://localhost:8080',
+        userId: 'u',
+        token: 't',
+        nick: 'n',
+      ),
+    );
+    final a = make(initialUrl: InProcessServer.baseUrl);
+    await a.load();
+    expect(a.account!.baseUrl, InProcessServer.baseUrl);
+    expect(server.db.users, hasLength(1));
+    expect((await AccountStore().load())!.baseUrl, InProcessServer.baseUrl);
+  });
+
+  test('a server the person chose is kept', () async {
+    const mine = RemoteAccount(
+      baseUrl: 'https://my.server.test',
+      userId: 'u',
+      token: 't',
+      nick: 'n',
+    );
+    await AccountStore().save(mine);
+    final a = make(initialUrl: InProcessServer.baseUrl);
+    await a.load();
+    expect(a.account!.baseUrl, mine.baseUrl);
+    expect(server.requests, isEmpty);
+  });
+
   test('deleteRemote erases the server data and the local account', () async {
     final a = make();
     await a.connect(InProcessServer.baseUrl);

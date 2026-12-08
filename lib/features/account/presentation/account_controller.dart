@@ -45,7 +45,28 @@ class AccountController extends ChangeNotifier {
   Future<void> load() async {
     _account = await _store.load();
     notifyListeners();
-    if (_account == null && initialUrl.isNotEmpty) await connect(initialUrl);
+    if (initialUrl.isEmpty) return;
+    final stored = _account;
+    // Учётку на локальном сервере разработки (localhost и т. п.) меняем на
+    // сервер из сборки: иначе коуч и лента ходят на адрес, которого нет.
+    final def = normalizeServerUrl(initialUrl);
+    if (stored != null &&
+        def != null &&
+        stored.baseUrl != def &&
+        _isLocal(stored.baseUrl) &&
+        !_isLocal(def)) {
+      if (await connect(initialUrl)) return;
+    }
+    if (_account == null) await connect(initialUrl);
+  }
+
+  static bool _isLocal(String url) {
+    final host = Uri.tryParse(url)?.host ?? '';
+    return host == 'localhost' ||
+        host == '127.0.0.1' ||
+        host == '10.0.2.2' ||
+        host == '::1' ||
+        host.endsWith('.local');
   }
 
   /// Подключается к серверу [url]. Если уже есть учётка на этом адресе, она
