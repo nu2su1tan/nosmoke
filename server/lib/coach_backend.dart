@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -92,65 +93,109 @@ class AnthropicCoachBackend implements CoachBackend {
   }
 }
 
+/// Модели Gemini по порядку: первая быстрая и стабильная, следующие — запас.
+/// На бесплатном тарифе отдельные модели бывают перегружены (503) или отвечают
+/// по минуте, поэтому сервер пробует их по очереди.
+const geminiModels = ['gemini-3.1-flash-lite', 'gemini-3.5-flash'];
+
 /// Бесплатный вариант: Gemini API (есть бесплатный лимит, ключ берётся в
 /// Google AI Studio).
 class GeminiCoachBackend implements CoachBackend {
   GeminiCoachBackend({
     required this.apiKey,
-    this.model = 'gemini-3.8-flash',
+    this.models = geminiModels,
+    this.attemptTimeout = const Duration(seconds: 8),
     http.Client? client,
-  }) : _client = client ?? http.Client();
+  }) : assert(models.isNotEmpty),
+       _client = client ?? http.Client();
 
   final String apiKey;
-  final String model;
+  final List<String> models;
+
+  /// Сколько ждать одну модель. Приложение ждёт ответа 20 секунд, поэтому
+  /// две попытки должны уложиться в это время.
+  final Duration attemptTimeout;
   final http.Client _client;
+
+  /// Ответы, после которых есть смысл попробовать другую модель.
+  static bool _retryable(int status) =>
+      status == 404 || status == 429 || status >= 500;
 
   @override
   Future<String> reply(
     List<Map<String, String>> messages,
     String context,
   ) async {
-    final res = await _client
-        .post(
-          Uri.parse(
-            'https://generativelanguage.googleapis.com/v1beta/models/'
-            '$model:generateContent',
-          ),
-          headers: {
-            'content-type': 'application/json',
-            'x-goog-api-key': apiKey,
-          },
-          body: jsonEncode({
-            'systemInstruction': {
-              'parts': [
-                {'text': '$coachSystemPrompt\n\nКОНТЕКСТ:\n$context'},
-              ],
+    late CoachUnavailable last;
+    for (final model in models) {
+      try {
+        return await _ask(model, messages, context);
+      } on CoachUnavailable catch (e) {
+        last = e;
+        if (!e.retryable) rethrow;
+      }
+    }
+    throw last;
+  }
+
+  Future<String> _ask(
+    String model,
+    List<Map<String, String>> messages,
+    String context,
+  ) async {
+    final http.Response res;
+    try {
+      res = await _client
+          .post(
+            Uri.parse(
+              'https://generativelanguage.googleapis.com/v1beta/models/'
+              '$model:generateContent',
+            ),
+            headers: {
+              'content-type': 'application/json',
+              'x-goog-api-key': apiKey,
             },
-            'contents': [
-              for (final m in messages)
-                {
-                  'role': m['role'] == 'assistant' ? 'model' : 'user',
-                  'parts': [
-                    {'text': m['content']},
-                  ],
-                },
-            ],
-            'generationConfig': {'maxOutputTokens': 1024},
-          }),
-        )
-        .timeout(const Duration(seconds: 45));
+            body: jsonEncode({
+              'systemInstruction': {
+                'parts': [
+                  {'text': '$coachSystemPrompt\n\nКОНТЕКСТ:\n$context'},
+                ],
+              },
+              'contents': [
+                for (final m in messages)
+                  {
+                    'role': m['role'] == 'assistant' ? 'model' : 'user',
+                    'parts': [
+                      {'text': m['content']},
+                    ],
+                  },
+              ],
+              'generationConfig': {'maxOutputTokens': 1024},
+            }),
+          )
+          .timeout(attemptTimeout);
+    } on TimeoutException {
+      throw CoachUnavailable('$model: timeout', retryable: true);
+    } on http.ClientException catch (e) {
+      throw CoachUnavailable('$model: network ${e.message}', retryable: true);
+    }
     if (res.statusCode != 200) {
-      throw CoachUnavailable('upstream_${res.statusCode}');
+      throw CoachUnavailable(
+        '$model: upstream_${res.statusCode}',
+        retryable: _retryable(res.statusCode),
+      );
     }
     final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     // Запрос или ответ остановил фильтр безопасности Gemini.
     final feedback = body['promptFeedback'] as Map?;
-    if (feedback?['blockReason'] != null) throw CoachUnavailable('blocked');
+    if (feedback?['blockReason'] != null) {
+      throw CoachUnavailable('$model: blocked');
+    }
     final candidates = body['candidates'] as List? ?? [];
     const blocked = {'SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'};
     if (candidates.isNotEmpty &&
         blocked.contains((candidates.first as Map)['finishReason'])) {
-      throw CoachUnavailable('blocked');
+      throw CoachUnavailable('$model: blocked');
     }
     final parts = candidates.isEmpty
         ? const []
@@ -160,15 +205,18 @@ class GeminiCoachBackend implements CoachBackend {
       for (final p in parts)
         if (p is Map && p['text'] is String) p['text'] as String,
     ].join('\n').trim();
-    if (text.isEmpty) throw CoachUnavailable('empty');
+    if (text.isEmpty) throw CoachUnavailable('$model: empty', retryable: true);
     return text;
   }
 }
 
 class CoachUnavailable implements Exception {
-  CoachUnavailable(this.reason);
+  CoachUnavailable(this.reason, {this.retryable = false});
 
   final String reason;
+
+  /// Можно ли попробовать другую модель.
+  final bool retryable;
 
   @override
   String toString() => 'CoachUnavailable($reason)';

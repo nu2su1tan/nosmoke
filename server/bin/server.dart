@@ -15,7 +15,7 @@ Future<void> main() async {
       : geminiKey != null && geminiKey.isNotEmpty
       ? GeminiCoachBackend(
           apiKey: geminiKey,
-          model: env['GEMINI_MODEL'] ?? 'gemini-3.8-flash',
+          models: _models(env['GEMINI_MODEL']) ?? geminiModels,
         )
       : null;
   final handler = buildHandler(Db.load(env['DATA_FILE']), coach: backend);
@@ -28,4 +28,13 @@ Future<void> main() async {
     'NoSmoke server: http://${server.address.host}:${server.port} '
     '(коуч: ${backend == null ? 'выключен, нет GEMINI_API_KEY/ANTHROPIC_API_KEY' : backend.runtimeType})',
   );
+}
+
+/// GEMINI_MODEL может перечислять модели через запятую.
+List<String>? _models(String? raw) {
+  final list = [
+    for (final m in (raw ?? '').split(','))
+      if (m.trim().isNotEmpty) m.trim(),
+  ];
+  return list.isEmpty ? null : list;
 }

@@ -11,8 +11,8 @@ GEMINI_API_KEY=... PORT=8080 DATA_FILE=data.json dart run bin/server.dart
 ```
 
 - **Коуч на Gemini (по умолчанию, бесплатно):** ключ бесплатно в
-  https://aistudio.google.com/apikey. Модель — `gemini-3.8-flash`, другую можно
-  задать через `GEMINI_MODEL` (например, `gemini-4-hydrogen`). На бесплатном
+  https://aistudio.google.com/apikey. Модели — `gemini-3.1-flash-lite`, при сбое
+  `gemini-3.5-flash`; свой список через запятую можно задать в `GEMINI_MODEL`. На бесплатном
   тарифе Google использует запросы для улучшения своих продуктов и может давать
   их читать людям; предлагать его в ЕЭЗ, Швейцарии и Великобритании нельзя
   (приложение прячет там коуча). Лимиты запросов — в AI Studio.

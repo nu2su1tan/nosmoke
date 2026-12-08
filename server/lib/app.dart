@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show stderr;
 import 'dart:math';
 
 import 'package:shelf/shelf.dart';
@@ -415,7 +416,9 @@ Handler buildHandler(
     if (context.length > 1500) context = context.substring(0, 1500);
     try {
       return _json({'reply': await backend.reply(messages, context)});
-    } on CoachUnavailable {
+    } on CoachUnavailable catch (e) {
+      // Только причина, без текста сообщений.
+      stderr.writeln('coach: ${e.reason}');
       throw _HttpError(503, 'coach_unavailable');
     }
   });

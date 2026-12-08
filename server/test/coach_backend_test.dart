@@ -139,6 +139,102 @@ void geminiTests() {
     }
   });
 
+  http.Response ok(String text) => http.Response.bytes(
+    utf8.encode(
+      jsonEncode({
+        'candidates': [
+          {
+            'content': {
+              'parts': [
+                {'text': text},
+              ],
+            },
+          },
+        ],
+      }),
+    ),
+    200,
+  );
+  const msgs = [
+    {'role': 'user', 'content': 'x'},
+  ];
+
+  test('Gemini falls back to the next model when one is overloaded', () async {
+    final asked = <String>[];
+    final b = GeminiCoachBackend(
+      apiKey: 'k',
+      models: const ['a', 'b', 'c'],
+      client: MockClient((r) async {
+        final model = r.url.pathSegments.last.split(':').first;
+        asked.add(model);
+        if (model == 'a') return http.Response('busy', 503);
+        if (model == 'b') return http.Response('limit', 429);
+        return ok('Держись.');
+      }),
+    );
+    expect(await b.reply(msgs, 'ctx'), 'Держись.');
+    expect(asked, ['a', 'b', 'c']);
+  });
+
+  test('Gemini falls back when a model hangs', () async {
+    final b = GeminiCoachBackend(
+      apiKey: 'k',
+      models: const ['slow', 'fast'],
+      attemptTimeout: const Duration(milliseconds: 50),
+      client: MockClient((r) async {
+        if (r.url.path.contains('slow')) {
+          await Future<void>.delayed(const Duration(seconds: 1));
+        }
+        return ok('Быстро.');
+      }),
+    );
+    expect(await b.reply(msgs, 'ctx'), 'Быстро.');
+  });
+
+  test('Gemini does not retry safety blocks or a bad key', () async {
+    for (final res in [
+      http.Response('denied', 403),
+      http.Response.bytes(
+        utf8.encode(
+          jsonEncode({
+            'promptFeedback': {'blockReason': 'SAFETY'},
+          }),
+        ),
+        200,
+      ),
+    ]) {
+      var calls = 0;
+      final b = GeminiCoachBackend(
+        apiKey: 'k',
+        models: const ['a', 'b'],
+        client: MockClient((_) async {
+          calls++;
+          return res;
+        }),
+      );
+      await expectLater(b.reply(msgs, 'ctx'), throwsA(isA<CoachUnavailable>()));
+      expect(calls, 1);
+    }
+  });
+
+  test('Gemini reports the last failure when every model fails', () async {
+    final b = GeminiCoachBackend(
+      apiKey: 'k',
+      models: const ['a', 'b'],
+      client: MockClient((_) async => http.Response('busy', 503)),
+    );
+    await expectLater(
+      b.reply(msgs, 'ctx'),
+      throwsA(
+        isA<CoachUnavailable>().having(
+          (e) => e.reason,
+          'reason',
+          'b: upstream_503',
+        ),
+      ),
+    );
+  });
+
   test('Gemini backend maps roles and parses reply', () async {
     late http.Request req;
     final b = GeminiCoachBackend(
