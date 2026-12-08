@@ -23,8 +23,9 @@
 
 - **Image:** Canonical Ubuntu 24.04.
 - **Shape:** Ampere → `VM.Standard.A1.Flex`, 1 OCPU и 6 GB памяти (с пометкой
-  Always Free eligible). Если пишет «Out of capacity», попробуйте позже или
-  выберите `VM.Standard.E2.1.Micro` — серверу хватит и его.
+  Always Free eligible). Если пишет «Out of capacity», смените зону в
+  **Placement** (AD-1, AD-2, AD-3), попробуйте позже или выберите
+  `VM.Standard.E2.1.Micro` — серверу хватит и его (скрипт сам добавит подкачку).
 - **Add SSH keys:** Generate a key pair → **Save private key** (файл `.key`).
 - **Create**. Через пару минут появится **Public IP address** — запишите его.
 

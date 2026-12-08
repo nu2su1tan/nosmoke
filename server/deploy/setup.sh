@@ -21,6 +21,15 @@ apt-get update -y
 apt-get install -y curl unzip gnupg debian-keyring debian-archive-keyring \
   apt-transport-https iptables-persistent
 
+# На VM.Standard.E2.1.Micro всего 1 ГБ памяти: без подкачки сборка падает.
+mem_kb="$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+if (( mem_kb < 2000000 )) && ! swapon --show | grep -q /swapfile; then
+  echo "== Подкачка 2 ГБ (мало памяти)"
+  [[ -f /swapfile ]] || { fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile; }
+  swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 echo "== Dart SDK"
 if [[ ! -x "$DART_DIR/bin/dart" ]]; then
   case "$(uname -m)" in
