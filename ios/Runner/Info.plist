@@ -17,6 +17,8 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSContactsUsageDescription</key>
+	<string>NoSmoke lets you pick the person to call during a craving from your contacts. Only the number you pick is saved, on your device.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>NoSmoke records a voice message to yourself that you can play during a craving. The recording stays on your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
