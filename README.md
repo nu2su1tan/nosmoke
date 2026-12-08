@@ -64,6 +64,19 @@ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
 В Xcode у App ID `kz.nosmoke.app` должна быть включена возможность HealthKit
 (entitlements уже в `ios/Runner/Runner.entitlements`) и In-App Purchase.
 
+Расширения iOS:
+
+- **Виджеты, Live Activity SOS, Пункт управления** — цель `NoSmokeWidget`
+  (`kz.nosmoke.app.NoSmokeWidget`). Приложение и виджет делят App Group
+  `group.kz.nosmoke.app`: при первом открытии проекта в Xcode войдите в
+  аккаунт разработчика, автоматическая подпись создаст группу и App ID сама.
+- **Siri и «Команды»** — «Хочу курить в NoSmoke» открывает SOS
+  (`ios/Shared/OpenSosIntent.swift`), настройки не нужны.
+- **Apple Watch** — цель `NoSmokeWatch` (`kz.nosmoke.app.watchkitapp`). Пока не
+  встроена в сборку iPhone, потому что без платформы watchOS Xcode не соберёт
+  проект. Установите её (Xcode → Settings → Components, около 4 ГБ) и выполните
+  `ruby ios/NoSmokeWatch/embed_watch.rb`.
+
 ```sh
 flutter build ipa --release --obfuscate --split-debug-info=build/symbols \
   --dart-define=FIREBASE=true --dart-define=PRIVACY_URL=https://nu2su1tan.github.io/nosmoke/privacy-policy

@@ -8,13 +8,16 @@
 
 /* Begin PBXBuildFile section */
 		0803D65188D5F0213EFCA38A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C1E297DD71ABF24731D198C9 /* GoogleService-Info.plist */; };
+		12A798AB6261E69AF86C5BCC /* NoSmokeWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4206D7BF0F912131F3383CD7 /* NoSmokeWatchApp.swift */; };
 		1430F29F06892B1074156E64 /* NoSmokeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64F5F30823834C52C232D3DF /* NoSmokeWidget.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		174233CFA911E813610CF67D /* SosControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB43A8145B38C06232C8D35 /* SosControl.swift */; };
 		2400898FEF3B9E2A4179A262 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C2D6727BC40912C9DAB690 /* NativeBridge.swift */; };
 		24AA9E423B21307FD969D6CD /* SosActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE96D9173D3B06B962C96DEF /* SosActivityAttributes.swift */; };
+		276E37A19AFAE02D191EED13 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B263FA6EB31365209895B0F3 /* Foundation.framework */; };
 		2DC58AB61723CBDE6224FEC3 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 086E3F1065D616470FEA516E /* Localizable.strings */; };
 		2E884216F90D31F1395D0D85 /* NoSmokeWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E00AE52F10FEFFBA415D6D9 /* NoSmokeWidgetBundle.swift */; };
+		2FB9CD8B2FB0BBA92ECB3919 /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA4482D9ECCD41515D8C66A3 /* BreathingView.swift */; };
 		30B55A7175D30853E5496151 /* NoSmokeShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3181CD5550CE2193D82614 /* NoSmokeShared.swift */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -24,6 +27,7 @@
 		619EBB60BEEB8F69B42AFED0 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D0622F72BB7E653FFAB60826 /* Localizable.strings */; };
 		6679558314CE9FBAE6046629 /* SosActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE96D9173D3B06B962C96DEF /* SosActivityAttributes.swift */; };
 		68E79A6433861CB4970C27E4 /* OpenSosIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AC3BEC8D81B06C7B3EC2E3B /* OpenSosIntent.swift */; };
+		6C949D24B51443AE6D9A7FFB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 516DDF562549ADCB5617652F /* ContentView.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
@@ -34,8 +38,11 @@
 		A1C0FFEE0000000000000002 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE0000000000000001 /* InfoPlist.strings */; };
 		ADDDC73B853A372B2C5BD340 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FB82D00C2630AC67A9681079 /* Pods_Runner.framework */; };
 		B47842973B30E6DA0830B09D /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0528AF3BB3FCCB335B84ACA2 /* AppShortcuts.strings */; };
+		B48B50E608987BC1EECA5F78 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FC7DF6A5A06F906D416F0707 /* Localizable.strings */; };
 		BF416480A1D681C84ED41A04 /* NoSmokeShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3181CD5550CE2193D82614 /* NoSmokeShared.swift */; };
+		CAB24C91EE0F69771F9B28C5 /* WatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B520354BF795B2F1F5406AB /* WatchStore.swift */; };
 		E9B389767E2F77EE468A5476 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2674F41A7A29B2E77C67A3F8 /* Pods_RunnerTests.framework */; };
+		EAEA9759DC739A1CFE95B6DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D3234BCC57F16C40C06E0991 /* Assets.xcassets */; };
 		EEA753868F0B6FAA76C469EF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 24CC8159BC50AB22626AB8B5 /* Foundation.framework */; };
 		F26AA0343BBAEC288A4B0ED6 /* SosLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96ECC9AC77C679F06160E186 /* SosLiveActivity.swift */; };
 		FEBF053FBD22AEB0188DB619 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 826FF33BA9BE2D7BFFB008D2 /* WatchBridge.swift */; };
@@ -90,13 +97,17 @@
 		1EDC7C85ECE23DF129F0E268 /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		24CC8159BC50AB22626AB8B5 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		2674F41A7A29B2E77C67A3F8 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B520354BF795B2F1F5406AB /* WatchStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchStore.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		3B7D53A686C4F8D800316ED8 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3E00AE52F10FEFFBA415D6D9 /* NoSmokeWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoSmokeWidgetBundle.swift; sourceTree = "<group>"; };
+		4206D7BF0F912131F3383CD7 /* NoSmokeWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoSmokeWatchApp.swift; sourceTree = "<group>"; };
 		4BB43A8145B38C06232C8D35 /* SosControl.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SosControl.swift; sourceTree = "<group>"; };
+		516DDF562549ADCB5617652F /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		542B2CAA6A2F7A3D49A4AADC /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+		62370A63FEFF5F8BA840E27A /* kk */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/Localizable.strings; sourceTree = "<group>"; };
 		64F5F30823834C52C232D3DF /* NoSmokeWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoSmokeWidget.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -106,6 +117,7 @@
 		7AC3BEC8D81B06C7B3EC2E3B /* OpenSosIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpenSosIntent.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
 		826FF33BA9BE2D7BFFB008D2 /* WatchBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
+		830CE912939987796788A533 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		849E2CDCDFCA059D39710BFC /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		86022C53262860154C40FEE7 /* NoSmokeShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoSmokeShortcuts.swift; sourceTree = "<group>"; };
 		95E53762828870A82A9B7AEE /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
@@ -117,15 +129,20 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9DAD984A1633FBC97E5D6259 /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9EEEDDB32C23ED2A7B1BE11A /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		9F3181CD5550CE2193D82614 /* NoSmokeShared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoSmokeShared.swift; sourceTree = "<group>"; };
 		A1C0FFEE0000000000000003 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1C0FFEE0000000000000004 /* kk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B178B27BABC921BA817391BA /* kk */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B263FA6EB31365209895B0F3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS7.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		BC63DBA673E4D2C7C8E1892E /* ru */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BE96D9173D3B06B962C96DEF /* SosActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SosActivityAttributes.swift; sourceTree = "<group>"; };
 		C1E297DD71ABF24731D198C9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Runner/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		CB685A5CAF6CBFC9ED91D078 /* NoSmokeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoSmokeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3234BCC57F16C40C06E0991 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DFBD6D06D03F0A9131ED54FE /* NoSmokeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NoSmokeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA4482D9ECCD41515D8C66A3 /* BreathingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BreathingView.swift; sourceTree = "<group>"; };
 		EC28FC6497311C2E7D8A8128 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F540F0551E59D9EECDF617F9 /* NoSmokeWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = NoSmokeWidget.entitlements; sourceTree = "<group>"; };
 		FB82D00C2630AC67A9681079 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -159,6 +176,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D81FA664047BBBA3694A445A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				276E37A19AFAE02D191EED13 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -168,6 +193,7 @@
 				FB82D00C2630AC67A9681079 /* Pods_Runner.framework */,
 				2674F41A7A29B2E77C67A3F8 /* Pods_RunnerTests.framework */,
 				90991832D30CF2A58365BEFB /* iOS */,
+				9ED38E0278D9D718645CE044 /* watchOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -205,6 +231,21 @@
 			path = RunnerTests;
 			sourceTree = "<group>";
 		};
+		40F335CEA4FE00824BD26C46 /* NoSmokeWatch */ = {
+			isa = PBXGroup;
+			children = (
+				4206D7BF0F912131F3383CD7 /* NoSmokeWatchApp.swift */,
+				2B520354BF795B2F1F5406AB /* WatchStore.swift */,
+				516DDF562549ADCB5617652F /* ContentView.swift */,
+				EA4482D9ECCD41515D8C66A3 /* BreathingView.swift */,
+				D3234BCC57F16C40C06E0991 /* Assets.xcassets */,
+				FC7DF6A5A06F906D416F0707 /* Localizable.strings */,
+				830CE912939987796788A533 /* Info.plist */,
+			);
+			name = NoSmokeWatch;
+			path = NoSmokeWatch;
+			sourceTree = "<group>";
+		};
 		90991832D30CF2A58365BEFB /* iOS */ = {
 			isa = PBXGroup;
 			children = (
@@ -237,6 +278,7 @@
 				C1E297DD71ABF24731D198C9 /* GoogleService-Info.plist */,
 				FB3B362405CF715772A9CA18 /* NoSmokeWidget */,
 				1005EA0A5E387C79E031FE4B /* Shared */,
+				40F335CEA4FE00824BD26C46 /* NoSmokeWatch */,
 			);
 			sourceTree = "<group>";
 		};
@@ -246,6 +288,7 @@
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 				DFBD6D06D03F0A9131ED54FE /* NoSmokeWidget.appex */,
+				CB685A5CAF6CBFC9ED91D078 /* NoSmokeWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -273,6 +316,14 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
+		9ED38E0278D9D718645CE044 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				B263FA6EB31365209895B0F3 /* Foundation.framework */,
+			);
+			name = watchOS;
+			sourceTree = "<group>";
+		};
 		FB3B362405CF715772A9CA18 /* NoSmokeWidget */ = {
 			isa = PBXGroup;
 			children = (
@@ -291,6 +342,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1FB678805C289DD84A3A7EC7 /* NoSmokeWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 553E21B0C6B487361C585122 /* Build configuration list for PBXNativeTarget "NoSmokeWatch" */;
+			buildPhases = (
+				FA7F2D24339EE987A3180FDC /* Sources */,
+				D81FA664047BBBA3694A445A /* Frameworks */,
+				B709A920EE4DDB5034FFAABC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NoSmokeWatch;
+			productName = NoSmokeWatch;
+			productReference = CB685A5CAF6CBFC9ED91D078 /* NoSmokeWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		331C8080294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */;
@@ -394,6 +462,7 @@
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				54A1BEA0C78DCBD0C2D833B2 /* NoSmokeWidget */,
+				1FB678805C289DD84A3A7EC7 /* NoSmokeWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -427,6 +496,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				2DC58AB61723CBDE6224FEC3 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B709A920EE4DDB5034FFAABC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EAEA9759DC739A1CFE95B6DB /* Assets.xcassets in Resources */,
+				B48B50E608987BC1EECA5F78 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -549,6 +627,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FA7F2D24339EE987A3180FDC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12A798AB6261E69AF86C5BCC /* NoSmokeWatchApp.swift in Sources */,
+				CAB24C91EE0F69771F9B28C5 /* WatchStore.swift in Sources */,
+				6C949D24B51443AE6D9A7FFB /* ContentView.swift in Sources */,
+				2FB9CD8B2FB0BBA92ECB3919 /* BreathingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -617,9 +706,43 @@
 			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
+		FC7DF6A5A06F906D416F0707 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9DAD984A1633FBC97E5D6259 /* ru */,
+				62370A63FEFF5F8BA840E27A /* kk */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		1E475A6DFEEB5BBD9CA89DF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SMGCAG53S3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NoSmokeWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.nosmoke.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		249021D3217E4FDB00AE95B9 /* Profile */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -745,6 +868,30 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Runner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Runner";
 			};
 			name = Profile;
+		};
+		38BF1616A69EF3D139E20F40 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SMGCAG53S3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NoSmokeWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.nosmoke.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
 		};
 		97C147031CF9000F007C117D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -932,6 +1079,31 @@
 			};
 			name = Debug;
 		};
+		C41AC70B018A367AC48FB1B0 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SMGCAG53S3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NoSmokeWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = kz.nosmoke.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Profile;
+		};
 		F5916BCB7909C29DE020A1C8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB31CF90195004384FC /* Generated.xcconfig */;
@@ -995,6 +1167,16 @@
 				331C8088294A63A400263BE5 /* Debug */,
 				331C8089294A63A400263BE5 /* Release */,
 				331C808A294A63A400263BE5 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		553E21B0C6B487361C585122 /* Build configuration list for PBXNativeTarget "NoSmokeWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E475A6DFEEB5BBD9CA89DF0 /* Release */,
+				38BF1616A69EF3D139E20F40 /* Debug */,
+				C41AC70B018A367AC48FB1B0 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
