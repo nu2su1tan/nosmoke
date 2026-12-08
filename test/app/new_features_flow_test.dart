@@ -559,6 +559,47 @@ void main() {
     });
   });
 
+  group('AI coach', () {
+    testWidgets('hidden without a server', (tester) async {
+      await _pump(tester);
+      expect(find.byKey(const Key('coach-row')), findsNothing);
+      await _dispose(tester);
+    });
+
+    testWidgets('asks for consent once, then the model answers', (
+      tester,
+    ) async {
+      final env = await _pump(tester, connected: true);
+      await _tap(tester, find.byKey(const Key('coach-row')));
+      await _tap(tester, find.text('Тянет курить прямо сейчас'));
+      expect(find.text('Отвечать с помощью ИИ?'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('coach-allow')));
+      expect(find.text('Ответ ИИ: дыши глубже.'), findsOneWidget);
+      expect(env.server.coach!.lastContext, contains('Smoke-free days: 3'));
+      expect(env.server.coach!.lastContext, contains('App language: ru'));
+      await _dispose(tester);
+    });
+
+    testWidgets('after 3 free answers the paywall opens', (tester) async {
+      final now = DateTime.now();
+      final day = DateTime(now.year, now.month, now.day).toIso8601String();
+      await _pump(
+        tester,
+        connected: true,
+        paywall: true,
+        prefs: {
+          'coach_consent_v1': true,
+          'coach_usage_v1': '{"day":"$day","n":3}',
+        },
+      );
+      await _tap(tester, find.byKey(const Key('coach-row')));
+      expect(find.textContaining('Бесплатно сегодня: 0'), findsOneWidget);
+      await _tap(tester, find.text('Сильный стресс'));
+      expect(find.textContaining('ИИ-коуч без ограничений'), findsWidgets);
+      await _dispose(tester);
+    });
+  });
+
   group('iOS: Siri, Live Activity, Apple Watch', () {
     testWidgets('"I want to smoke" from Siri opens SOS once', (tester) async {
       final env = await _pump(tester, pendingSos: true);

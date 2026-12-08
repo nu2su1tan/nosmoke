@@ -2563,4 +2563,79 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get laTitle => 'Тяга ослабнет через';
+
+  @override
+  String get pfCoach => 'ИИ-коуч без ограничений';
+
+  @override
+  String get coRow => 'ИИ-коуч';
+
+  @override
+  String get coRowSub => 'Ответит, когда тянет или трудно';
+
+  @override
+  String get coTitle => 'ИИ-коуч';
+
+  @override
+  String get coHello => 'Что сейчас происходит?';
+
+  @override
+  String get coHelloSub => 'Выбери подсказку или напиши своими словами.';
+
+  @override
+  String get coQuick1 => 'Тянет курить прямо сейчас';
+
+  @override
+  String get coQuick2 => 'Был срыв';
+
+  @override
+  String get coQuick3 => 'Сильный стресс';
+
+  @override
+  String get coQuick4 => 'Не могу уснуть';
+
+  @override
+  String get coPlaceholder => 'Напиши, что происходит';
+
+  @override
+  String get coSend => 'Отправить';
+
+  @override
+  String get coThinking => 'Коуч печатает…';
+
+  @override
+  String get coNote => 'Отвечает ИИ, это не врач.';
+
+  @override
+  String coLeft(int n) {
+    return 'Бесплатно сегодня: $n.';
+  }
+
+  @override
+  String get coConsentTitle => 'Отвечать с помощью ИИ?';
+
+  @override
+  String get coConsentBody =>
+      'Твои сообщения и краткая сводка (дни без сигарет, срывы, триггеры, причина; без имени и контактов) уйдут на сервер NoSmoke и в Anthropic, чтобы получить ответ.';
+
+  @override
+  String get coAllow => 'Разрешить';
+
+  @override
+  String get coNotNow => 'Не сейчас';
+
+  @override
+  String get coOffline =>
+      'Коуч работает через сервер NoSmoke. Подключи его в настройках.';
+
+  @override
+  String get coError =>
+      'Не получилось ответить. Попробуй ещё раз или открой SOS.';
+
+  @override
+  String get coSos => 'Открыть SOS';
+
+  @override
+  String get coCrisis =>
+      'Мне очень жаль, что тебе сейчас так тяжело. Это важнее, чем сигареты. Пожалуйста, поговори прямо сейчас с близким человеком или позвони в экстренную службу своей страны. Помощь есть.';
 }

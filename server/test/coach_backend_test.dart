@@ -49,6 +49,11 @@ void main() {
     expect(body['system'], contains('Без сигарет: 3 дня'));
     expect(body['system'], contains('Ты не врач'));
     expect(body['output_config'], {'effort': 'low'});
+    expect(body['fallbacks'], 'default');
+    expect(
+      captured.headers['anthropic-beta'],
+      'server-side-fallback-2026-07-01',
+    );
     // Параметры, которые новые модели отклоняют (400), отправлять нельзя.
     for (final k in ['temperature', 'top_p', 'top_k', 'budget_tokens']) {
       expect(body.containsKey(k), isFalse, reason: k);

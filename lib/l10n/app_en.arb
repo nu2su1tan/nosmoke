@@ -1515,5 +1515,35 @@
   "pg30B": "A month done, and it gets easier from here. Celebrate and keep going: the hardest part is behind you.",
   "pgOpenDay": "Open this day",
   "wgSos": "I want to smoke",
-  "laTitle": "Craving eases in"
+  "laTitle": "Craving eases in",
+  "pfCoach": "Unlimited AI coach",
+  "coRow": "AI coach",
+  "coRowSub": "Answers when a craving hits or things get hard",
+  "coTitle": "AI coach",
+  "coHello": "What's going on right now?",
+  "coHelloSub": "Pick a prompt or write in your own words.",
+  "coQuick1": "I want to smoke right now",
+  "coQuick2": "I slipped",
+  "coQuick3": "I'm very stressed",
+  "coQuick4": "I can't sleep",
+  "coPlaceholder": "Write what's happening",
+  "coSend": "Send",
+  "coThinking": "The coach is typing…",
+  "coNote": "Answers come from AI, not a doctor.",
+  "coLeft": "Free today: {n}.",
+  "coConsentTitle": "Answer with AI?",
+  "coConsentBody": "Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Anthropic to get a reply.",
+  "coAllow": "Allow",
+  "coNotNow": "Not now",
+  "coOffline": "The coach works through the NoSmoke server. Connect it in Settings.",
+  "coError": "Couldn't answer. Try again or open SOS.",
+  "coSos": "Open SOS",
+  "coCrisis": "I'm so sorry it's this hard right now. This matters more than cigarettes. Please talk to someone close to you right now or call your country's emergency number. Help is available.",
+  "@coLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

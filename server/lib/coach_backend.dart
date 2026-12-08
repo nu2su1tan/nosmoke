@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 const coachModel = 'claude-opus-5-5';
 
 const coachSystemPrompt = '''
-Ты — поддерживающий коуч в приложении, которое помогает бросить курить. Отвечай по-русски, тепло и кратко (до 120 слов), без нравоучений и без списков длиннее 3 пунктов.
+Ты — поддерживающий коуч в приложении, которое помогает бросить курить. Отвечай на языке, на котором пишет человек (русский, казахский или английский; если неясно — на языке приложения из КОНТЕКСТА), тепло и кратко (до 120 слов), без нравоучений и без списков длиннее 3 пунктов.
 
 Правила:
 - Ты не врач. Не назначай лекарства и дозировки. При вопросах о никотинзаместительной терапии, лекарствах или симптомах предложи обсудить это с врачом.
@@ -61,6 +61,9 @@ class AnthropicCoachBackend implements CoachBackend {
             'content-type': 'application/json',
             'x-api-key': apiKey,
             'anthropic-version': '2026-10-21',
+            // При отказе классификатора API само повторит запрос на
+            // подходящей модели, и человек всё равно получит ответ.
+            'anthropic-beta': 'server-side-fallback-2026-07-01',
           },
           body: jsonEncode({
             'model': coachModel,
@@ -68,6 +71,7 @@ class AnthropicCoachBackend implements CoachBackend {
             'system': '$coachSystemPrompt\n\nКОНТЕКСТ:\n$context',
             'messages': messages,
             'output_config': {'effort': 'low'},
+            'fallbacks': 'default',
           }),
         )
         .timeout(const Duration(seconds: 45));

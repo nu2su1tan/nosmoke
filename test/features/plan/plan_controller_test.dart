@@ -71,6 +71,7 @@ void main() {
     expect(PremiumFeature.values.map((f) => f.name).toSet(), {
       'cravingAnalytics',
       'copingPlans',
+      'coach',
       'savingsGoals',
       'voiceMessage',
       'sosCustom',

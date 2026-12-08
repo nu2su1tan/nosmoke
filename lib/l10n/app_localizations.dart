@@ -4418,6 +4418,144 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Craving eases in'**
   String get laTitle;
+
+  /// No description provided for @pfCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited AI coach'**
+  String get pfCoach;
+
+  /// No description provided for @coRow.
+  ///
+  /// In en, this message translates to:
+  /// **'AI coach'**
+  String get coRow;
+
+  /// No description provided for @coRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers when a craving hits or things get hard'**
+  String get coRowSub;
+
+  /// No description provided for @coTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI coach'**
+  String get coTitle;
+
+  /// No description provided for @coHello.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s going on right now?'**
+  String get coHello;
+
+  /// No description provided for @coHelloSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a prompt or write in your own words.'**
+  String get coHelloSub;
+
+  /// No description provided for @coQuick1.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to smoke right now'**
+  String get coQuick1;
+
+  /// No description provided for @coQuick2.
+  ///
+  /// In en, this message translates to:
+  /// **'I slipped'**
+  String get coQuick2;
+
+  /// No description provided for @coQuick3.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m very stressed'**
+  String get coQuick3;
+
+  /// No description provided for @coQuick4.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t sleep'**
+  String get coQuick4;
+
+  /// No description provided for @coPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what\'s happening'**
+  String get coPlaceholder;
+
+  /// No description provided for @coSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get coSend;
+
+  /// No description provided for @coThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach is typing…'**
+  String get coThinking;
+
+  /// No description provided for @coNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from AI, not a doctor.'**
+  String get coNote;
+
+  /// No description provided for @coLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Free today: {n}.'**
+  String coLeft(int n);
+
+  /// No description provided for @coConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer with AI?'**
+  String get coConsentTitle;
+
+  /// No description provided for @coConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Anthropic to get a reply.'**
+  String get coConsentBody;
+
+  /// No description provided for @coAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get coAllow;
+
+  /// No description provided for @coNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get coNotNow;
+
+  /// No description provided for @coOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The coach works through the NoSmoke server. Connect it in Settings.'**
+  String get coOffline;
+
+  /// No description provided for @coError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t answer. Try again or open SOS.'**
+  String get coError;
+
+  /// No description provided for @coSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open SOS'**
+  String get coSos;
+
+  /// No description provided for @coCrisis.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m so sorry it\'s this hard right now. This matters more than cigarettes. Please talk to someone close to you right now or call your country\'s emergency number. Help is available.'**
+  String get coCrisis;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

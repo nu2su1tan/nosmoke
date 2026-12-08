@@ -4,6 +4,10 @@ import '../core/services/phone_dialer.dart';
 import '../core/services/analytics_service.dart';
 import '../core/services/share_service.dart';
 import '../core/services/system_bridge.dart';
+import '../features/coach/data/coach_service.dart';
+import '../features/coach/domain/coach.dart';
+import '../features/coach/presentation/coach_controller.dart';
+import '../l10n/tr.dart';
 import '../features/account/data/account_store.dart';
 import '../features/account/presentation/account_controller.dart';
 import '../features/challenges/data/challenge_store.dart';
@@ -220,6 +224,21 @@ class Session {
   }
 
   /// Снимок прогресса «сейчас» с учётом записей «выкурил(а) по плану».
+  /// Новый разговор с ИИ-коучем. Без подписки — [freeCoachPerDay] ответа в день.
+  CoachController newCoachChat() => CoachController(
+    remote: () {
+      final api = account.api;
+      return api == null ? null : RemoteCoach(api);
+    },
+    context: () => coachContext(
+      profile,
+      progressNow(),
+      diary.insights,
+      lang: tr.localeName,
+    ),
+    unlimited: () => plan.can(PremiumFeature.coach),
+  );
+
   ProgressSnapshot progressNow([DateTime? now]) => computeProgress(
     profile,
     relapses.items,
@@ -243,6 +262,7 @@ class Session {
     await voice.clear();
     await sosPrefs.clear();
     await program.clear();
+    await CoachController.clearStored();
     await challenges.clear();
     await healthData.clear();
     await plan.clear();

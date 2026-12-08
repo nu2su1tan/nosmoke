@@ -2476,4 +2476,78 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get laTitle => 'Құштарлық басылады:';
+
+  @override
+  String get pfCoach => 'Шектеусіз ЖИ-коуч';
+
+  @override
+  String get coRow => 'ЖИ-коуч';
+
+  @override
+  String get coRowSub => 'Құштарлық не қиындық кезінде жауап береді';
+
+  @override
+  String get coTitle => 'ЖИ-коуч';
+
+  @override
+  String get coHello => 'Қазір не болып жатыр?';
+
+  @override
+  String get coHelloSub => 'Дайын сөзді таңда немесе өз сөзіңмен жаз.';
+
+  @override
+  String get coQuick1 => 'Дәл қазір шегім келеді';
+
+  @override
+  String get coQuick2 => 'Үзіліс болды';
+
+  @override
+  String get coQuick3 => 'Қатты стресс';
+
+  @override
+  String get coQuick4 => 'Ұйықтай алмаймын';
+
+  @override
+  String get coPlaceholder => 'Не болып жатқанын жаз';
+
+  @override
+  String get coSend => 'Жіберу';
+
+  @override
+  String get coThinking => 'Коуч жазып жатыр…';
+
+  @override
+  String get coNote => 'ЖИ жауап береді, бұл дәрігер емес.';
+
+  @override
+  String coLeft(int n) {
+    return 'Бүгін тегін: $n.';
+  }
+
+  @override
+  String get coConsentTitle => 'ЖИ арқылы жауап беру керек пе?';
+
+  @override
+  String get coConsentBody =>
+      'Хабарламаларың мен қысқа мәлімет (темекісіз күндер, үзілістер, триггерлер, себеп; атың мен байланыстарың жоқ) жауап алу үшін NoSmoke серверіне және Anthropic-ке жіберіледі.';
+
+  @override
+  String get coAllow => 'Рұқсат ету';
+
+  @override
+  String get coNotNow => 'Қазір емес';
+
+  @override
+  String get coOffline =>
+      'Коуч NoSmoke сервері арқылы жұмыс істейді. Оны баптауларда қос.';
+
+  @override
+  String get coError => 'Жауап бере алмадым. Қайта көр немесе SOS-ты аш.';
+
+  @override
+  String get coSos => 'SOS ашу';
+
+  @override
+  String get coCrisis =>
+      'Саған қазір осыншалық ауыр болғанына қатты өкінемін. Бұл темекіден маңыздырақ. Өтінемін, дәл қазір жақын адаммен сөйлес немесе еліңдегі шұғыл қызметке хабарлас. Көмек бар.';
 }

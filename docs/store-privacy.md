@@ -3,6 +3,8 @@
 Ответы для App Store Connect (App Privacy) и Google Play (Data safety).
 Исходят из того, что сборка идёт с `FIREBASE=true`, а `COMMUNITY` и `PAYWALL`
 выключены. Включите сообщество — анкеты нужно пересмотреть (на сервер уходят данные).
+С сообществом и ИИ-коучем на сервер и в Anthropic уходят сообщения коуча
+(User Content → Other User Content, не для рекламы и не для отслеживания).
 
 Перед отправкой сверьтесь с актуальными страницами Google:
 «Firebase — data disclosure for Apple's App Store» и «Google Play Data safety — Firebase».

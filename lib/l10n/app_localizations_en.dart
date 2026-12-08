@@ -2544,4 +2544,78 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get laTitle => 'Craving eases in';
+
+  @override
+  String get pfCoach => 'Unlimited AI coach';
+
+  @override
+  String get coRow => 'AI coach';
+
+  @override
+  String get coRowSub => 'Answers when a craving hits or things get hard';
+
+  @override
+  String get coTitle => 'AI coach';
+
+  @override
+  String get coHello => 'What\'s going on right now?';
+
+  @override
+  String get coHelloSub => 'Pick a prompt or write in your own words.';
+
+  @override
+  String get coQuick1 => 'I want to smoke right now';
+
+  @override
+  String get coQuick2 => 'I slipped';
+
+  @override
+  String get coQuick3 => 'I\'m very stressed';
+
+  @override
+  String get coQuick4 => 'I can\'t sleep';
+
+  @override
+  String get coPlaceholder => 'Write what\'s happening';
+
+  @override
+  String get coSend => 'Send';
+
+  @override
+  String get coThinking => 'The coach is typing…';
+
+  @override
+  String get coNote => 'Answers come from AI, not a doctor.';
+
+  @override
+  String coLeft(int n) {
+    return 'Free today: $n.';
+  }
+
+  @override
+  String get coConsentTitle => 'Answer with AI?';
+
+  @override
+  String get coConsentBody =>
+      'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Anthropic to get a reply.';
+
+  @override
+  String get coAllow => 'Allow';
+
+  @override
+  String get coNotNow => 'Not now';
+
+  @override
+  String get coOffline =>
+      'The coach works through the NoSmoke server. Connect it in Settings.';
+
+  @override
+  String get coError => 'Couldn\'t answer. Try again or open SOS.';
+
+  @override
+  String get coSos => 'Open SOS';
+
+  @override
+  String get coCrisis =>
+      'I\'m so sorry it\'s this hard right now. This matters more than cigarettes. Please talk to someone close to you right now or call your country\'s emergency number. Help is available.';
 }

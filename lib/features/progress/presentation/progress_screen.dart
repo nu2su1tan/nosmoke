@@ -15,6 +15,8 @@ import '../../../core/widgets/tick_builder.dart';
 import '../../diary/domain/diary_insights.dart';
 import '../../goals/presentation/goal_sheet.dart';
 import '../../goals/presentation/goals_screen.dart';
+import '../../../app/features.dart';
+import '../../coach/presentation/coach_screen.dart';
 import '../../program/presentation/program_widgets.dart';
 import '../../voice/presentation/voice_widgets.dart';
 import '../../health/domain/health_milestones.dart';
@@ -138,6 +140,19 @@ class ProgressScreen extends StatelessWidget {
                     AppSection(
                       header: tr.support,
                       children: [
+                        // Коуч отвечает через сервер NoSmoke.
+                        if (communityEnabled || s.account.connected)
+                          AppRow(
+                            key: const Key('coach-row'),
+                            title: tr.coRow,
+                            subtitle: tr.coRowSub,
+                            leading: const Icon(
+                              CupertinoIcons.chat_bubble_2,
+                              size: 22,
+                            ),
+                            trailing: const _Chevron(),
+                            onTap: () => openCoach(context, s),
+                          ),
                         if (snap.started)
                           AppRow(
                             title: tr.progWeeklyTitle,

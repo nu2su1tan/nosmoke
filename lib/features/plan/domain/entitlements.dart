@@ -11,6 +11,7 @@ const paywallEnabled = bool.fromEnvironment('PAYWALL');
 enum PremiumFeature {
   cravingAnalytics,
   copingPlans,
+  coach,
   savingsGoals,
   voiceMessage,
   sosCustom,
@@ -24,6 +25,7 @@ enum PremiumFeature {
   String get title => switch (this) {
     PremiumFeature.cravingAnalytics => tr.pfCraving,
     PremiumFeature.copingPlans => tr.pfPlans,
+    PremiumFeature.coach => tr.pfCoach,
     PremiumFeature.savingsGoals => tr.pfGoals,
     PremiumFeature.voiceMessage => tr.pfVoice,
     PremiumFeature.sosCustom => tr.pfSos,
