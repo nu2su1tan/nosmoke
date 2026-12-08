@@ -17,10 +17,10 @@ void main() {
     expect(w.last.isToday, isTrue);
   });
 
-  test('letters follow the weekdays (П В С Ч П С В)', () {
+  test('short names follow the weekdays (Пн Вт Ср Чт Пт Сб Вс)', () {
     final w = computeWeek(makeProfile(quitDate: DateTime(2026, 1, 1)), [], now);
     // 3 ноября — вторник … 9 ноября — понедельник
-    expect(w.map((d) => d.letter).join(), 'ВСЧПСВП');
+    expect(w.map((d) => d.letter).join(' '), 'Вт Ср Чт Пт Сб Вс Пн');
   });
 
   test('days before the start are not started', () {

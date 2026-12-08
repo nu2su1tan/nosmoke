@@ -164,7 +164,7 @@ void main() {
       await _settle(tester);
 
       // все шаги онбординга
-      for (var i = 1; i <= 5; i++) {
+      for (var i = 1; i <= 6; i++) {
         final btn = find.byType(AppButton);
         // валюту выбираем, если кнопка заблокирована
         if (tester.widget<AppButton>(btn).onPressed == null) {

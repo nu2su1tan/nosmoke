@@ -4,12 +4,13 @@ import '../../../app/features.dart';
 import '../../../app/session.dart';
 import '../../../core/ui/app_segmented.dart';
 import '../../../core/ui/large_title_page.dart';
-import '../../challenges/presentation/challenges_screen.dart';
+import '../../achievements/presentation/rewards_view.dart';
 import 'feed_tab.dart';
 import 'support_tab.dart';
 import '../../../l10n/tr.dart';
 
-/// Три раздела: челленджи, лента сообщества и поддержка близких.
+/// Без сервера — вкладка «Награды» (достижения и челленджи). С сервером —
+/// «Сообщество» из трёх разделов: награды, лента и поддержка близких.
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key, required this.session});
 
@@ -41,7 +42,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
           ),
         SliverToBoxAdapter(
           child: switch (communityEnabled ? _tab : 0) {
-            0 => ChallengesList(controller: s.challenges),
+            0 => RewardsView(session: s),
             1 => FeedTab(session: s),
             _ => SupportTab(session: s),
           },

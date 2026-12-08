@@ -132,7 +132,7 @@ abstract class AppL10n {
   /// No description provided for @tabChallenges.
   ///
   /// In en, this message translates to:
-  /// **'Challenges'**
+  /// **'Rewards'**
   String get tabChallenges;
 
   /// No description provided for @tabSettings.
@@ -180,7 +180,7 @@ abstract class AppL10n {
   /// No description provided for @onbReady.
   ///
   /// In en, this message translates to:
-  /// **'I\'m ready'**
+  /// **'Let\'s go'**
   String get onbReady;
 
   /// No description provided for @onbSkip.
@@ -246,13 +246,13 @@ abstract class AppL10n {
   /// No description provided for @onbTriggersTitle.
   ///
   /// In en, this message translates to:
-  /// **'When is the craving strongest?'**
+  /// **'When are cravings strongest?'**
   String get onbTriggersTitle;
 
   /// No description provided for @onbTriggersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pick everything that applies. You can skip this and add it later.'**
+  /// **'We\'ll send support before these moments. Pick everything that fits.'**
   String get onbTriggersSubtitle;
 
   /// No description provided for @onbMotivationTitle.
@@ -264,7 +264,7 @@ abstract class AppL10n {
   /// No description provided for @onbMotivationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll show this to you in a hard moment.'**
+  /// **'We\'ll show this when it gets hard. Your own words work best.'**
   String get onbMotivationSubtitle;
 
   /// No description provided for @onbOwnWords.
@@ -342,7 +342,7 @@ abstract class AppL10n {
   /// No description provided for @onbSumByWeek.
   ///
   /// In en, this message translates to:
-  /// **'By week'**
+  /// **'Daily limit by week'**
   String get onbSumByWeek;
 
   /// No description provided for @onbSumMonth.
@@ -732,7 +732,7 @@ abstract class AppL10n {
   /// No description provided for @progSmokedOne.
   ///
   /// In en, this message translates to:
-  /// **'I smoked one more'**
+  /// **'Log a cigarette'**
   String get progSmokedOne;
 
   /// No description provided for @goalHeader.
@@ -978,13 +978,13 @@ abstract class AppL10n {
   /// No description provided for @sosWhatTriggered.
   ///
   /// In en, this message translates to:
-  /// **'WHAT TRIGGERED IT?'**
+  /// **'What triggered it?'**
   String get sosWhatTriggered;
 
   /// No description provided for @sosWhatHelped.
   ///
   /// In en, this message translates to:
-  /// **'WHAT HELPED?'**
+  /// **'What helped?'**
   String get sosWhatHelped;
 
   /// No description provided for @sosCallFriend.
@@ -1002,7 +1002,7 @@ abstract class AppL10n {
   /// No description provided for @sosOvercame.
   ///
   /// In en, this message translates to:
-  /// **'I made it'**
+  /// **'The craving passed'**
   String get sosOvercame;
 
   /// No description provided for @sosSmokedAnyway.
@@ -1440,7 +1440,7 @@ abstract class AppL10n {
   /// No description provided for @diaryIntensity.
   ///
   /// In en, this message translates to:
-  /// **'CRAVING STRENGTH'**
+  /// **'Craving strength'**
   String get diaryIntensity;
 
   /// No description provided for @diaryNote.
@@ -1812,7 +1812,7 @@ abstract class AppL10n {
   /// No description provided for @achProgDays.
   ///
   /// In en, this message translates to:
-  /// **'{cur} of {val} days'**
+  /// **'Best streak: {cur} of {val} days'**
   String achProgDays(int cur, int val);
 
   /// No description provided for @achProgCigs.
@@ -1878,7 +1878,7 @@ abstract class AppL10n {
   /// No description provided for @weekLetters.
   ///
   /// In en, this message translates to:
-  /// **'MTWTFSS'**
+  /// **'Mo,Tu,We,Th,Fr,Sa,Su'**
   String get weekLetters;
 
   /// No description provided for @wrAdviceRelapse.
@@ -1962,7 +1962,7 @@ abstract class AppL10n {
   /// No description provided for @wrCleanDays.
   ///
   /// In en, this message translates to:
-  /// **'DAYS WITHOUT SLIPS'**
+  /// **'Days without slips'**
   String get wrCleanDays;
 
   /// No description provided for @wrAvoided.
@@ -2604,7 +2604,7 @@ abstract class AppL10n {
   /// No description provided for @cmTabChallenges.
   ///
   /// In en, this message translates to:
-  /// **'Challenges'**
+  /// **'Rewards'**
   String get cmTabChallenges;
 
   /// No description provided for @cmTabFeed.
@@ -2996,6 +2996,192 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Currency'**
   String get curChoose;
+
+  /// No description provided for @spanDHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{d}d {h}h {m}m'**
+  String spanDHM(int d, int h, String m);
+
+  /// No description provided for @spanHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m'**
+  String spanHM(int h, String m);
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @progStreakNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak: {span}'**
+  String progStreakNow(String span);
+
+  /// No description provided for @progBest.
+  ///
+  /// In en, this message translates to:
+  /// **' · best streak: {n} {unit}'**
+  String progBest(int n, String unit);
+
+  /// No description provided for @onbPriceNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the pack price and currency to continue'**
+  String get onbPriceNeeded;
+
+  /// No description provided for @sosPassesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving will ease in {time}'**
+  String sosPassesIn(String time);
+
+  /// No description provided for @sosLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The craving has passed'**
+  String get sosLogTitle;
+
+  /// No description provided for @sosLogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note what triggered it and what helped. This is how the app finds your patterns.'**
+  String get sosLogBody;
+
+  /// No description provided for @setCigsPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes a day'**
+  String get setCigsPerDay;
+
+  /// No description provided for @setPackPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack price'**
+  String get setPackPrice;
+
+  /// No description provided for @setCigsPerPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarettes per pack'**
+  String get setCigsPerPack;
+
+  /// No description provided for @setPlanFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes recalculate savings and health milestones.'**
+  String get setPlanFooter;
+
+  /// No description provided for @healthReachedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached {date}'**
+  String healthReachedOn(String date);
+
+  /// No description provided for @onbProp1.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the moment a craving hits: SOS and breathing'**
+  String get onbProp1;
+
+  /// No description provided for @onbProp2.
+  ///
+  /// In en, this message translates to:
+  /// **'How much money and health you get back'**
+  String get onbProp2;
+
+  /// No description provided for @onbProp3.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone'**
+  String get onbProp3;
+
+  /// No description provided for @onbOwnWordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: I want to run in the morning without gasping'**
+  String get onbOwnWordsHint;
+
+  /// No description provided for @onbCostNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Right now cigarettes cost you'**
+  String get onbCostNow;
+
+  /// No description provided for @onbPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String onbPerMonth(String amount);
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @onbOtherDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get onbOtherDate;
+
+  /// No description provided for @onbSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit by week: {schedule}'**
+  String onbSchedule(String schedule);
+
+  /// No description provided for @onbYearSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll save in a year'**
+  String get onbYearSaved;
+
+  /// No description provided for @onbFirstWin.
+  ///
+  /// In en, this message translates to:
+  /// **'First win in {time}'**
+  String onbFirstWin(String time);
+
+  /// No description provided for @onbStartWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When do we start?'**
+  String get onbStartWhen;
+
+  /// No description provided for @yearsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{year} other{years}}'**
+  String yearsUnit(int n);
+
+  /// No description provided for @stepLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get stepLess;
+
+  /// No description provided for @stepMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get stepMore;
+
+  /// No description provided for @wrCardCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'My smoke-free week. #NoSmoke'**
+  String get wrCardCaption;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

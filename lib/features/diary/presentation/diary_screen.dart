@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_chip.dart';
@@ -25,59 +24,73 @@ class DiaryScreen extends StatelessWidget {
     final c = context.colors;
     return LargeTitlePage(
       title: tr.diaryTitle,
-      trailing: Tooltip(
-        message: tr.diaryAdd,
-        child: CupertinoButton(
-          padding: EdgeInsets.zero,
-          minimumSize: Size.zero,
-          onPressed: () => _add(context),
-          child: Icon(CupertinoIcons.plus_circle_fill, size: 28, color: c.ink),
-        ),
-      ),
       slivers: [
         SliverToBoxAdapter(
           child: ListenableBuilder(
             listenable: diary,
             builder: (context, _) {
               final entries = diary.entries;
-              if (entries.isEmpty) return const _Empty();
+              final addButton = Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: AppButton(
+                  key: const Key('diary-add'),
+                  label: tr.diaryAdd,
+                  icon: CupertinoIcons.plus,
+                  style: AppButtonStyle.outlined,
+                  onPressed: () => _add(context),
+                ),
+              );
+              if (entries.isEmpty) {
+                return Column(children: [const _Empty(), addButton]);
+              }
+              // Записи по дням: «Сегодня», «Вчера», дальше даты.
+              final now = DateTime.now();
+              final days = <DateTime, List<CravingEntry>>{};
+              for (final e in entries) {
+                (days[dateOnly(e.at)] ??= []).add(e);
+              }
               return Column(
                 children: [
+                  addButton,
                   _Insights(diary: diary),
-                  AppSection(
-                    header: tr.diaryEntries(entries.length),
-                    children: [
-                      for (final e in entries)
-                        Dismissible(
-                          key: ValueKey(e.id),
-                          direction: DismissDirection.endToStart,
-                          background: Container(
-                            color: c.accent,
-                            alignment: Alignment.centerRight,
-                            padding: const EdgeInsets.only(right: 16),
-                            child: Icon(
-                              CupertinoIcons.trash,
-                              color: c.onAccent,
-                            ),
-                          ),
-                          onDismissed: (_) => diary.remove(e.id),
-                          child: ColoredBox(
-                            color: c.bg,
-                            child: AppRow(
-                              leading: StatusDot(
-                                color: e.overcame ? c.positive : c.accent,
+                  for (final day in days.entries)
+                    AppSection(
+                      header: formatDayHeader(day.key, now),
+                      children: [
+                        for (final e in day.value)
+                          Dismissible(
+                            key: ValueKey(e.id),
+                            direction: DismissDirection.endToStart,
+                            background: Container(
+                              color: c.accent,
+                              alignment: Alignment.centerRight,
+                              padding: const EdgeInsets.only(right: 16),
+                              child: Icon(
+                                CupertinoIcons.trash,
+                                color: c.onAccent,
                               ),
-                              title: e.trigger?.label ?? tr.diaryNoTrigger,
-                              subtitle:
-                                  '${formatDate(e.at)} ${two(e.at.hour)}:${two(e.at.minute)}'
-                                  '${tr.diaryStrength(e.intensity)}'
-                                  '${e.helped.isEmpty ? '' : tr.diaryHelped(copingLabel(e.helped).toLowerCase())}'
-                                  '${e.note.isEmpty ? '' : '\n${e.note}'}',
+                            ),
+                            onDismissed: (_) => diary.remove(e.id),
+                            child: ColoredBox(
+                              color: c.bg,
+                              child: AppRow(
+                                // Без красного: запись в дневнике — не провал.
+                                leading: StatusDot(
+                                  color: e.overcame
+                                      ? c.positive
+                                      : c.inkTertiary,
+                                ),
+                                title: e.trigger?.label ?? tr.diaryNoTrigger,
+                                subtitle:
+                                    '${two(e.at.hour)}:${two(e.at.minute)}'
+                                    '${tr.diaryStrength(e.intensity)}'
+                                    '${e.helped.isEmpty ? '' : tr.diaryHelped(copingLabel(e.helped).toLowerCase())}'
+                                    '${e.note.isEmpty ? '' : '\n${e.note}'}',
+                              ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               );
             },
@@ -103,7 +116,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.type;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 48, 20, 0),
+      padding: const EdgeInsets.fromLTRB(20, 32, 20, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -137,7 +150,7 @@ class _Insights extends StatelessWidget {
       text = parts.join('\n');
     }
     return AppSection(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
       header: tr.diaryPatterns,
       children: [
         Padding(

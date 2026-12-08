@@ -11,7 +11,7 @@ import '../helpers/fakes.dart';
 
 /// Высокий экран, чтобы все элементы помещались без прокрутки.
 /// Вкладка с челленджами: без сообщества она называется «Челленджи».
-final _challengesTab = communityEnabled ? 'Сообщество' : 'Челленджи';
+final _challengesTab = communityEnabled ? 'Сообщество' : 'Награды';
 
 void _tallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(900, 2600);
@@ -92,7 +92,7 @@ void main() {
     await tester.pumpWidget(NoSmokeApp(services: makeServices()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ты уже сделал первый шаг'), findsOneWidget);
+    expect(find.text('Первый шаг уже сделан'), findsOneWidget);
     await tester.tap(find.byType(AppButton)); // начать
     await tester.pumpAndSettle();
     await tester.tap(find.byType(AppButton)); // сигареты
@@ -101,15 +101,19 @@ void main() {
     // Шаг «цена»: без валюты дальше нельзя.
     expect(find.text('Сколько стоит пачка?'), findsOneWidget);
     expect(tester.widget<AppButton>(find.byType(AppButton)).onPressed, isNull);
+    // Неактивная кнопка объясняет, чего не хватает.
+    expect(find.byKey(const Key('continue-hint')), findsOneWidget);
     await pickCurrency(tester, code: 'RUB');
     expect(
       tester.widget<AppButton>(find.byType(AppButton)).onPressed,
       isNotNull,
     );
+    expect(find.byKey(const Key('continue-hint')), findsNothing);
     await tester.tap(find.byType(AppButton));
     await tester.pumpAndSettle();
 
-    for (var i = 0; i < 2; i++) {
+    // почему, когда тянет, способ
+    for (var i = 0; i < 3; i++) {
       await tester.tap(find.byType(AppButton));
       await tester.pumpAndSettle();
     }
@@ -173,12 +177,19 @@ void main() {
 
     await tester.pump(const Duration(seconds: 3));
     final timer = tester.widget<Text>(find.byKey(const Key('sos-timer')));
-    expect(timer.data, anyOf('04:57', '04:56'));
+    expect(timer.data, anyOf(contains('04:57'), contains('04:56')));
+    // Кнопки итога видны сразу, без прокрутки.
+    expect(find.text('Тяга прошла').hitTestable(), findsOneWidget);
+    expect(find.text('Не удалось удержаться').hitTestable(), findsOneWidget);
 
+    // Опрос о триггере — уже после тяги, а не во время неё.
+    expect(find.widgetWithText(AppChip, 'Кофе'), findsNothing);
+    await tester.tap(find.text('Тяга прошла'));
+    await _settle(tester);
+    expect(find.text('Тяга позади'), findsOneWidget);
     await tester.tap(find.widgetWithText(AppChip, 'Кофе'));
     await tester.pump();
-    await tester.ensureVisible(find.text('Справился(ась)'));
-    await tester.tap(find.text('Справился(ась)'));
+    await tester.tap(find.text('Сохранить'));
     await _settle(tester);
     expect(find.text('Молодец! Ещё одна тяга позади.'), findsOneWidget);
 
@@ -191,8 +202,7 @@ void main() {
     await _pumpHome(tester);
     await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
-    await tester.ensureVisible(find.text('Всё же закурил(а)'));
-    await tester.tap(find.text('Всё же закурил(а)'));
+    await tester.tap(find.text('Не удалось удержаться'));
     await _settle(tester);
     expect(find.text('Бывает. Это не конец'), findsOneWidget);
     await _dispose(tester);
@@ -202,7 +212,7 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    await tester.tap(find.text('Я сорвался(ась)'));
+    await tester.tap(find.text('Случился срыв'));
     await _settle(tester);
     expect(find.text('Бывает. Это не конец'), findsOneWidget);
 
@@ -211,7 +221,10 @@ void main() {
 
     expect(find.textContaining('Это часть пути'), findsOneWidget);
     expect(find.textContaining('День программы: 4'), findsOneWidget);
-    expect(find.textContaining('срывов: 1'), findsOneWidget);
+    // Срыв сегодня не отнимает прошедшие дни без сигарет.
+    final hero = tester.widget<Text>(find.byKey(const Key('smoked-count')));
+    expect(hero.data, '3');
+    expect(find.textContaining('Текущая серия: 0 ч'), findsOneWidget);
     await _dispose(tester);
   });
 
@@ -220,7 +233,7 @@ void main() {
     await _openTab(tester, 'Дневник');
     expect(find.textContaining('Записей пока нет'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Добавить запись'));
+    await tester.tap(find.byKey(const Key('diary-add')));
     await _settle(tester);
     await tester.tap(find.widgetWithText(AppChip, 'Стресс'));
     await tester.pump();
@@ -232,14 +245,18 @@ void main() {
     await _dispose(tester);
   });
 
-  testWidgets('health: timeline and achievements', (tester) async {
+  testWidgets('health timeline, achievements on the rewards tab', (
+    tester,
+  ) async {
     await _pumpHome(tester);
     await _openTab(tester, 'Здоровье');
     expect(find.text('20 минут'), findsOneWidget);
     expect(find.text('24 часа'), findsOneWidget);
+    expect(find.text('Достижения'), findsNothing);
+    expect(find.byKey(const Key('milestone-done')), findsWidgets);
+    expect(find.textContaining('Пройдено'), findsWidgets);
 
-    await tester.tap(find.text('Достижения'));
-    await _settle(tester);
+    await _openTab(tester, _challengesTab);
     expect(
       find.byKey(const Key('achievement-streak_3-unlocked')),
       findsOneWidget,
@@ -297,6 +314,26 @@ void main() {
     await _dispose(tester);
   });
 
+  testWidgets('settings: plan is editable without starting over', (
+    tester,
+  ) async {
+    await _pumpHome(tester);
+    await _openTab(tester, 'Настройки');
+    await tester.tap(find.text('Цена пачки'));
+    await _settle(tester);
+    await tester.enterText(find.byKey(const Key('price-field')), '3000');
+    await tester.pump();
+    await tester.tap(find.text('Сохранить'));
+    await _settle(tester);
+    await _settle(tester);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('profile_v1'), contains('"packPrice":3000.0'));
+    expect(prefs.getString('profile_v1'), contains('"motivationText":"дочь"'));
+    expect(find.textContaining('3\u00A0000'), findsOneWidget);
+    await _dispose(tester);
+  });
+
   testWidgets('settings: reset wipes data and returns to onboarding', (
     tester,
   ) async {
@@ -308,7 +345,7 @@ void main() {
     await tester.tap(find.text('Удалить'));
     await _settle(tester);
 
-    expect(find.text('Ты уже сделал первый шаг'), findsOneWidget);
+    expect(find.text('Первый шаг уже сделан'), findsOneWidget);
     expect(fake.cancelAllCalls, greaterThanOrEqualTo(1));
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('profile_v1'), isNull);
@@ -415,16 +452,18 @@ void main() {
   testWidgets('community: join a challenge, then leave', (tester) async {
     await _pumpHome(tester);
     await _openTab(tester, _challengesTab);
-    expect(find.text('Неделя без срывов'), findsOneWidget);
+    // Серии без срывов — это достижения, челленджами они не дублируются.
+    expect(find.text('Неделя без срывов'), findsNothing);
+    await tester.ensureVisible(find.text('10 побед над тягой'));
 
     await tester.tap(find.text('Принять вызов').first);
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('из 7 дн.'), findsOneWidget);
+    expect(find.textContaining('из 10 раз'), findsOneWidget);
     expect(find.text('Выйти'), findsOneWidget);
 
     await tester.tap(find.text('Выйти'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('из 7 дн.'), findsNothing);
+    expect(find.textContaining('из 10 раз'), findsNothing);
     await _dispose(tester);
   });
 
@@ -433,17 +472,18 @@ void main() {
   ) async {
     await _pumpHome(tester);
     await _openTab(tester, _challengesTab);
-    // «10 побед над тягой» — четвёртая карточка.
+    // «10 побед над тягой» — первый челлендж.
     await tester.ensureVisible(find.text('10 побед над тягой'));
-    await tester.tap(find.text('Принять вызов').at(3));
+    await tester.tap(find.text('Принять вызов').first);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('0 из 10 раз'), findsOneWidget);
 
     await _openTab(tester, 'Главная');
     await tester.tap(find.text('Хочу курить — помогите'));
     await _settle(tester);
-    await tester.ensureVisible(find.text('Справился(ась)'));
-    await tester.tap(find.text('Справился(ась)'));
+    await tester.tap(find.text('Тяга прошла'));
+    await _settle(tester);
+    await tester.tap(find.text('Пропустить'));
     await _settle(tester);
 
     await _openTab(tester, _challengesTab);

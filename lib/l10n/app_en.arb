@@ -5,7 +5,7 @@
   "tabDiary": "Diary",
   "tabHealth": "Health",
   "tabCommunity": "Community",
-  "tabChallenges": "Challenges",
+  "tabChallenges": "Rewards",
   "tabSettings": "Settings",
   "startupFailedTitle": "Couldn't load\nyour data",
   "startupFailedBody": "Your progress is not lost.",
@@ -13,7 +13,7 @@
   "onbWelcomeTitle": "You've already taken the first step",
   "onbWelcomeBody": "Answer a few questions and we'll build a plan just for you. It takes a couple of minutes.",
   "onbStart": "Start",
-  "onbReady": "I'm ready",
+  "onbReady": "Let's go",
   "onbSkip": "Skip",
   "onbNext": "Next",
   "onbCigsTitle": "How many cigarettes do you smoke a day?",
@@ -24,10 +24,10 @@
   "onbCigsPerPack": "cigarettes per pack",
   "onbYearsTitle": "How many years have you smoked?",
   "onbYears": "years",
-  "onbTriggersTitle": "When is the craving strongest?",
-  "onbTriggersSubtitle": "Pick everything that applies. You can skip this and add it later.",
+  "onbTriggersTitle": "When are cravings strongest?",
+  "onbTriggersSubtitle": "We'll send support before these moments. Pick everything that fits.",
   "onbMotivationTitle": "Why do you want to quit?",
-  "onbMotivationSubtitle": "We'll show this to you in a hard moment.",
+  "onbMotivationSubtitle": "We'll show this when it gets hard. Your own words work best.",
   "onbOwnWords": "In your own words",
   "onbOptional": "Optional",
   "onbModeTitle": "How will we quit?",
@@ -40,7 +40,7 @@
   "onbSummaryTitle": "Your plan is ready",
   "onbSumStart": "Start",
   "onbSumMode": "Method",
-  "onbSumByWeek": "By week",
+  "onbSumByWeek": "Daily limit by week",
   "onbSumMonth": "You'll save in a month",
   "onbSumYear": "You'll save in a year",
   "onbSumReason": "Your reason",
@@ -167,7 +167,7 @@
       }
     }
   },
-  "progSmokedOne": "I smoked one more",
+  "progSmokedOne": "Log a cigarette",
   "goalHeader": "Goal",
   "goalSet": "Set a goal",
   "goalSetSub": "What are you saving for? The money will feel closer",
@@ -293,8 +293,8 @@
   "sosInhale": "Inhale…",
   "sosExhale": "Exhale…",
   "sosDistract": "What to do instead",
-  "sosWhatTriggered": "WHAT TRIGGERED IT?",
-  "sosWhatHelped": "WHAT HELPED?",
+  "sosWhatTriggered": "What triggered it?",
+  "sosWhatHelped": "What helped?",
   "sosCallFriend": "Call a friend",
   "sosCallName": "Call: {name}",
   "@sosCallName": {
@@ -304,7 +304,7 @@
       }
     }
   },
-  "sosOvercame": "I made it",
+  "sosOvercame": "The craving passed",
   "sosSmokedAnyway": "I smoked anyway",
   "coWater": "Water",
   "coWalk": "Walk",
@@ -436,7 +436,7 @@
   },
   "diaryPatterns": "Your patterns",
   "diaryNewEntry": "New entry",
-  "diaryIntensity": "CRAVING STRENGTH",
+  "diaryIntensity": "Craving strength",
   "diaryNote": "Note",
   "riskTitle": "Risky time ahead",
   "riskUsually": "You usually crave a cigarette around this time.",
@@ -577,7 +577,7 @@
       }
     }
   },
-  "achProgDays": "{cur} of {val} days",
+  "achProgDays": "Best streak: {cur} of {val} days",
   "@achProgDays": {
     "placeholders": {
       "cur": {
@@ -608,7 +608,7 @@
   "wd5": "Friday",
   "wd6": "Saturday",
   "wd7": "Sunday",
-  "weekLetters": "MTWTFSS",
+  "weekLetters": "Mo,Tu,We,Th,Fr,Sa,Su",
   "wrAdviceRelapse": "A slip this week is not a failure. Write down what triggered it and prepare a replacement for that moment.",
   "wrAdviceNoHelper": "Think of something to replace that moment.",
   "wrAdviceHelper": "What helped in such moments: {what}.",
@@ -680,7 +680,7 @@
       }
     }
   },
-  "wrCleanDays": "DAYS WITHOUT SLIPS",
+  "wrCleanDays": "Days without slips",
   "wrAvoided": "Not smoked",
   "wrSaved": "Saved",
   "wrCravings": "Cravings overcome",
@@ -907,7 +907,7 @@
   "cmNoComments": "No comments yet.",
   "cmCommentHint": "Write a kind word",
   "cmTitle": "Community",
-  "cmTabChallenges": "Challenges",
+  "cmTabChallenges": "Rewards",
   "cmTabFeed": "Feed",
   "cmTabSupport": "Support",
   "cmConnectServer": "Connect server",
@@ -1003,5 +1003,118 @@
   "curCustomHint": "Not in the list? Type its symbol or code, up to 5 characters.",
   "curCustomName": "Your currency",
   "curNothing": "Nothing found. Use a shorter symbol or code, up to 5 characters.",
-  "curChoose": "Currency"
+  "curChoose": "Currency",
+  "spanDHM": "{d}d {h}h {m}m",
+  "@spanDHM": {
+    "placeholders": {
+      "d": {
+        "type": "int"
+      },
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "spanHM": "{h}h {m}m",
+  "@spanHM": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "progStreakNow": "Current streak: {span}",
+  "@progStreakNow": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "progBest": " · best streak: {n} {unit}",
+  "@progBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "onbPriceNeeded": "Enter the pack price and currency to continue",
+  "sosPassesIn": "The craving will ease in {time}",
+  "@sosPassesIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosLogTitle": "The craving has passed",
+  "sosLogBody": "Note what triggered it and what helped. This is how the app finds your patterns.",
+  "setCigsPerDay": "Cigarettes a day",
+  "setPackPrice": "Pack price",
+  "setCigsPerPack": "Cigarettes per pack",
+  "setPlanFooter": "Changes recalculate savings and health milestones.",
+  "healthReachedOn": "Reached {date}",
+  "@healthReachedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onbProp1": "Help the moment a craving hits: SOS and breathing",
+  "onbProp2": "How much money and health you get back",
+  "onbProp3": "Everything stays on your phone",
+  "onbOwnWordsHint": "For example: I want to run in the morning without gasping",
+  "onbCostNow": "Right now cigarettes cost you",
+  "onbPerMonth": "{amount} a month",
+  "@onbPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrow": "Tomorrow",
+  "onbOtherDate": "Pick a date",
+  "onbSchedule": "Daily limit by week: {schedule}",
+  "@onbSchedule": {
+    "placeholders": {
+      "schedule": {
+        "type": "String"
+      }
+    }
+  },
+  "onbYearSaved": "You'll save in a year",
+  "onbFirstWin": "First win in {time}",
+  "@onbFirstWin": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onbStartWhen": "When do we start?",
+  "yearsUnit": "{n, plural, one{year} other{years}}",
+  "@yearsUnit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stepLess": "Less",
+  "stepMore": "More",
+  "wrCardCaption": "My smoke-free week. #NoSmoke"
 }

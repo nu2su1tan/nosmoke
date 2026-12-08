@@ -1,21 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_progress_bar.dart';
 import '../../../core/ui/app_segmented.dart';
 import '../../../core/ui/app_type.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../core/widgets/tick_builder.dart';
 import '../../../app/session.dart';
-import '../../achievements/domain/achievements.dart';
-import '../../achievements/presentation/achievement_card.dart';
 import '../../health_data/presentation/health_metrics_tab.dart';
 import '../../progress/domain/progress.dart';
 import '../domain/health_milestones.dart';
 import '../../../l10n/tr.dart';
 
-/// Три раздела под сегмент-переключателем: таймлайн здоровья, достижения и
-/// показатели из Apple Health / Health Connect.
+/// Два раздела под сегмент-переключателем: таймлайн здоровья и показатели
+/// из Apple Health / Health Connect. Достижения — на вкладке «Награды».
 class HealthScreen extends StatefulWidget {
   const HealthScreen({super.key, required this.session});
 
@@ -38,32 +37,24 @@ class _HealthScreenState extends State<HealthScreen> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             child: AppSegmented(
-              labels: [
-                tr.healthTabTimeline,
-                tr.healthTabAchievements,
-                tr.healthTabMetrics,
-              ],
+              labels: [tr.healthTabTimeline, tr.healthTabMetrics],
               index: _tab,
               onChanged: (i) {
                 setState(() => _tab = i);
-                if (i == 2) s.healthData.refresh(s.profile.quitDate);
+                if (i == 1) s.healthData.refresh(s.profile.quitDate);
               },
             ),
           ),
         ),
         SliverToBoxAdapter(
-          child: _tab == 2
+          child: _tab == 1
               ? HealthMetricsTab(session: s)
               : ListenableBuilder(
                   listenable: Listenable.merge([s.relapses, s.smoked]),
                   builder: (context, _) => TickBuilder(
                     interval: const Duration(seconds: 30),
-                    builder: (context, now) {
-                      final snap = s.progressNow(now);
-                      return _tab == 0
-                          ? _Timeline(s: snap)
-                          : _Achievements(s: snap);
-                    },
+                    builder: (context, now) =>
+                        _Timeline(s: s.progressNow(now), now: now),
                   ),
                 ),
         ),
@@ -73,9 +64,10 @@ class _HealthScreenState extends State<HealthScreen> {
 }
 
 class _Timeline extends StatelessWidget {
-  const _Timeline({required this.s});
+  const _Timeline({required this.s, required this.now});
 
   final ProgressSnapshot s;
+  final DateTime now;
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +90,9 @@ class _Timeline extends StatelessWidget {
               isNext: identical(healthMilestones[i], next) && s.streakActive,
               isLast: i == healthMilestones.length - 1,
               progress: milestoneProgress(s.smokeFree),
+              reachedAt: now
+                  .subtract(s.smokeFree)
+                  .add(healthMilestones[i].after),
               colors: c,
             ),
         ],
@@ -113,6 +108,7 @@ class _TimelineItem extends StatelessWidget {
     required this.isNext,
     required this.isLast,
     required this.progress,
+    required this.reachedAt,
     required this.colors,
   });
 
@@ -121,6 +117,9 @@ class _TimelineItem extends StatelessWidget {
   final bool isNext;
   final bool isLast;
   final double progress;
+
+  /// Когда веха пройдена (имеет смысл только при [done]).
+  final DateTime reachedAt;
   final AppColors colors;
 
   @override
@@ -137,16 +136,25 @@ class _TimelineItem extends StatelessWidget {
                 const SizedBox(height: 4),
                 Container(
                   key: Key('milestone-${done ? 'done' : 'todo'}'),
-                  width: 14,
-                  height: 14,
+                  width: 18,
+                  height: 18,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: done ? colors.ink : Colors.transparent,
+                    color: done ? colors.positive : colors.bg,
                     border: Border.all(
-                      color: done ? colors.ink : colors.hairline,
+                      color: done
+                          ? colors.positive
+                          : (isNext ? colors.ink : colors.hairline),
                       width: 1.5,
                     ),
                   ),
+                  child: done
+                      ? Icon(
+                          CupertinoIcons.checkmark_alt,
+                          size: 13,
+                          color: colors.bg,
+                        )
+                      : null,
                 ),
                 if (!isLast)
                   Expanded(child: Container(width: 1, color: colors.hairline)),
@@ -174,6 +182,13 @@ class _TimelineItem extends StatelessWidget {
                           : colors.inkTertiary,
                     ),
                   ),
+                  if (done) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      tr.healthReachedOn(formatDayMonth(reachedAt)),
+                      style: t.caption.copyWith(color: colors.positive),
+                    ),
+                  ],
                   if (isNext) ...[
                     const SizedBox(height: 12),
                     AppProgressBar(value: progress),
@@ -182,65 +197,6 @@ class _TimelineItem extends StatelessWidget {
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Achievements extends StatelessWidget {
-  const _Achievements({required this.s});
-
-  final ProgressSnapshot s;
-
-  /// Полоска прогресса только у ближайшего не полученного в своей группе.
-  Widget _tile(BuildContext context, List<Achievement> list, int i) {
-    final a = list[i];
-    final firstLocked =
-        !a.unlocked &&
-        !list.take(i).any((o) => o.kind == a.kind && !o.unlocked);
-    return KeyedSubtree(
-      key: Key('achievement-${a.id}-${a.unlocked ? 'unlocked' : 'locked'}'),
-      child: GestureDetector(
-        onTap: a.unlocked ? () => showAchievementPopup(context, a) : null,
-        child: AchievementCard(a: a, showProgress: firstLocked),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final list = computeAchievements(s);
-    final unlocked = list.where((a) => a.unlocked).length;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            tr.healthUnlocked(unlocked, list.length),
-            style: context.type.label,
-          ),
-          const SizedBox(height: 12),
-          for (var i = 0; i < list.length; i += 2)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var j = i; j < i + 2; j++) ...[
-                      if (j > i) const SizedBox(width: 12),
-                      Expanded(
-                        child: j < list.length
-                            ? _tile(context, list, j)
-                            : const SizedBox(),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
         ],
       ),
     );

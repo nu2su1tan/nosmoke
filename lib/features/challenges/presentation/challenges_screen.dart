@@ -28,10 +28,14 @@ class ChallengesList extends StatelessWidget {
         return ListenableBuilder(
           listenable: controller,
           builder: (context, _) => AppSection(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
             header: tr.chHeader,
             children: [
-              for (final def in challengeDefs)
+              // Челленджи «N дней без срывов» повторяют достижения за серию,
+              // поэтому здесь только победы над тягой.
+              for (final def in challengeDefs.where(
+                (d) => d.kind == ChallengeKind.cravingsOvercome,
+              ))
                 _ChallengeRow(def: def, controller: controller, now: now),
             ],
           ),

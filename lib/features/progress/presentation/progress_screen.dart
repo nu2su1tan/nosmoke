@@ -152,7 +152,10 @@ class ProgressScreen extends StatelessWidget {
                 ),
               ),
             ],
-            bottom: _SosBar(onPressed: () => _openSos(context)),
+            bottom: _SosBar(
+              alert: risk != null,
+              onPressed: () => _openSos(context),
+            ),
           );
         },
       ),
@@ -300,9 +303,13 @@ class _GoalSection extends StatelessWidget {
 
 /// Закреплённая внизу кнопка SOS.
 class _SosBar extends StatelessWidget {
-  const _SosBar({required this.onPressed});
+  const _SosBar({required this.onPressed, this.alert = false});
 
   final VoidCallback onPressed;
+
+  /// Скоро опасное время: кнопка красная. В остальное время она спокойная,
+  /// чтобы не держать человека в постоянной тревоге.
+  final bool alert;
 
   @override
   Widget build(BuildContext context) {
@@ -318,7 +325,8 @@ class _SosBar extends StatelessWidget {
           height: 48,
           label: tr.sosButton,
           icon: CupertinoIcons.exclamationmark_circle_fill,
-          style: AppButtonStyle.danger,
+          style: alert ? AppButtonStyle.danger : AppButtonStyle.outlined,
+          iconColor: alert ? null : c.accent,
           onPressed: onPressed,
         ),
       ),
@@ -364,13 +372,17 @@ class _Hero extends StatelessWidget {
       small = tr.progStartOn(formatDate(profile.quitDate));
     } else if (s.streakActive) {
       caption = tr.progSmokeFree;
-      final d = s.smokeFree.inDays;
+      // Срыв не обнуляет главное число: считаются все дни без сигарет.
+      final d = s.cleanDays;
       big = '$d';
       unit = daysWord(d);
-      clock = formatDuration(s.smokeFree, withDays: false);
+      clock = tr.progStreakNow(formatSpan(s.smokeFree));
+      final best = s.bestStreak.inDays;
       small =
           tr.progDay(s.daysInProgram + 1) +
-          (s.relapseCount > 0 ? tr.progRelapses(s.relapseCount) : '');
+          (s.relapseCount > 0 && best > s.smokeFree.inDays
+              ? tr.progBest(best, daysWord(best))
+              : '');
     } else {
       caption = tr.progLimitToday;
       // Остаток лимита: уменьшается с каждой сигаретой, ниже нуля — красный.
@@ -417,7 +429,8 @@ class _Hero extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               clock,
-              style: t.headline.copyWith(
+              key: const Key('streak-now'),
+              style: t.bodyStrong.copyWith(
                 fontFeatures: const [FontFeature.tabularFigures()],
                 color: context.colors.inkSecondary,
               ),
@@ -474,6 +487,27 @@ class _WeekStrip extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: 12),
+          ExcludeSemantics(
+            child: Wrap(
+              spacing: 16,
+              runSpacing: 4,
+              children: [
+                for (final (color, label) in [
+                  (c.positive, tr.dayClean),
+                  (c.accent, tr.dayRelapse),
+                ])
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      StatusDot(color: color, size: 8),
+                      const SizedBox(width: 6),
+                      Flexible(child: Text(label, style: t.caption)),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ],
       ),

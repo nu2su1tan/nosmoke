@@ -90,15 +90,7 @@ WeeklyReport buildWeeklyReport(
   for (final e in entries) {
     byWeekday[e.at.weekday] = (byWeekday[e.at.weekday] ?? 0) + 1;
   }
-  int? hardest;
-  var max = 0;
-  for (var d = 1; d <= 7; d++) {
-    final c = byWeekday[d] ?? 0;
-    if (c > max) {
-      max = c;
-      hardest = d;
-    }
-  }
+  final hardest = clearLeader(byWeekday);
 
   final byTrigger = <Trigger, int>{};
   for (final e in entries) {
@@ -106,14 +98,7 @@ WeeklyReport buildWeeklyReport(
       byTrigger[e.trigger!] = (byTrigger[e.trigger!] ?? 0) + 1;
     }
   }
-  Trigger? topTrigger;
-  var tmax = 0;
-  byTrigger.forEach((k, v) {
-    if (v > tmax) {
-      tmax = v;
-      topTrigger = k;
-    }
-  });
+  final topTrigger = clearLeader(byTrigger);
   final topHelper = helperFor(entries, null);
 
   final suggestion = _suggest(
@@ -138,6 +123,25 @@ WeeklyReport buildWeeklyReport(
     topHelper: topHelper,
     suggestion: suggestion,
   );
+}
+
+/// Ключ с наибольшим счётом, только если он явный лидер: встречается хотя бы
+/// дважды и не делит первое место. Иначе «самый тяжёлый день» и «главный
+/// триггер» были бы случайным выбором из равных.
+K? clearLeader<K>(Map<K, int> counts) {
+  K? best;
+  var max = 0;
+  var tie = false;
+  counts.forEach((k, v) {
+    if (v > max) {
+      max = v;
+      best = k;
+      tie = false;
+    } else if (v == max) {
+      tie = true;
+    }
+  });
+  return max >= 2 && !tie ? best : null;
 }
 
 String _suggest({

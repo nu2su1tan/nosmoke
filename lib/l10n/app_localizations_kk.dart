@@ -24,7 +24,7 @@ class AppL10nKk extends AppL10n {
   String get tabCommunity => 'Қауымдастық';
 
   @override
-  String get tabChallenges => 'Челленджтер';
+  String get tabChallenges => 'Марапаттар';
 
   @override
   String get tabSettings => 'Баптаулар';
@@ -39,7 +39,7 @@ class AppL10nKk extends AppL10n {
   String get retry => 'Қайталау';
 
   @override
-  String get onbWelcomeTitle => 'Сен алғашқы қадамды жасадың';
+  String get onbWelcomeTitle => 'Алғашқы қадам жасалды';
 
   @override
   String get onbWelcomeBody =>
@@ -49,7 +49,7 @@ class AppL10nKk extends AppL10n {
   String get onbStart => 'Бастау';
 
   @override
-  String get onbReady => 'Дайынмын';
+  String get onbReady => 'Бастаймыз';
 
   @override
   String get onbSkip => 'Өткізу';
@@ -86,13 +86,14 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get onbTriggersSubtitle =>
-      'Сәйкес келетіндерінің бәрін таңда. Мұны өткізіп, кейін толықтыруға болады.';
+      'Осы сәттердің алдында қолдау жібереміз. Сәйкесінің бәрін таңда.';
 
   @override
   String get onbMotivationTitle => 'Неге тастағың келеді?';
 
   @override
-  String get onbMotivationSubtitle => 'Мұны саған қиын сәтте көрсетеміз.';
+  String get onbMotivationSubtitle =>
+      'Қиын сәтте мұны көрсетеміз. Өз сөзіңмен күштірек әсер етеді.';
 
   @override
   String get onbOwnWords => 'Өз сөзіңмен';
@@ -131,7 +132,7 @@ class AppL10nKk extends AppL10n {
   String get onbSumMode => 'Әдіс';
 
   @override
-  String get onbSumByWeek => 'Апталар бойынша';
+  String get onbSumByWeek => 'Апталар бойынша күндік лимит';
 
   @override
   String get onbSumMonth => 'Бір айда үнемдейсің';
@@ -354,7 +355,7 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get progSmokedOne => 'Тағы бір темекі тарттым';
+  String get progSmokedOne => 'Темекіні белгілеу';
 
   @override
   String get goalHeader => 'Мақсат';
@@ -423,12 +424,12 @@ class AppL10nKk extends AppL10n {
 
   @override
   String durDH(int d, int h) {
-    return '$dк $hсағ';
+    return '$d к $h сағ';
   }
 
   @override
   String durHM(int h, int m) {
-    return '$hсағ $mмин';
+    return '$h сағ $m мин';
   }
 
   @override
@@ -498,10 +499,10 @@ class AppL10nKk extends AppL10n {
   String get sosDistract => 'Немен алаңдауға болады';
 
   @override
-  String get sosWhatTriggered => 'НЕ ТУДЫРДЫ?';
+  String get sosWhatTriggered => 'Не тудырды?';
 
   @override
-  String get sosWhatHelped => 'НЕ КӨМЕКТЕСТІ?';
+  String get sosWhatHelped => 'Не көмектесті?';
 
   @override
   String get sosCallFriend => 'Досыма қоңырау шалу';
@@ -512,7 +513,7 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get sosOvercame => 'Жеңдім';
+  String get sosOvercame => 'Құштарлық басылды';
 
   @override
   String get sosSmokedAnyway => 'Бәрібір тарттым';
@@ -754,7 +755,7 @@ class AppL10nKk extends AppL10n {
   String get diaryNewEntry => 'Жаңа жазба';
 
   @override
-  String get diaryIntensity => 'ҚҰШТАРЛЫҚ КҮШІ';
+  String get diaryIntensity => 'Құштарлық күші';
 
   @override
   String get diaryNote => 'Ескертпе';
@@ -970,7 +971,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String achProgDays(int cur, int val) {
-    return '$cur / $val күн';
+    return 'Үздік серия: $cur / $val күн';
   }
 
   @override
@@ -1006,7 +1007,7 @@ class AppL10nKk extends AppL10n {
   String get wd7 => 'жексенбі';
 
   @override
-  String get weekLetters => 'ДССБЖСЖ';
+  String get weekLetters => 'Дс,Сс,Ср,Бс,Жм,Сб,Жс';
 
   @override
   String get wrAdviceRelapse =>
@@ -1066,7 +1067,7 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get wrCleanDays => 'ҚАЙТА ТАРТПАҒАН КҮНДЕР';
+  String get wrCleanDays => 'Қайта тартпаған күндер';
 
   @override
   String get wrAvoided => 'Тартылмады';
@@ -1430,7 +1431,7 @@ class AppL10nKk extends AppL10n {
   String get cmTitle => 'Қауымдастық';
 
   @override
-  String get cmTabChallenges => 'Челленджтер';
+  String get cmTabChallenges => 'Марапаттар';
 
   @override
   String get cmTabFeed => 'Лента';
@@ -1646,4 +1647,121 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get curChoose => 'Валюта';
+
+  @override
+  String spanDHM(int d, int h, String m) {
+    return '$d к $h сағ $m мин';
+  }
+
+  @override
+  String spanHM(int h, String m) {
+    return '$h сағ $m мин';
+  }
+
+  @override
+  String get today => 'Бүгін';
+
+  @override
+  String get yesterday => 'Кеше';
+
+  @override
+  String progStreakNow(String span) {
+    return 'Қазіргі серия: $span';
+  }
+
+  @override
+  String progBest(int n, String unit) {
+    return ' · үздік серия: $n $unit';
+  }
+
+  @override
+  String get onbPriceNeeded =>
+      'Жалғастыру үшін қорап бағасы мен валютаны көрсет';
+
+  @override
+  String sosPassesIn(String time) {
+    return 'Құштарлық $time кейін басылады';
+  }
+
+  @override
+  String get sosLogTitle => 'Құштарлық артта қалды';
+
+  @override
+  String get sosLogBody =>
+      'Оны не тудырғанын және не көмектескенін белгіле. Осылай қосымша сенің заңдылықтарыңды табады.';
+
+  @override
+  String get setCigsPerDay => 'Күніне темекі';
+
+  @override
+  String get setPackPrice => 'Қорап бағасы';
+
+  @override
+  String get setCigsPerPack => 'Қораптағы темекі';
+
+  @override
+  String get setPlanFooter =>
+      'Өзгерістер үнемдеу мен денсаулық кезеңдерін қайта есептейді.';
+
+  @override
+  String healthReachedOn(String date) {
+    return '$date өтті';
+  }
+
+  @override
+  String get onbProp1 => 'Құштарлық кезінде көмек: SOS және тыныс алу';
+
+  @override
+  String get onbProp2 => 'Қанша ақша мен денсаулық қайтаратының';
+
+  @override
+  String get onbProp3 => 'Барлығы тек телефоныңда сақталады';
+
+  @override
+  String get onbOwnWordsHint => 'Мысалы: таңертең ентікпей жүгіргім келеді';
+
+  @override
+  String get onbCostNow => 'Қазір темекіге кетеді';
+
+  @override
+  String onbPerMonth(String amount) {
+    return 'айына $amount';
+  }
+
+  @override
+  String get tomorrow => 'Ертең';
+
+  @override
+  String get onbOtherDate => 'Басқа күн';
+
+  @override
+  String onbSchedule(String schedule) {
+    return 'Апталар бойынша күндік лимит: $schedule';
+  }
+
+  @override
+  String get onbYearSaved => 'Бір жылда үнемдейсің';
+
+  @override
+  String onbFirstWin(String time) {
+    return 'Алғашқы жеңіс — $time кейін';
+  }
+
+  @override
+  String get onbStartWhen => 'Қашан бастаймыз?';
+
+  @override
+  String yearsUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'жыл');
+    return '$_temp0';
+  }
+
+  @override
+  String get stepLess => 'Азырақ';
+
+  @override
+  String get stepMore => 'Көбірек';
+
+  @override
+  String get wrCardCaption => 'Темекісіз аптам. #NoSmoke';
 }

@@ -62,14 +62,18 @@ void main() {
       expect(w.subtitle, 'Скоро старт');
     });
 
-    test('after a relapse the counter restarts but the widget stays valid', () {
-      final p = makeProfile(quitDate: DateTime(2026, 1, 1));
-      final now = DateTime(2026, 1, 10, 12);
-      final s = computeProgress(p, [
-        Relapse(at: DateTime(2026, 1, 9, 12)),
-      ], now);
-      expect(buildWidgetSnapshot(p, s, now).value, '1');
-    });
+    test(
+      'after a relapse only that day drops out, like on the home screen',
+      () {
+        final p = makeProfile(quitDate: DateTime(2026, 1, 1));
+        final now = DateTime(2026, 1, 10, 12);
+        final s = computeProgress(p, [
+          Relapse(at: DateTime(2026, 1, 9, 12)),
+        ], now);
+        // 9 полных дней, из них один со срывом.
+        expect(buildWidgetSnapshot(p, s, now).value, '8');
+      },
+    );
 
     test('equality and map for the native side', () {
       const a = WidgetSnapshot(
@@ -153,8 +157,13 @@ void main() {
 
       await relapses.add(Relapse(at: DateTime.now()));
       await Future<void>.delayed(const Duration(milliseconds: 20));
+      // Срыв сегодня не отнимает прошедшие дни, но экономия уменьшилась.
       expect(widgets.updates.length, 2);
-      expect(widgets.updates.last.value, '0');
+      expect(widgets.updates.last.value, '5');
+      expect(
+        widgets.updates.last.subtitle,
+        isNot(widgets.updates.first.subtitle),
+      );
       sync.dispose();
     });
 

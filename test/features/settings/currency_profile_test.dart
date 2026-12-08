@@ -7,14 +7,14 @@ void main() {
   test('currency survives json roundtrip', () {
     final p = Profile.decode(makeProfile(currency: 'сом').encode());
     expect(p.currency, 'сом');
-    expect(p.money(1500), '1500 сом');
+    expect(p.money(1500), '1\u00A0500\u00A0сом');
   });
 
   test('old profiles without currency still load', () {
     final json = makeProfile().toJson()..remove('currency');
     final p = Profile.fromJson(json);
     expect(p.currency, '');
-    expect(p.money(1500), '1500');
+    expect(p.money(1500), '1\u00A0500');
   });
 
   test('copyWith changes only the currency', () {

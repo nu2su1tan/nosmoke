@@ -561,7 +561,7 @@ class AchievementCard extends StatelessWidget {
             const SizedBox(height: 10),
             AppProgressBar(
               value: (a.current / a.value).clamp(0.0, 1.0),
-              color: c.accent,
+              color: c.positive,
             ),
           ],
         ],

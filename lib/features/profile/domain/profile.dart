@@ -102,16 +102,23 @@ class Profile {
     return week >= schedule.length ? 0 : schedule[week];
   }
 
-  Profile copyWith({String? currency}) => Profile(
-    cigsPerDay: cigsPerDay,
-    packPrice: packPrice,
-    cigsPerPack: cigsPerPack,
+  Profile copyWith({
+    String? currency,
+    int? cigsPerDay,
+    double? packPrice,
+    int? cigsPerPack,
+    QuitMode? quitMode,
+    DateTime? quitDate,
+  }) => Profile(
+    cigsPerDay: cigsPerDay ?? this.cigsPerDay,
+    packPrice: packPrice ?? this.packPrice,
+    cigsPerPack: cigsPerPack ?? this.cigsPerPack,
     yearsSmoking: yearsSmoking,
     triggers: triggers,
     motivations: motivations,
     motivationText: motivationText,
-    quitMode: quitMode,
-    quitDate: quitDate,
+    quitMode: quitMode ?? this.quitMode,
+    quitDate: quitDate ?? this.quitDate,
     currency: currency ?? this.currency,
   );
 

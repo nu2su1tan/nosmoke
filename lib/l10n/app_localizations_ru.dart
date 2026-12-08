@@ -24,7 +24,7 @@ class AppL10nRu extends AppL10n {
   String get tabCommunity => 'Сообщество';
 
   @override
-  String get tabChallenges => 'Челленджи';
+  String get tabChallenges => 'Награды';
 
   @override
   String get tabSettings => 'Настройки';
@@ -39,7 +39,7 @@ class AppL10nRu extends AppL10n {
   String get retry => 'Повторить';
 
   @override
-  String get onbWelcomeTitle => 'Ты уже сделал первый шаг';
+  String get onbWelcomeTitle => 'Первый шаг уже сделан';
 
   @override
   String get onbWelcomeBody =>
@@ -49,7 +49,7 @@ class AppL10nRu extends AppL10n {
   String get onbStart => 'Начать';
 
   @override
-  String get onbReady => 'Я готов';
+  String get onbReady => 'Поехали';
 
   @override
   String get onbSkip => 'Пропустить';
@@ -87,13 +87,14 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get onbTriggersSubtitle =>
-      'Выбери всё, что подходит. Это можно пропустить и дополнить позже.';
+      'Перед этими моментами пришлём поддержку. Выбери всё, что подходит.';
 
   @override
   String get onbMotivationTitle => 'Почему ты хочешь бросить?';
 
   @override
-  String get onbMotivationSubtitle => 'Мы покажем это в трудную минуту.';
+  String get onbMotivationSubtitle =>
+      'Покажем это в трудную минуту. Своими словами работает сильнее.';
 
   @override
   String get onbOwnWords => 'Своими словами';
@@ -133,7 +134,7 @@ class AppL10nRu extends AppL10n {
   String get onbSumMode => 'Способ';
 
   @override
-  String get onbSumByWeek => 'По неделям';
+  String get onbSumByWeek => 'Лимит в день по неделям';
 
   @override
   String get onbSumMonth => 'Сэкономишь за месяц';
@@ -257,7 +258,7 @@ class AppL10nRu extends AppL10n {
 
   @override
   String helperShareText(String perYear, String perTenYears) {
-    return 'Я посчитал(а): курение стоит примерно $perYear в год и $perTenYears за 10 лет. Я не осуждаю. Просто хочу, чтобы ты был(а) здоров(а), и помогу, чем смогу. В этом помогает приложение NoSmoke.';
+    return 'Смотри, что получается: курение стоит примерно $perYear в год и $perTenYears за 10 лет. Я не осуждаю. Просто мне важно твоё здоровье, и я помогу, чем смогу. В этом помогает приложение NoSmoke.';
   }
 
   @override
@@ -359,7 +360,7 @@ class AppL10nRu extends AppL10n {
   String get progWeeklySub => 'Победы, триггеры, экономия';
 
   @override
-  String get progRelapseBtn => 'Я сорвался(ась)';
+  String get progRelapseBtn => 'Случился срыв';
 
   @override
   String progMaintenance(String title) {
@@ -367,7 +368,7 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get progSmokedOne => 'Я выкурил(а) ещё одну';
+  String get progSmokedOne => 'Отметить сигарету';
 
   @override
   String get goalHeader => 'Цель';
@@ -436,12 +437,12 @@ class AppL10nRu extends AppL10n {
 
   @override
   String durDH(int d, int h) {
-    return '$dд $hч';
+    return '$d дн $h ч';
   }
 
   @override
   String durHM(int h, int m) {
-    return '$hч $mм';
+    return '$h ч $m мин';
   }
 
   @override
@@ -451,7 +452,7 @@ class AppL10nRu extends AppL10n {
   String get statAvoided => 'Не выкурено';
 
   @override
-  String get statLife => 'Жизни вернулось';
+  String get statLife => 'Плюс к жизни';
 
   @override
   String get progAllMilestones => 'Все вехи здоровья пройдены';
@@ -477,7 +478,8 @@ class AppL10nRu extends AppL10n {
   String get sosTip5 => 'Напиши другу или близкому';
 
   @override
-  String get sosFallbackWhy => 'Ты уже далеко зашёл(ла). Не сдавайся сейчас.';
+  String get sosFallbackWhy =>
+      'Большая часть пути уже позади. Не сдавайся сейчас.';
 
   @override
   String get sosPhoneFail => 'Не удалось открыть телефон';
@@ -495,7 +497,7 @@ class AppL10nRu extends AppL10n {
   String get sosTimeLeft => 'Осталось';
 
   @override
-  String get sosWeakened => 'Тяга должна ослабнуть. Ты справился(ась).';
+  String get sosWeakened => 'Тяга должна ослабнуть. Получилось!';
 
   @override
   String get sosLasts => 'Обычно тяга длится 3–5 минут. Просто переживи её.';
@@ -510,10 +512,10 @@ class AppL10nRu extends AppL10n {
   String get sosDistract => 'Чем отвлечься';
 
   @override
-  String get sosWhatTriggered => 'ЧТО ВЫЗВАЛО ТЯГУ?';
+  String get sosWhatTriggered => 'Что вызвало тягу?';
 
   @override
-  String get sosWhatHelped => 'ЧТО ПОМОГЛО?';
+  String get sosWhatHelped => 'Что помогло?';
 
   @override
   String get sosCallFriend => 'Позвонить другу';
@@ -524,10 +526,10 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get sosOvercame => 'Справился(ась)';
+  String get sosOvercame => 'Тяга прошла';
 
   @override
-  String get sosSmokedAnyway => 'Всё же закурил(а)';
+  String get sosSmokedAnyway => 'Не удалось удержаться';
 
   @override
   String get coWater => 'Вода';
@@ -766,7 +768,7 @@ class AppL10nRu extends AppL10n {
   String get diaryNewEntry => 'Новая запись';
 
   @override
-  String get diaryIntensity => 'СИЛА ТЯГИ';
+  String get diaryIntensity => 'Сила тяги';
 
   @override
   String get diaryNote => 'Заметка';
@@ -1008,7 +1010,7 @@ class AppL10nRu extends AppL10n {
 
   @override
   String achProgDays(int cur, int val) {
-    return '$cur из $val дней';
+    return 'Лучшая серия: $cur из $val дней';
   }
 
   @override
@@ -1044,7 +1046,7 @@ class AppL10nRu extends AppL10n {
   String get wd7 => 'воскресенье';
 
   @override
-  String get weekLetters => 'ПВСЧПСВ';
+  String get weekLetters => 'Пн,Вт,Ср,Чт,Пт,Сб,Вс';
 
   @override
   String get wrAdviceRelapse =>
@@ -1103,7 +1105,7 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get wrCleanDays => 'ДНЕЙ БЕЗ СРЫВОВ';
+  String get wrCleanDays => 'Дней без срывов';
 
   @override
   String get wrAvoided => 'Не выкурено';
@@ -1138,7 +1140,7 @@ class AppL10nRu extends AppL10n {
   String get wrShareBtn => 'Поделиться итогами';
 
   @override
-  String get chUnitDays => 'дн.';
+  String get chUnitDays => 'дней';
 
   @override
   String get chUnitTimes => 'раз';
@@ -1165,13 +1167,13 @@ class AppL10nRu extends AppL10n {
   String get ch4t => '10 побед над тягой';
 
   @override
-  String get ch4d => 'Отметь в дневнике 10 раз, когда справился(ась)';
+  String get ch4d => '10 раз отметить в дневнике, что тяга пройдена';
 
   @override
   String get ch5t => '30 побед над тягой';
 
   @override
-  String get ch5d => 'Отметь в дневнике 30 раз, когда справился(ась)';
+  String get ch5d => '30 раз отметить в дневнике, что тяга пройдена';
 
   @override
   String get chHeader => 'Вызовы';
@@ -1316,7 +1318,7 @@ class AppL10nRu extends AppL10n {
 
   @override
   String cmSosAt(String nick, String when) {
-    return '$nick нажал(а) SOS $when';
+    return 'SOS от $nick · $when';
   }
 
   @override
@@ -1466,7 +1468,7 @@ class AppL10nRu extends AppL10n {
   String get cmTitle => 'Сообщество';
 
   @override
-  String get cmTabChallenges => 'Челленджи';
+  String get cmTabChallenges => 'Награды';
 
   @override
   String get cmTabFeed => 'Лента';
@@ -1521,7 +1523,7 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get shSoon =>
-      'Я решил(а) бросить курить и начинаю скоро. Поддержи меня!';
+      'Решение принято: бросаю курить и скоро начинаю. Поддержи меня!';
 
   @override
   String shDays(int n) {
@@ -1697,4 +1699,126 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get curChoose => 'Валюта';
+
+  @override
+  String spanDHM(int d, int h, String m) {
+    return '$d дн $h ч $m мин';
+  }
+
+  @override
+  String spanHM(int h, String m) {
+    return '$h ч $m мин';
+  }
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get yesterday => 'Вчера';
+
+  @override
+  String progStreakNow(String span) {
+    return 'Текущая серия: $span';
+  }
+
+  @override
+  String progBest(int n, String unit) {
+    return ' · лучшая серия: $n $unit';
+  }
+
+  @override
+  String get onbPriceNeeded => 'Укажи цену пачки и валюту, чтобы продолжить';
+
+  @override
+  String sosPassesIn(String time) {
+    return 'Тяга ослабнет через $time';
+  }
+
+  @override
+  String get sosLogTitle => 'Тяга позади';
+
+  @override
+  String get sosLogBody =>
+      'Отметь, что её вызвало и что помогло. Так приложение найдёт твои закономерности.';
+
+  @override
+  String get setCigsPerDay => 'Сигарет в день';
+
+  @override
+  String get setPackPrice => 'Цена пачки';
+
+  @override
+  String get setCigsPerPack => 'Сигарет в пачке';
+
+  @override
+  String get setPlanFooter => 'Изменения пересчитают экономию и вехи здоровья.';
+
+  @override
+  String healthReachedOn(String date) {
+    return 'Пройдено $date';
+  }
+
+  @override
+  String get onbProp1 => 'Помощь в момент тяги: кнопка SOS и дыхание';
+
+  @override
+  String get onbProp2 => 'Сколько денег и здоровья ты возвращаешь';
+
+  @override
+  String get onbProp3 => 'Всё хранится только на твоём телефоне';
+
+  @override
+  String get onbOwnWordsHint => 'Например: хочу бегать по утрам без одышки';
+
+  @override
+  String get onbCostNow => 'Сейчас на сигареты уходит';
+
+  @override
+  String onbPerMonth(String amount) {
+    return '$amount в месяц';
+  }
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get onbOtherDate => 'Другая дата';
+
+  @override
+  String onbSchedule(String schedule) {
+    return 'Лимит в день по неделям: $schedule';
+  }
+
+  @override
+  String get onbYearSaved => 'За год сэкономишь';
+
+  @override
+  String onbFirstWin(String time) {
+    return 'Первая победа — через $time';
+  }
+
+  @override
+  String get onbStartWhen => 'Когда начинаем?';
+
+  @override
+  String yearsUnit(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'лет',
+      many: 'лет',
+      few: 'года',
+      one: 'год',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stepLess => 'Меньше';
+
+  @override
+  String get stepMore => 'Больше';
+
+  @override
+  String get wrCardCaption => 'Моя неделя без сигарет. #NoSmoke';
 }

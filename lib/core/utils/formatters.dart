@@ -2,10 +2,21 @@ import 'package:intl/intl.dart';
 
 import '../../l10n/tr.dart';
 
-/// «1500 ₸». Если валюта не задана, возвращает просто число.
+/// «24 400 ₸». Если валюта не задана, возвращает просто число.
 String formatMoney(double v, [String currency = '']) {
-  final n = v.round().toString();
-  return currency.trim().isEmpty ? n : '$n ${currency.trim()}';
+  final n = groupThousands(v.round());
+  return currency.trim().isEmpty ? n : '$n\u00A0${currency.trim()}';
+}
+
+/// «24 400»: тысячи через неразрывный пробел, чтобы число не переносилось.
+String groupThousands(int n) {
+  final digits = n.abs().toString();
+  final buf = StringBuffer(n < 0 ? '-' : '');
+  for (var i = 0; i < digits.length; i++) {
+    if (i > 0 && (digits.length - i) % 3 == 0) buf.write('\u00A0');
+    buf.write(digits[i]);
+  }
+  return buf.toString();
 }
 
 String formatDate(DateTime d) =>
@@ -21,6 +32,44 @@ String formatDuration(Duration d, {bool withDays = true}) {
   final s = d.inSeconds % 60;
   final hms = '${two(h)}:${two(m)}:${two(s)}';
   return withDays && days > 0 ? tr.durDays(days, hms) : hms;
+}
+
+/// «4 дн 10 ч 05 мин» / «10 ч 05 мин»: длительность с единицами, без секунд,
+/// чтобы её нельзя было принять за время суток.
+String formatSpan(Duration d) {
+  final days = d.inDays;
+  final h = d.inHours % 24;
+  final m = two(d.inMinutes % 60);
+  return days > 0 ? tr.spanDHM(days, h, m) : tr.spanHM(d.inHours, m);
+}
+
+/// «Сегодня», «Вчера» или «Воскресенье, 6 декабря»: заголовок дня.
+String formatDayHeader(DateTime d, DateTime now) {
+  final diff = daysBetween(d, now);
+  if (diff == 0) return tr.today;
+  if (diff == 1) return tr.yesterday;
+  final s = formatLongDate(d);
+  return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+}
+
+/// «Сегодня, 8 декабря», «Завтра, 9 декабря» или «Понедельник, 14 декабря»:
+/// дата, которую не нужно расшифровывать.
+String formatHumanDate(DateTime d, DateTime now) {
+  final diff = daysBetween(now, d);
+  final dm = formatDayMonth(d);
+  if (diff == 0) return '${tr.today}, $dm';
+  if (diff == 1) return '${tr.tomorrow}, $dm';
+  if (diff == -1) return '${tr.yesterday}, $dm';
+  return formatDayHeader(d, now);
+}
+
+/// «3 декабря» / «December 3»
+String formatDayMonth(DateTime d) {
+  try {
+    return DateFormat.MMMMd(tr.localeName).format(d);
+  } catch (_) {
+    return DateFormat.MMMMd('ru').format(d);
+  }
 }
 
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);

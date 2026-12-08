@@ -14,22 +14,24 @@ import '../../achievements/presentation/achievement_card.dart';
 import '../../community/presentation/community_screen.dart';
 import '../../diary/presentation/diary_screen.dart';
 import '../../health/presentation/health_screen.dart';
+import '../../profile/domain/profile.dart';
 import '../../progress/presentation/progress_screen.dart';
 import '../../settings/presentation/settings_screen.dart';
 import '../../sos/presentation/sos_screen.dart';
 
-/// Нативная нижняя панель: Главная, Дневник, Здоровье, Сообщество, Настройки.
+/// Нативная нижняя панель: Главная, Дневник, Здоровье, Награды (или
+/// Сообщество, если включён сервер), Настройки.
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     required this.session,
     required this.onReset,
-    required this.onCurrencyChanged,
+    required this.onProfileChanged,
   });
 
   final Session session;
   final Future<void> Function() onReset;
-  final Future<void> Function(String currency) onCurrencyChanged;
+  final Future<void> Function(Profile profile) onProfileChanged;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -128,7 +130,7 @@ class _HomeShellState extends State<HomeShell> {
             profile: s.profile,
             settings: s.settings,
             onReset: widget.onReset,
-            onCurrencyChanged: widget.onCurrencyChanged,
+            onProfileChanged: widget.onProfileChanged,
             account: s.account,
             plan: s.plan,
             analytics: s.services.analytics,
@@ -166,8 +168,16 @@ class _HomeShellState extends State<HomeShell> {
               label: l.tabHealth,
             ),
             BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.person_2),
-              activeIcon: Icon(CupertinoIcons.person_2_fill),
+              icon: Icon(
+                communityEnabled
+                    ? CupertinoIcons.person_2
+                    : CupertinoIcons.rosette,
+              ),
+              activeIcon: Icon(
+                communityEnabled
+                    ? CupertinoIcons.person_2_fill
+                    : CupertinoIcons.rosette,
+              ),
               label: communityEnabled ? l.tabCommunity : l.tabChallenges,
             ),
             BottomNavigationBarItem(

@@ -22,8 +22,8 @@ void main() {
 
   group('money', () {
     test('formats with the user currency', () {
-      expect(formatMoney(1499.6, '₸'), '1500 ₸');
-      expect(formatMoney(10, ' сом '), '10 сом');
+      expect(formatMoney(1499.6, '₸'), '1\u00A0500\u00A0₸');
+      expect(formatMoney(10, ' сом '), '10\u00A0сом');
     });
 
     test('no currency -> plain number', () {

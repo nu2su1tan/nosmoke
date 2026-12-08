@@ -13,7 +13,7 @@ void main() {
     final s = computeProgress(p, [], DateTime(2026, 1, 4));
     final t = buildShareText(p, s);
     expect(t, contains('Я не курю уже 3 дня'));
-    expect(t, contains('60 ₸'.replaceAll('60', '6000')));
+    expect(t, contains('6\u00A0000\u00A0₸'));
     expect(t, endsWith('#NoSmoke'));
   });
 
@@ -35,7 +35,7 @@ void main() {
 
   test('before the start', () {
     final s = computeProgress(p, [], DateTime(2025, 12, 1));
-    expect(buildShareText(p, s), contains('начинаю скоро'));
+    expect(buildShareText(p, s), contains('скоро начинаю'));
   });
 
   test('tips are not empty', () {

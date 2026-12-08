@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 
 import '../../../app/links.dart';
 import '../../../core/services/analytics_service.dart';
+import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
+import '../../../core/ui/app_text_field.dart';
+import '../../../core/utils/number_parsing.dart';
 import '../../../core/ui/app_overlays.dart';
 import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_type.dart';
@@ -28,7 +31,7 @@ class SettingsScreen extends StatelessWidget {
     required this.profile,
     required this.settings,
     required this.onReset,
-    required this.onCurrencyChanged,
+    required this.onProfileChanged,
     required this.account,
     required this.plan,
     this.analytics = const NoAnalytics(),
@@ -37,15 +40,119 @@ class SettingsScreen extends StatelessWidget {
   final Profile profile;
   final SettingsController settings;
   final Future<void> Function() onReset;
-  final Future<void> Function(String currency) onCurrencyChanged;
+  final Future<void> Function(Profile profile) onProfileChanged;
   final AccountController account;
   final PlanController plan;
   final AnalyticsService analytics;
 
   Future<void> _pickLimit(BuildContext context, int current) async {
-    var value = current.clamp(1, 60);
+    final v = await _pickNumber(
+      context,
+      current: current,
+      min: 1,
+      max: 60,
+      altLabel: tr.setByPlan,
+      onAlt: () => settings.setDailyLimit(null),
+    );
+    if (v != null) await settings.setDailyLimit(v);
+  }
+
+  Future<void> _update(Profile updated) => onProfileChanged(updated);
+
+  Future<void> _pickStartDate(BuildContext context) async {
+    var value = profile.quitDate;
+    final now = DateTime.now();
+    final ok = await _bottomPicker(
+      context,
+      CupertinoDatePicker(
+        mode: CupertinoDatePickerMode.date,
+        initialDateTime: value,
+        minimumDate: DateTime(now.year - 3),
+        maximumDate: DateTime(now.year, now.month, now.day + 90),
+        onDateTimeChanged: (d) => value = d,
+      ),
+    );
+    if (ok == true && dateOnly(value) != dateOnly(profile.quitDate)) {
+      await _update(profile.copyWith(quitDate: dateOnly(value)));
+    }
+  }
+
+  Future<void> _pickMode(BuildContext context) async {
+    final mode = await showCupertinoModalPopup<QuitMode>(
+      context: context,
+      builder: (ctx) => CupertinoActionSheet(
+        title: Text(tr.setMode),
+        actions: [
+          for (final (m, title, sub) in [
+            (QuitMode.cold, tr.onbModeCold, tr.onbModeColdSub),
+            (QuitMode.gradual, tr.onbModeGradual, tr.onbModeGradualSub),
+          ])
+            CupertinoActionSheetAction(
+              isDefaultAction: m == profile.quitMode,
+              onPressed: () => Navigator.pop(ctx, m),
+              child: Column(
+                children: [
+                  Text(title),
+                  Text(sub, style: const TextStyle(fontSize: 13)),
+                ],
+              ),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(tr.cancel),
+        ),
+      ),
+    );
+    if (mode != null && mode != profile.quitMode) {
+      await _update(profile.copyWith(quitMode: mode));
+    }
+  }
+
+  Future<void> _pickPrice(BuildContext context) async {
+    final price = await showAppSheet<double>(
+      context,
+      builder: (_) => _PriceSheet(profile: profile),
+    );
+    if (price != null && price != profile.packPrice) {
+      await _update(profile.copyWith(packPrice: price));
+    }
+  }
+
+  /// Выбор целого числа колесом снизу. [onAlt] — левая кнопка (например,
+  /// «По плану»); иначе слева «Отмена».
+  Future<int?> _pickNumber(
+    BuildContext context, {
+    required int current,
+    required int min,
+    required int max,
+    String? altLabel,
+    VoidCallback? onAlt,
+  }) async {
+    var value = current.clamp(min, max);
+    final ok = await _bottomPicker(
+      context,
+      CupertinoPicker(
+        itemExtent: 40,
+        scrollController: FixedExtentScrollController(initialItem: value - min),
+        onSelectedItemChanged: (i) => value = i + min,
+        children: [for (var i = min; i <= max; i++) Center(child: Text('$i'))],
+      ),
+      altLabel: altLabel,
+      onAlt: onAlt,
+    );
+    return ok == true ? value : null;
+  }
+
+  /// Нижняя панель с колесом: true — нажато «Готово».
+  Future<bool?> _bottomPicker(
+    BuildContext context,
+    Widget picker, {
+    String? altLabel,
+    VoidCallback? onAlt,
+  }) {
     final c = context.colors;
-    await showCupertinoModalPopup<void>(
+    return showCupertinoModalPopup<bool>(
       context: context,
       builder: (ctx) => Container(
         height: 330,
@@ -59,32 +166,18 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   CupertinoButton(
                     onPressed: () {
-                      settings.setDailyLimit(null);
-                      Navigator.pop(ctx);
+                      onAlt?.call();
+                      Navigator.pop(ctx, false);
                     },
-                    child: Text(tr.setByPlan),
+                    child: Text(altLabel ?? tr.cancel),
                   ),
                   CupertinoButton(
-                    onPressed: () {
-                      settings.setDailyLimit(value);
-                      Navigator.pop(ctx);
-                    },
+                    onPressed: () => Navigator.pop(ctx, true),
                     child: Text(tr.done),
                   ),
                 ],
               ),
-              Expanded(
-                child: CupertinoPicker(
-                  itemExtent: 40,
-                  scrollController: FixedExtentScrollController(
-                    initialItem: value - 1,
-                  ),
-                  onSelectedItemChanged: (i) => value = i + 1,
-                  children: [
-                    for (var i = 1; i <= 60; i++) Center(child: Text('$i')),
-                  ],
-                ),
-              ),
+              Expanded(child: picker),
             ],
           ),
         ),
@@ -130,10 +223,15 @@ class SettingsScreen extends StatelessWidget {
               ),
               AppSection(
                 header: tr.setPlan,
+                footer: tr.setPlanFooter,
                 children: [
                   AppRow(
                     title: tr.setStartDate,
-                    trailing: _Value(formatDate(profile.quitDate)),
+                    trailing: _Value(
+                      formatDate(profile.quitDate),
+                      chevron: true,
+                    ),
+                    onTap: () => _pickStartDate(context),
                   ),
                   AppRow(
                     title: tr.setMode,
@@ -141,7 +239,47 @@ class SettingsScreen extends StatelessWidget {
                       profile.quitMode == QuitMode.cold
                           ? tr.onbModeCold
                           : tr.onbModeGradual,
+                      chevron: true,
                     ),
+                    onTap: () => _pickMode(context),
+                  ),
+                  AppRow(
+                    title: tr.setCigsPerDay,
+                    trailing: _Value('${profile.cigsPerDay}', chevron: true),
+                    onTap: () async {
+                      final v = await _pickNumber(
+                        context,
+                        current: profile.cigsPerDay,
+                        min: 1,
+                        max: 80,
+                      );
+                      if (v != null && v != profile.cigsPerDay) {
+                        await _update(profile.copyWith(cigsPerDay: v));
+                      }
+                    },
+                  ),
+                  AppRow(
+                    title: tr.setPackPrice,
+                    trailing: _Value(
+                      profile.money(profile.packPrice),
+                      chevron: true,
+                    ),
+                    onTap: () => _pickPrice(context),
+                  ),
+                  AppRow(
+                    title: tr.setCigsPerPack,
+                    trailing: _Value('${profile.cigsPerPack}', chevron: true),
+                    onTap: () async {
+                      final v = await _pickNumber(
+                        context,
+                        current: profile.cigsPerPack,
+                        min: 5,
+                        max: 50,
+                      );
+                      if (v != null && v != profile.cigsPerPack) {
+                        await _update(profile.copyWith(cigsPerPack: v));
+                      }
+                    },
                   ),
                   if (profile.quitMode == QuitMode.gradual)
                     ListenableBuilder(
@@ -174,7 +312,7 @@ class SettingsScreen extends StatelessWidget {
                         current: profile.currency,
                       );
                       if (cur != null && cur != profile.currency) {
-                        await onCurrencyChanged(cur);
+                        await _update(profile.copyWith(currency: cur));
                       }
                     },
                   ),
@@ -287,6 +425,68 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Новая цена пачки.
+class _PriceSheet extends StatefulWidget {
+  const _PriceSheet({required this.profile});
+
+  final Profile profile;
+
+  @override
+  State<_PriceSheet> createState() => _PriceSheetState();
+}
+
+class _PriceSheetState extends State<_PriceSheet> {
+  late final _ctrl = TextEditingController(
+    text: widget.profile.packPrice == widget.profile.packPrice.roundToDouble()
+        ? widget.profile.packPrice.round().toString()
+        : widget.profile.packPrice.toString(),
+  );
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  double? get _value {
+    final v = parseDecimal(_ctrl.text);
+    return v != null && v > 0 ? v : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cur = widget.profile.currency;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SheetTitle(tr.setPackPrice),
+          AppTextField(
+            controller: _ctrl,
+            fieldKey: const Key('price-field'),
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (_) => setState(() {}),
+            suffix: cur.isEmpty
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: Text(cur, style: context.type.body),
+                  ),
+          ),
+          const SizedBox(height: 20),
+          AppButton(
+            label: tr.save,
+            onPressed: _value == null
+                ? null
+                : () => Navigator.pop(context, _value),
+          ),
+        ],
+      ),
     );
   }
 }

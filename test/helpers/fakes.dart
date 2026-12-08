@@ -88,13 +88,16 @@ class FakeSharer implements ShareService {
   final List<String> shared = [];
 
   final List<int> images = [];
+  final List<String> imageCaptions = [];
 
   @override
   Future<void> shareText(String text) async => shared.add(text);
 
   @override
-  Future<void> shareImage(Uint8List png, {String text = ''}) async =>
-      images.add(png.length);
+  Future<void> shareImage(Uint8List png, {String text = ''}) async {
+    images.add(png.length);
+    imageCaptions.add(text);
+  }
 }
 
 class FakeWidgetService implements WidgetService {

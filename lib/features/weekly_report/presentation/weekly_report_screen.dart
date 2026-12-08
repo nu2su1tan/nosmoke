@@ -10,7 +10,11 @@ import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
+import '../../../core/services/analytics_service.dart';
+import '../../progress/domain/week.dart';
+import '../../progress/presentation/share_card.dart';
 import '../domain/weekly_report.dart';
+import 'weekly_share_card.dart';
 import '../../../l10n/tr.dart';
 import '../../diary/domain/craving_entry.dart';
 
@@ -44,12 +48,13 @@ class WeeklyReportScreen extends StatelessWidget {
     final s = session;
     final t = context.type;
     final c = context.colors;
+    final at = now ?? DateTime.now();
     final r = buildWeeklyReport(
       s.profile,
       s.relapses.items,
       s.diary.entries,
       s.smoked.items,
-      now ?? DateTime.now(),
+      at,
     );
     final range = '${formatDate(r.from)} — ${formatDate(r.to)}';
     return ModalPage(
@@ -114,8 +119,20 @@ class WeeklyReportScreen extends StatelessWidget {
           AppButton(
             label: tr.wrShareBtn,
             icon: CupertinoIcons.share,
-            onPressed: () =>
-                s.services.sharer.shareText(buildWeeklyShareText(s.profile, r)),
+            // Картинка, а не голый текст: её можно выложить в сторис.
+            onPressed: () => showImageShareSheet(
+              context,
+              title: tr.wrTitle,
+              card: WeeklyShareCard(
+                profile: s.profile,
+                report: r,
+                days: computeWeek(s.profile, s.relapses.items, at),
+              ),
+              sharer: s.services.sharer,
+              caption: tr.wrCardCaption,
+              onShare: () =>
+                  s.services.analytics.log(Ev.shareCard, {'kind': 'weekly'}),
+            ),
           ),
         ],
       ),

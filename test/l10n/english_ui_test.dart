@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
+import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -80,7 +81,7 @@ void main() {
     expect(find.text("You've already taken the first step"), findsOneWidget);
     _noCyrillic(tester, 'welcome');
     // GB: валюта подставилась по стране, поле цены уже заполнено.
-    for (var step = 1; step <= 5; step++) {
+    for (var step = 1; step <= 6; step++) {
       await _tap(tester, find.byType(AppButton));
       _noCyrillic(tester, 'onboarding step $step');
     }
@@ -107,24 +108,24 @@ void main() {
     // SOS и запись о победе над тягой попадают в дневник.
     await _tap(tester, find.text('I want to smoke — help'));
     _noCyrillic(tester, 'sos');
-    await _tap(tester, find.text('I made it'));
+    await _tap(tester, find.text('The craving passed'));
+    _noCyrillic(tester, 'sos: log');
+    await _tap(tester, find.text('Skip'));
 
     await _tab(tester, 'Diary');
     _noCyrillic(tester, 'diary');
-    await _tap(tester, find.byIcon(CupertinoIcons.plus_circle_fill));
+    await _tap(tester, find.byKey(const Key('diary-add')));
     _noCyrillic(tester, 'diary: new entry');
     Navigator.of(tester.element(find.byType(Scaffold).first)).maybePop();
     await _settle(tester);
 
     await _tab(tester, 'Health');
     _noCyrillic(tester, 'health timeline');
-    await _tap(tester, find.text('Achievements'));
-    _noCyrillic(tester, 'achievements');
     await _tap(tester, find.text('Metrics'));
     _noCyrillic(tester, 'health metrics');
 
-    await _tab(tester, 'Challenges');
-    _noCyrillic(tester, 'challenges');
+    await _tab(tester, communityEnabled ? 'Community' : 'Rewards');
+    _noCyrillic(tester, 'rewards');
 
     await _tab(tester, 'Settings');
     _noCyrillic(tester, 'settings');

@@ -31,7 +31,7 @@ void main() {
     expect(find.text('Помочь бросить'), findsOneWidget);
 
     // 15 сигарет по 2000 за 20 = 1500 в день, 45000 в месяц.
-    expect(find.text('45000'), findsOneWidget);
+    expect(find.text('45\u00A0000'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('helper-share')));
     await tester.pump();
