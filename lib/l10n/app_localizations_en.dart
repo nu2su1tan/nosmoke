@@ -1809,4 +1809,170 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get wrCardCaption => 'My smoke-free week. #NoSmoke';
+
+  @override
+  String get pfCraving => 'Detailed craving insights';
+
+  @override
+  String get caRow => 'Detailed insights';
+
+  @override
+  String get caRowSub => 'When cravings hit hardest and what helps you';
+
+  @override
+  String get caTitle => 'Craving insights';
+
+  @override
+  String caNeedMore(int n) {
+    return 'Log $n more and you\'ll see a map of your risky hours and what works for you.';
+  }
+
+  @override
+  String get caCravings => 'Cravings logged';
+
+  @override
+  String get caPassed => 'Got through';
+
+  @override
+  String get caMap => 'When cravings hit';
+
+  @override
+  String get caNight => 'Night';
+
+  @override
+  String get caMorning => 'Morning';
+
+  @override
+  String get caDay => 'Day';
+
+  @override
+  String get caEvening => 'Evening';
+
+  @override
+  String caRiskiest(String when) {
+    return 'Riskiest time: $when. Plan something for that time in advance.';
+  }
+
+  @override
+  String get caMapEmpty =>
+      'No clear risky time yet: cravings are spread evenly.';
+
+  @override
+  String get caTriggers => 'Triggers';
+
+  @override
+  String caTriggerSub(int n, int pct, String s) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '$n time',
+    );
+    return '$_temp0 · got through $pct% · strength $s';
+  }
+
+  @override
+  String caHardest(String trigger) {
+    return '“$trigger” is your toughest trigger. Decide in advance what you\'ll do instead of smoking.';
+  }
+
+  @override
+  String get caHelpers => 'What helps you';
+
+  @override
+  String caHelperTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n times',
+      one: '$n time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caNoHelpers =>
+      'After SOS, note what helped and your personal recipe will appear here.';
+
+  @override
+  String get caTrend => 'Trend';
+
+  @override
+  String get caThisWeek => 'Last 7 days';
+
+  @override
+  String get caLastWeek => 'The 7 days before';
+
+  @override
+  String caWeekValue(int n, String s) {
+    return '$n · strength $s';
+  }
+
+  @override
+  String get caTrendDown =>
+      'Fewer cravings. That\'s how it should go: each week gets easier.';
+
+  @override
+  String get caTrendUp =>
+      'More cravings. Stress or holidays can do that: check which trigger grew.';
+
+  @override
+  String get caTrendSame => 'Cravings are holding steady.';
+
+  @override
+  String get pfPlans => 'If–then plans';
+
+  @override
+  String get plTitle => 'If–then plans';
+
+  @override
+  String get plRowSub => 'Decide in advance what you\'ll do instead of smoking';
+
+  @override
+  String get plIntro =>
+      'Decide in advance what you\'ll do when a trigger hits. A ready plan almost runs itself: no need to think in the moment. We\'ll remind you of it before your risky hour.';
+
+  @override
+  String get plNone => 'No plan';
+
+  @override
+  String plIf(String trigger) {
+    return 'If $trigger…';
+  }
+
+  @override
+  String get plThen => '…then I\'ll';
+
+  @override
+  String get plOwn => 'In your own words';
+
+  @override
+  String get plOwnHint => 'E.g. step outside without a cigarette';
+
+  @override
+  String get plDelete => 'Delete plan';
+
+  @override
+  String plIfThen(String trigger, String action) {
+    return 'If $trigger: $action';
+  }
+
+  @override
+  String get plSosHeader => 'Your plan';
+
+  @override
+  String riskYourPlan(String action) {
+    return 'Your plan: $action.';
+  }
+
+  @override
+  String plCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n plans',
+      one: '$n plan',
+    );
+    return '$_temp0';
+  }
 }

@@ -7,14 +7,19 @@ import '../../../l10n/tr.dart';
 /// Пока магазины не настроены, всё доступно бесплатно.
 const paywallEnabled = bool.fromEnvironment('PAYWALL');
 
-/// Что входит в подписку. SOS, счётчик, дневник, срывы, челленджи и
+/// Что входит в подписку. Первой идёт самая ценная: в таком порядке
+/// функции показаны в пейволе. SOS, счётчик, дневник, срывы, челленджи и
 /// напоминания всегда бесплатны.
 enum PremiumFeature {
+  cravingAnalytics,
+  copingPlans,
   weeklyReport,
   widgets,
   healthMetrics;
 
   String get title => switch (this) {
+    PremiumFeature.cravingAnalytics => tr.pfCraving,
+    PremiumFeature.copingPlans => tr.pfPlans,
     PremiumFeature.weeklyReport => tr.pfWeekly,
     PremiumFeature.widgets => tr.pfWidgets,
     PremiumFeature.healthMetrics => tr.pfHealth,

@@ -630,6 +630,163 @@ void main() {
     });
   }, skip: !communityEnabled);
 
+  group('craving analytics (NoSmoke+)', () {
+    Map<String, Object> diary(int n) {
+      final now = DateTime.now();
+      return {
+        'diary_v1': jsonEncode([
+          for (var i = 0; i < n; i++)
+            {
+              'id': 'a$i',
+              'at': DateTime(
+                now.year,
+                now.month,
+                now.day - i,
+                20,
+              ).toIso8601String(),
+              'trigger': i.isEven ? 'coffee' : 'alcohol',
+              'intensity': 3,
+              'overcame': i != 1,
+              'note': '',
+              'helped': i.isEven ? 'Вода' : '',
+            },
+        ]),
+      };
+    }
+
+    testWidgets('opens from the diary and shows the map and triggers', (
+      tester,
+    ) async {
+      await _pump(tester, prefs: diary(6));
+      await _tab(tester, 'Дневник');
+      await _tap(tester, find.byKey(const Key('diary-analytics')));
+      expect(find.text('Аналитика тяги'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('ca-total'))).data, '6');
+      expect(
+        tester.widget<Text>(find.byKey(const Key('ca-win-rate'))).data,
+        '83%',
+      );
+      expect(find.text('Кофе'), findsOneWidget);
+      expect(find.byKey(const Key('ca-hardest')), findsOneWidget);
+      expect(find.text('Вода'), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('with few entries it says how many more are needed', (
+      tester,
+    ) async {
+      await _pump(tester, prefs: diary(3));
+      await _tab(tester, 'Дневник');
+      await _tap(tester, find.byKey(const Key('diary-analytics')));
+      expect(
+        find.textContaining('Ещё записей до аналитики: 2'),
+        findsOneWidget,
+      );
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, a free user sees the offer first', (
+      tester,
+    ) async {
+      await _pump(tester, prefs: diary(6), paywall: true);
+      await _tab(tester, 'Дневник');
+      await _tap(tester, find.byKey(const Key('diary-analytics')));
+      expect(find.textContaining('Подробная аналитика тяги'), findsWidgets);
+      expect(find.byKey(const Key('ca-total')), findsNothing);
+      await _dispose(tester);
+    });
+  });
+
+  group('if-then plans (NoSmoke+)', () {
+    testWidgets('a plan is made in the diary and shows up in SOS', (
+      tester,
+    ) async {
+      await _pump(tester);
+      await _tab(tester, 'Дневник');
+      // Строки «Закономерности» видны только с записями: открываем через
+      // дневник с одной записью.
+      await _tap(tester, find.byKey(const Key('diary-add')));
+      await _tap(tester, find.text('Сохранить'));
+      await _tap(tester, find.byKey(const Key('diary-plans')));
+      expect(find.text('Планы «если — то»'), findsWidgets);
+
+      await _tap(tester, find.byKey(const Key('plan-coffee')));
+      expect(find.text('Если кофе…'), findsOneWidget);
+      await _tap(tester, find.text('Прогулка'));
+      await _tap(tester, find.byKey(const Key('plan-save')));
+      expect(find.text('→ Прогулка'), findsOneWidget);
+
+      // Свои слова для другого триггера.
+      await _tap(tester, find.byKey(const Key('plan-stress')));
+      await tester.enterText(
+        find.byKey(const Key('plan-own')),
+        'Позвоню Асель',
+      );
+      await _settle(tester);
+      await _tap(tester, find.byKey(const Key('plan-save')));
+      expect(find.text('→ Позвоню Асель'), findsOneWidget);
+
+      Navigator.of(tester.element(find.byKey(const Key('plan-coffee')))).pop();
+      await _settle(tester);
+      await _tab(tester, 'Главная');
+      await _tap(tester, find.text('Хочу курить — помогите'));
+      expect(find.byKey(const Key('sos-plans')), findsOneWidget);
+      expect(find.text('Если кофе — прогулка'), findsOneWidget);
+      expect(find.text('Если стресс — позвоню Асель'), findsOneWidget);
+      await _dispose(tester);
+    });
+
+    testWidgets('deleting a plan clears it', (tester) async {
+      await _pump(
+        tester,
+        prefs: {
+          'plans_v1': jsonEncode([
+            {'trigger': 'coffee', 'action': 'Вода'},
+          ]),
+          'diary_v1': jsonEncode([
+            {
+              'id': 'x',
+              'at': _daysAgo(1).toIso8601String(),
+              'intensity': 3,
+              'overcame': true,
+            },
+          ]),
+        },
+      );
+      await _tab(tester, 'Дневник');
+      await _tap(tester, find.byKey(const Key('diary-plans')));
+      expect(find.text('→ Вода'), findsOneWidget);
+      await _tap(tester, find.byKey(const Key('plan-coffee')));
+      await _tap(tester, find.byKey(const Key('plan-delete')));
+      expect(find.text('→ Вода'), findsNothing);
+      await _dispose(tester);
+    });
+
+    testWidgets('with the paywall on, a free user sees the offer first', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        paywall: true,
+        prefs: {
+          'diary_v1': jsonEncode([
+            {
+              'id': 'x',
+              'at': _daysAgo(1).toIso8601String(),
+              'intensity': 3,
+              'overcame': true,
+            },
+          ]),
+        },
+      );
+      await _tab(tester, 'Дневник');
+      await _tap(tester, find.byKey(const Key('diary-plans')));
+      expect(find.textContaining('Планы «если — то»'), findsWidgets);
+      expect(find.byKey(const Key('plan-coffee')), findsNothing);
+      await _dispose(tester);
+    });
+  });
+
   group('9. health metrics', () {
     final quit = _daysAgo(20);
     final data = [

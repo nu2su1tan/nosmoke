@@ -12,6 +12,8 @@ import '../../achievements/data/achievements_store.dart';
 import '../../achievements/domain/achievements.dart';
 import '../../achievements/presentation/achievement_card.dart';
 import '../../community/presentation/community_screen.dart';
+import '../../diary/presentation/craving_analytics_screen.dart';
+import '../../plans/presentation/plans_screen.dart';
 import '../../diary/presentation/diary_screen.dart';
 import '../../health/presentation/health_screen.dart';
 import '../../profile/domain/profile.dart';
@@ -123,7 +125,11 @@ class _HomeShellState extends State<HomeShell> {
         index: _index,
         children: [
           ProgressScreen(session: s),
-          DiaryScreen(diary: s.diary),
+          DiaryScreen(
+            diary: s.diary,
+            onOpenAnalytics: () => openCravingAnalytics(context, s),
+            onOpenPlans: () => openPlans(context, s),
+          ),
           HealthScreen(session: s),
           CommunityScreen(session: s),
           SettingsScreen(

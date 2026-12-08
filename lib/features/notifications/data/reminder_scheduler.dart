@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../diary/presentation/diary_controller.dart';
 import '../../plan/domain/maintenance.dart';
+import '../../plans/presentation/plans_controller.dart';
 import '../../profile/domain/profile.dart';
 import '../../progress/domain/progress.dart';
 import '../../relapse/presentation/relapse_controller.dart';
@@ -20,8 +21,10 @@ class ReminderScheduler {
     required this.relapses,
     required this.smoked,
     required this.service,
+    this.plans,
   }) {
     diary.addListener(refresh);
+    plans?.addListener(refresh);
     settings.addListener(refresh);
     relapses.addListener(refresh);
   }
@@ -32,6 +35,7 @@ class ReminderScheduler {
   final RelapseController relapses;
   final SmokedController smoked;
   final NotificationService service;
+  final PlansController? plans;
 
   bool _disposed = false;
 
@@ -46,6 +50,7 @@ class ReminderScheduler {
       profile,
       diary.insights,
       maintenance: isMaintenance(s),
+      plans: plans?.plans ?? const [],
     );
   }
 
@@ -63,6 +68,7 @@ class ReminderScheduler {
     if (_disposed) return;
     _disposed = true;
     diary.removeListener(refresh);
+    plans?.removeListener(refresh);
     settings.removeListener(refresh);
     relapses.removeListener(refresh);
   }

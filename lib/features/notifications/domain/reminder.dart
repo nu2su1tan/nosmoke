@@ -1,4 +1,5 @@
 import '../../diary/domain/diary_insights.dart';
+import '../../plans/domain/coping_plan.dart';
 import '../../profile/domain/profile.dart';
 import '../../../l10n/tr.dart';
 
@@ -30,6 +31,7 @@ const weeklyReminderId = 4;
 
 /// Строит набор ежедневных напоминаний: утро, вечер и предупреждение
 /// за 10 минут до часа, когда чаще всего тянет курить (по дневнику).
+/// Если на главный триггер есть план «если — то», напоминание называет его.
 ///
 /// В режиме закрепления ([maintenance], 90+ дней без срывов) убираем
 /// ежедневные утро и вечер: остаются предупреждение и итоги недели.
@@ -37,6 +39,7 @@ List<Reminder> planReminders(
   Profile p,
   DiaryInsights insights, {
   bool maintenance = false,
+  List<CopingPlan> plans = const [],
 }) {
   final why = p.motivationText.isNotEmpty
       ? p.motivationText
@@ -73,7 +76,10 @@ List<Reminder> planReminders(
         hour: minutes ~/ 60,
         minute: minutes % 60,
         title: tr.riskTitle,
-        body: riskBody(insights),
+        body: riskBody(
+          insights,
+          plan: planFor(plans, insights.topTrigger)?.actionInline,
+        ),
       ),
     );
   }

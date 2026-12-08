@@ -17,6 +17,7 @@ import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../diary/domain/craving_entry.dart';
 import '../../diary/presentation/diary_controller.dart';
+import '../../plans/domain/coping_plan.dart';
 import '../../profile/domain/profile.dart';
 import '../../relapse/presentation/relapse_sheet.dart';
 import '../../settings/presentation/friend_dialog.dart';
@@ -117,6 +118,16 @@ class _SosScreenState extends State<SosScreen>
     final v = _breath.value;
     final t = v < split ? v / split : 1 - (v - split) / (1 - split);
     return Curves.easeInOut.transform(t);
+  }
+
+  /// Планы «если — то»: первым — для главного триггера из дневника.
+  List<CopingPlan> get _plans {
+    final top = widget.diary.insights.topTrigger;
+    final all = widget.session.plans.plans;
+    return [
+      ...all.where((p) => p.trigger == top),
+      ...all.where((p) => p.trigger != top),
+    ].take(3).toList();
   }
 
   String get _motivation {
@@ -244,6 +255,25 @@ class _SosScreenState extends State<SosScreen>
                     );
                   },
                 ),
+                if (_plans.isNotEmpty)
+                  AppSection(
+                    key: const Key('sos-plans'),
+                    padding: const EdgeInsets.only(top: 28),
+                    header: tr.plSosHeader,
+                    children: [
+                      for (final p in _plans)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            tr.plIfThen(
+                              p.trigger.label.toLowerCase(),
+                              p.actionInline,
+                            ),
+                            style: t.bodyStrong,
+                          ),
+                        ),
+                    ],
+                  ),
                 AppSection(
                   padding: const EdgeInsets.only(top: 28),
                   header: tr.yourReason,

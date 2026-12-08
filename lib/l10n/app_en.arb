@@ -1116,5 +1116,128 @@
   },
   "stepLess": "Less",
   "stepMore": "More",
-  "wrCardCaption": "My smoke-free week. #NoSmoke"
+  "wrCardCaption": "My smoke-free week. #NoSmoke",
+  "pfCraving": "Detailed craving insights",
+  "caRow": "Detailed insights",
+  "caRowSub": "When cravings hit hardest and what helps you",
+  "caTitle": "Craving insights",
+  "caNeedMore": "Log {n} more and you'll see a map of your risky hours and what works for you.",
+  "@caNeedMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "caCravings": "Cravings logged",
+  "caPassed": "Got through",
+  "caMap": "When cravings hit",
+  "caNight": "Night",
+  "caMorning": "Morning",
+  "caDay": "Day",
+  "caEvening": "Evening",
+  "caRiskiest": "Riskiest time: {when}. Plan something for that time in advance.",
+  "@caRiskiest": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "caMapEmpty": "No clear risky time yet: cravings are spread evenly.",
+  "caTriggers": "Triggers",
+  "caTriggerSub": "{n, plural, one{{n} time} other{{n} times}} · got through {pct}% · strength {s}",
+  "@caTriggerSub": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "pct": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "caHardest": "“{trigger}” is your toughest trigger. Decide in advance what you'll do instead of smoking.",
+  "@caHardest": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "caHelpers": "What helps you",
+  "caHelperTimes": "{n, plural, one{{n} time} other{{n} times}}",
+  "@caHelperTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "caNoHelpers": "After SOS, note what helped and your personal recipe will appear here.",
+  "caTrend": "Trend",
+  "caThisWeek": "Last 7 days",
+  "caLastWeek": "The 7 days before",
+  "caWeekValue": "{n} · strength {s}",
+  "@caWeekValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "caTrendDown": "Fewer cravings. That's how it should go: each week gets easier.",
+  "caTrendUp": "More cravings. Stress or holidays can do that: check which trigger grew.",
+  "caTrendSame": "Cravings are holding steady.",
+  "pfPlans": "If–then plans",
+  "plTitle": "If–then plans",
+  "plRowSub": "Decide in advance what you'll do instead of smoking",
+  "plIntro": "Decide in advance what you'll do when a trigger hits. A ready plan almost runs itself: no need to think in the moment. We'll remind you of it before your risky hour.",
+  "plNone": "No plan",
+  "plIf": "If {trigger}…",
+  "@plIf": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
+  },
+  "plThen": "…then I'll",
+  "plOwn": "In your own words",
+  "plOwnHint": "E.g. step outside without a cigarette",
+  "plDelete": "Delete plan",
+  "plIfThen": "If {trigger}: {action}",
+  "@plIfThen": {
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "plSosHeader": "Your plan",
+  "riskYourPlan": "Your plan: {action}.",
+  "@riskYourPlan": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "plCount": "{n, plural, one{{n} plan} other{{n} plans}}",
+  "@plCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

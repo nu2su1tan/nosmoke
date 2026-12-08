@@ -88,7 +88,7 @@ const riskLeadMinutes = 30;
 
 /// Подсказка активна за [riskLeadMinutes] минут до пикового часа и в течение
 /// самого часа. Возвращает null, если пика нет или время неподходящее.
-RiskHint? upcomingRisk(DiaryInsights insights, DateTime now) {
+RiskHint? upcomingRisk(DiaryInsights insights, DateTime now, {String? plan}) {
   final peak = insights.peakHour;
   if (peak == null) return null;
   final minutes = now.hour * 60 + now.minute;
@@ -99,16 +99,22 @@ RiskHint? upcomingRisk(DiaryInsights insights, DateTime now) {
       (start - riskLeadMinutes < 0 &&
           minutes >= start - riskLeadMinutes + 24 * 60);
   if (!inWindow) return null;
-  return RiskHint(title: tr.riskTitle, body: riskBody(insights));
+  return RiskHint(
+    title: tr.riskTitle,
+    body: riskBody(insights, plan: plan),
+  );
 }
 
-/// Текст подсказки: триггер и то, что помогало в прошлый раз.
-String riskBody(DiaryInsights i) {
+/// Текст подсказки: триггер и план «если — то» ([plan], если он есть),
+/// иначе то, что помогало в прошлый раз.
+String riskBody(DiaryInsights i, {String? plan}) {
   final parts = <String>[
     i.topTrigger == null
         ? tr.riskUsually
         : tr.riskUsuallyTrigger(i.topTrigger!.label.toLowerCase()),
-    if (i.topHelper != null)
+    if (plan != null)
+      tr.riskYourPlan(plan)
+    else if (i.topHelper != null)
       tr.riskHelped(copingLabel(i.topHelper!).toLowerCase())
     else
       tr.riskPlan,

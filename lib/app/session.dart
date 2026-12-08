@@ -18,6 +18,8 @@ import '../features/health_data/presentation/health_controller.dart';
 import '../features/home_widget/data/widget_service.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/notifications/data/reminder_scheduler.dart';
+import '../features/plans/data/plans_store.dart';
+import '../features/plans/presentation/plans_controller.dart';
 import '../features/plan/data/purchase_service.dart';
 import '../features/plan/domain/entitlements.dart';
 import '../features/plan/presentation/plan_controller.dart';
@@ -72,6 +74,7 @@ class Session {
     required this.relapses,
     required this.smoked,
     required this.goals,
+    required this.plans,
     required this.settings,
     required this.challenges,
     required this.plan,
@@ -89,6 +92,9 @@ class Session {
   final RelapseController relapses;
   final SmokedController smoked;
   final GoalController goals;
+
+  /// Планы «если — то» (NoSmoke+).
+  final PlansController plans;
   final SettingsController settings;
   final ChallengeController challenges;
   final PlanController plan;
@@ -105,6 +111,7 @@ class Session {
     final relapses = RelapseController(relapseStore());
     final smoked = SmokedController(smokedStore());
     final goals = GoalController(goalStore());
+    final plans = PlansController(plansStore());
     final settings = SettingsController(
       SettingsStore(),
       services.notifications,
@@ -120,6 +127,7 @@ class Session {
       relapses.load(),
       smoked.load(),
       goals.load(),
+      plans.load(),
       settings.load(),
       plan.load(),
       account.load(),
@@ -143,6 +151,7 @@ class Session {
       relapses: relapses,
       smoked: smoked,
       service: services.notifications,
+      plans: plans,
     );
     final liveSync = LiveSync(
       profile: profile,
@@ -161,6 +170,7 @@ class Session {
       relapses: relapses,
       smoked: smoked,
       goals: goals,
+      plans: plans,
       settings: settings,
       challenges: challenges,
       plan: plan,
@@ -194,6 +204,7 @@ class Session {
     await relapses.clear();
     await smoked.clear();
     await goals.clear();
+    await plans.clear();
     await challenges.clear();
     await healthData.clear();
     await plan.clear();

@@ -1764,4 +1764,151 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get wrCardCaption => 'Темекісіз аптам. #NoSmoke';
+
+  @override
+  String get pfCraving => 'Құмарлықтың толық талдауы';
+
+  @override
+  String get caRow => 'Толық талдау';
+
+  @override
+  String get caRowSub => 'Қашан қатты тартады және саған не көмектеседі';
+
+  @override
+  String get caTitle => 'Құмарлық талдауы';
+
+  @override
+  String caNeedMore(int n) {
+    return 'Талдауға дейін тағы $n жазба керек. Сонда мұнда қауіпті сағаттарыңның картасы мен саған не көмектесетіні шығады.';
+  }
+
+  @override
+  String get caCravings => 'Жазылған құмарлық';
+
+  @override
+  String get caPassed => 'Жеңілді';
+
+  @override
+  String get caMap => 'Қашан тартады';
+
+  @override
+  String get caNight => 'Түн';
+
+  @override
+  String get caMorning => 'Таң';
+
+  @override
+  String get caDay => 'Күндіз';
+
+  @override
+  String get caEvening => 'Кеш';
+
+  @override
+  String caRiskiest(String when) {
+    return 'Ең қауіпті уақыт: $when. Осы уақытқа алдын ала іс жоспарла.';
+  }
+
+  @override
+  String get caMapEmpty => 'Әзірге айқын қауіпті уақыт жоқ: құмарлық біркелкі.';
+
+  @override
+  String get caTriggers => 'Триггерлер';
+
+  @override
+  String caTriggerSub(int n, int pct, String s) {
+    return '$n рет · $pct% жеңілді · күші $s';
+  }
+
+  @override
+  String caHardest(String trigger) {
+    return '«$trigger» — ең қиын триггер. Темекінің орнына не істейтініңді алдын ала ойлап қой.';
+  }
+
+  @override
+  String get caHelpers => 'Саған не көмектеседі';
+
+  @override
+  String caHelperTimes(int n) {
+    return '$n рет';
+  }
+
+  @override
+  String get caNoHelpers =>
+      'SOS-тан кейін не көмектескенін белгіле — мұнда жеке рецептің шығады.';
+
+  @override
+  String get caTrend => 'Динамика';
+
+  @override
+  String get caThisWeek => 'Соңғы 7 күн';
+
+  @override
+  String get caLastWeek => 'Оған дейінгі 7 күн';
+
+  @override
+  String caWeekValue(int n, String s) {
+    return '$n · күші $s';
+  }
+
+  @override
+  String get caTrendDown =>
+      'Құмарлық азайды. Солай болуы керек: әр апта сайын жеңілдейді.';
+
+  @override
+  String get caTrendUp =>
+      'Құмарлық көбейді. Стресс не мереке әсер етуі мүмкін — қай триггер өскенін қара.';
+
+  @override
+  String get caTrendSame => 'Құмарлық сол деңгейде.';
+
+  @override
+  String get pfPlans => '«Егер — онда» жоспарлары';
+
+  @override
+  String get plTitle => '«Егер — онда» жоспарлары';
+
+  @override
+  String get plRowSub => 'Темекінің орнына не істейтініңді алдын ала шеш';
+
+  @override
+  String get plIntro =>
+      'Триггер іске қосылғанда не істейтініңді алдын ала шеш. Дайын жоспар өздігінен дерлік орындалады: құмарлық сәтінде ойлаудың қажеті жоқ. Қауіпті сағат алдында еске саламыз.';
+
+  @override
+  String get plNone => 'Жоспар жоқ';
+
+  @override
+  String plIf(String trigger) {
+    return 'Егер $trigger…';
+  }
+
+  @override
+  String get plThen => '…онда мен';
+
+  @override
+  String get plOwn => 'Өз сөзіңмен';
+
+  @override
+  String get plOwnHint => 'Мысалы: балконға темекісіз шығамын';
+
+  @override
+  String get plDelete => 'Жоспарды өшіру';
+
+  @override
+  String plIfThen(String trigger, String action) {
+    return 'Егер $trigger — $action';
+  }
+
+  @override
+  String get plSosHeader => 'Сенің жоспарың';
+
+  @override
+  String riskYourPlan(String action) {
+    return 'Жоспарың: $action.';
+  }
+
+  @override
+  String plCount(int n) {
+    return '$n жоспар';
+  }
 }

@@ -3182,6 +3182,252 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'My smoke-free week. #NoSmoke'**
   String get wrCardCaption;
+
+  /// No description provided for @pfCraving.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed craving insights'**
+  String get pfCraving;
+
+  /// No description provided for @caRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed insights'**
+  String get caRow;
+
+  /// No description provided for @caRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When cravings hit hardest and what helps you'**
+  String get caRowSub;
+
+  /// No description provided for @caTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving insights'**
+  String get caTitle;
+
+  /// No description provided for @caNeedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {n} more and you\'ll see a map of your risky hours and what works for you.'**
+  String caNeedMore(int n);
+
+  /// No description provided for @caCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings logged'**
+  String get caCravings;
+
+  /// No description provided for @caPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Got through'**
+  String get caPassed;
+
+  /// No description provided for @caMap.
+  ///
+  /// In en, this message translates to:
+  /// **'When cravings hit'**
+  String get caMap;
+
+  /// No description provided for @caNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get caNight;
+
+  /// No description provided for @caMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get caMorning;
+
+  /// No description provided for @caDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get caDay;
+
+  /// No description provided for @caEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get caEvening;
+
+  /// No description provided for @caRiskiest.
+  ///
+  /// In en, this message translates to:
+  /// **'Riskiest time: {when}. Plan something for that time in advance.'**
+  String caRiskiest(String when);
+
+  /// No description provided for @caMapEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear risky time yet: cravings are spread evenly.'**
+  String get caMapEmpty;
+
+  /// No description provided for @caTriggers.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggers'**
+  String get caTriggers;
+
+  /// No description provided for @caTriggerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} time} other{{n} times}} · got through {pct}% · strength {s}'**
+  String caTriggerSub(int n, int pct, String s);
+
+  /// No description provided for @caHardest.
+  ///
+  /// In en, this message translates to:
+  /// **'“{trigger}” is your toughest trigger. Decide in advance what you\'ll do instead of smoking.'**
+  String caHardest(String trigger);
+
+  /// No description provided for @caHelpers.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps you'**
+  String get caHelpers;
+
+  /// No description provided for @caHelperTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} time} other{{n} times}}'**
+  String caHelperTimes(int n);
+
+  /// No description provided for @caNoHelpers.
+  ///
+  /// In en, this message translates to:
+  /// **'After SOS, note what helped and your personal recipe will appear here.'**
+  String get caNoHelpers;
+
+  /// No description provided for @caTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get caTrend;
+
+  /// No description provided for @caThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get caThisWeek;
+
+  /// No description provided for @caLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'The 7 days before'**
+  String get caLastWeek;
+
+  /// No description provided for @caWeekValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} · strength {s}'**
+  String caWeekValue(int n, String s);
+
+  /// No description provided for @caTrendDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer cravings. That\'s how it should go: each week gets easier.'**
+  String get caTrendDown;
+
+  /// No description provided for @caTrendUp.
+  ///
+  /// In en, this message translates to:
+  /// **'More cravings. Stress or holidays can do that: check which trigger grew.'**
+  String get caTrendUp;
+
+  /// No description provided for @caTrendSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings are holding steady.'**
+  String get caTrendSame;
+
+  /// No description provided for @pfPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'If–then plans'**
+  String get pfPlans;
+
+  /// No description provided for @plTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If–then plans'**
+  String get plTitle;
+
+  /// No description provided for @plRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide in advance what you\'ll do instead of smoking'**
+  String get plRowSub;
+
+  /// No description provided for @plIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide in advance what you\'ll do when a trigger hits. A ready plan almost runs itself: no need to think in the moment. We\'ll remind you of it before your risky hour.'**
+  String get plIntro;
+
+  /// No description provided for @plNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get plNone;
+
+  /// No description provided for @plIf.
+  ///
+  /// In en, this message translates to:
+  /// **'If {trigger}…'**
+  String plIf(String trigger);
+
+  /// No description provided for @plThen.
+  ///
+  /// In en, this message translates to:
+  /// **'…then I\'ll'**
+  String get plThen;
+
+  /// No description provided for @plOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get plOwn;
+
+  /// No description provided for @plOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. step outside without a cigarette'**
+  String get plOwnHint;
+
+  /// No description provided for @plDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get plDelete;
+
+  /// No description provided for @plIfThen.
+  ///
+  /// In en, this message translates to:
+  /// **'If {trigger}: {action}'**
+  String plIfThen(String trigger, String action);
+
+  /// No description provided for @plSosHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get plSosHeader;
+
+  /// No description provided for @riskYourPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {action}.'**
+  String riskYourPlan(String action);
+
+  /// No description provided for @plCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{{n} plan} other{{n} plans}}'**
+  String plCount(int n);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

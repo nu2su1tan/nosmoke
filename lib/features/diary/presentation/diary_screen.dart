@@ -15,9 +15,20 @@ import 'diary_controller.dart';
 import '../../../l10n/tr.dart';
 
 class DiaryScreen extends StatelessWidget {
-  const DiaryScreen({super.key, required this.diary});
+  const DiaryScreen({
+    super.key,
+    required this.diary,
+    this.onOpenAnalytics,
+    this.onOpenPlans,
+  });
 
   final DiaryController diary;
+
+  /// Открыть планы «если — то» (NoSmoke+). Null — строки нет.
+  final VoidCallback? onOpenPlans;
+
+  /// Открыть подробную аналитику (NoSmoke+). Null — строки нет.
+  final VoidCallback? onOpenAnalytics;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +63,11 @@ class DiaryScreen extends StatelessWidget {
               return Column(
                 children: [
                   addButton,
-                  _Insights(diary: diary),
+                  _Insights(
+                    diary: diary,
+                    onOpenAnalytics: onOpenAnalytics,
+                    onOpenPlans: onOpenPlans,
+                  ),
                   for (final day in days.entries)
                     AppSection(
                       header: formatDayHeader(day.key, now),
@@ -130,9 +145,16 @@ class _Empty extends StatelessWidget {
 }
 
 class _Insights extends StatelessWidget {
-  const _Insights({required this.diary});
+  const _Insights({
+    required this.diary,
+    this.onOpenAnalytics,
+    this.onOpenPlans,
+  });
+
+  final VoidCallback? onOpenPlans;
 
   final DiaryController diary;
+  final VoidCallback? onOpenAnalytics;
 
   @override
   Widget build(BuildContext context) {
@@ -157,6 +179,32 @@ class _Insights extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Text(text, style: t.headline.copyWith(fontSize: 19)),
         ),
+        if (onOpenAnalytics != null)
+          AppRow(
+            key: const Key('diary-analytics'),
+            title: tr.caRow,
+            subtitle: tr.caRowSub,
+            leading: const Icon(CupertinoIcons.chart_bar_square, size: 22),
+            trailing: Icon(
+              CupertinoIcons.chevron_right,
+              size: 16,
+              color: context.colors.inkTertiary,
+            ),
+            onTap: onOpenAnalytics,
+          ),
+        if (onOpenPlans != null)
+          AppRow(
+            key: const Key('diary-plans'),
+            title: tr.plTitle,
+            subtitle: tr.plRowSub,
+            leading: const Icon(CupertinoIcons.arrow_branch, size: 22),
+            trailing: Icon(
+              CupertinoIcons.chevron_right,
+              size: 16,
+              color: context.colors.inkTertiary,
+            ),
+            onTap: onOpenPlans,
+          ),
       ],
     );
   }

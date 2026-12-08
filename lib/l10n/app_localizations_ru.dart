@@ -1821,4 +1821,176 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get wrCardCaption => 'Моя неделя без сигарет. #NoSmoke';
+
+  @override
+  String get pfCraving => 'Подробная аналитика тяги';
+
+  @override
+  String get caRow => 'Подробная аналитика';
+
+  @override
+  String get caRowSub => 'Когда тянет сильнее и что тебе помогает';
+
+  @override
+  String get caTitle => 'Аналитика тяги';
+
+  @override
+  String caNeedMore(int n) {
+    return 'Ещё записей до аналитики: $n. Тогда здесь появится карта твоих опасных часов и личный рецепт, что помогает.';
+  }
+
+  @override
+  String get caCravings => 'Тяг записано';
+
+  @override
+  String get caPassed => 'Пережито';
+
+  @override
+  String get caMap => 'Когда тянет';
+
+  @override
+  String get caNight => 'Ночь';
+
+  @override
+  String get caMorning => 'Утро';
+
+  @override
+  String get caDay => 'День';
+
+  @override
+  String get caEvening => 'Вечер';
+
+  @override
+  String caRiskiest(String when) {
+    return 'Опаснее всего: $when. Запланируй на это время занятие заранее.';
+  }
+
+  @override
+  String get caMapEmpty =>
+      'Пока нет явного опасного времени — тяга распределена ровно.';
+
+  @override
+  String get caTriggers => 'Триггеры';
+
+  @override
+  String caTriggerSub(int n, int pct, String s) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n раза',
+      many: '$n раз',
+      few: '$n раза',
+      one: '$n раз',
+    );
+    return '$_temp0 · пережито $pct% · сила $s';
+  }
+
+  @override
+  String caHardest(String trigger) {
+    return 'Труднее всего с триггером «$trigger». Продумай заранее, что сделаешь вместо сигареты.';
+  }
+
+  @override
+  String get caHelpers => 'Что тебе помогает';
+
+  @override
+  String caHelperTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n раза',
+      many: '$n раз',
+      few: '$n раза',
+      one: '$n раз',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caNoHelpers =>
+      'После SOS отмечай, что помогло, — здесь появится твой личный рецепт.';
+
+  @override
+  String get caTrend => 'Динамика';
+
+  @override
+  String get caThisWeek => 'Последние 7 дней';
+
+  @override
+  String get caLastWeek => '7 дней до этого';
+
+  @override
+  String caWeekValue(int n, String s) {
+    return '$n · сила $s';
+  }
+
+  @override
+  String get caTrendDown =>
+      'Тяги стало меньше. Так и должно быть: с каждой неделей легче.';
+
+  @override
+  String get caTrendUp =>
+      'Тяги стало больше. Так бывает из-за стресса или праздников — посмотри, какой триггер вырос.';
+
+  @override
+  String get caTrendSame => 'Тяга держится на том же уровне.';
+
+  @override
+  String get pfPlans => 'Планы «если — то»';
+
+  @override
+  String get plTitle => 'Планы «если — то»';
+
+  @override
+  String get plRowSub => 'Реши заранее, что сделаешь вместо сигареты';
+
+  @override
+  String get plIntro =>
+      'Реши заранее, что сделаешь, когда сработает триггер. Готовый план выполняется почти сам: в момент тяги его не нужно придумывать. Перед опасным часом напомним о нём.';
+
+  @override
+  String get plNone => 'Нет плана';
+
+  @override
+  String plIf(String trigger) {
+    return 'Если $trigger…';
+  }
+
+  @override
+  String get plThen => '…то я';
+
+  @override
+  String get plOwn => 'Своими словами';
+
+  @override
+  String get plOwnHint => 'Например: выйду на балкон без сигарет';
+
+  @override
+  String get plDelete => 'Удалить план';
+
+  @override
+  String plIfThen(String trigger, String action) {
+    return 'Если $trigger — $action';
+  }
+
+  @override
+  String get plSosHeader => 'Твой план';
+
+  @override
+  String riskYourPlan(String action) {
+    return 'Твой план: $action.';
+  }
+
+  @override
+  String plCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n плана',
+      many: '$n планов',
+      few: '$n плана',
+      one: '$n план',
+    );
+    return '$_temp0';
+  }
 }

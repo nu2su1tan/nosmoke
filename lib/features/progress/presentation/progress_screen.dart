@@ -40,6 +40,7 @@ class ProgressScreen extends StatelessWidget {
         s.smoked,
         s.diary,
         s.goals,
+        s.plans,
         s.supporters,
         s.settings,
       ]),
@@ -48,7 +49,11 @@ class ProgressScreen extends StatelessWidget {
           final snap = s.progressNow(now);
           final profile = s.profile;
           final t = context.type;
-          final risk = upcomingRisk(s.diary.insights, now);
+          final risk = upcomingRisk(
+            s.diary.insights,
+            now,
+            plan: s.plans.forTrigger(s.diary.insights.topTrigger)?.actionInline,
+          );
           final unread = s.supporters.unread;
           final inRamp = snap.started && !snap.streakActive;
           return LargeTitlePage(

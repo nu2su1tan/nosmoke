@@ -101,3 +101,9 @@ String formatAgo(DateTime t, DateTime now) {
   if (daysBetween(t, now) == 1) return tr.agoYesterday;
   return formatDate(t);
 }
+
+/// Одна цифра после запятой с разделителем языка: «2,8» / «2.8».
+String formatDecimal1(double v) {
+  final s = v.toStringAsFixed(1);
+  return tr.localeName.startsWith('en') ? s : s.replaceAll('.', ',');
+}
