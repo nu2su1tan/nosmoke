@@ -30,7 +30,8 @@ GEMINI_API_KEY=... PORT=8080 DATA_FILE=data.json dart run bin/server.dart
 В приложении: Настройки → Сообщество и ИИ → Сервер. Или при сборке:
 `flutter build ... --dart-define=SERVER_URL=https://ваш-сервер`.
 
-Сервер нужно ставить за HTTPS (nginx, Caddy, Cloud Run и т. п.).
+Сервер нужно ставить за HTTPS. Бесплатный вариант с готовым скриптом —
+Oracle Cloud Always Free, см. [deploy/README.md](deploy/README.md).
 
 ## Что хранится
 
