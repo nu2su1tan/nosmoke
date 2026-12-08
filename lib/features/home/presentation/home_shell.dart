@@ -53,6 +53,7 @@ class _HomeShellState extends State<HomeShell> {
   bool _seenLoaded = false;
   bool _showingAchievement = false;
   Timer? _achievementTimer;
+  AppLifecycleListener? _lifecycle;
 
   @override
   void initState() {
@@ -61,7 +62,17 @@ class _HomeShellState extends State<HomeShell> {
     _widgetClicks = w.clicks.listen(_onWidgetUri);
     // Приложение могло быть запущено нажатием на виджет.
     w.launchUri().then(_onWidgetUri);
+    // «Хочу курить» из Siri, «Команд» или Пункта управления.
+    _lifecycle = AppLifecycleListener(onResume: _checkPendingSos);
+    _checkPendingSos();
     _initAchievements();
+  }
+
+  Future<void> _checkPendingSos() async {
+    final s = widget.session;
+    if (!await s.services.system.consumePendingSos() || !mounted) return;
+    setState(() => _index = 0);
+    openSos(context, session: s);
   }
 
   Future<void> _initAchievements() async {
@@ -105,6 +116,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void dispose() {
     _widgetClicks?.cancel();
+    _lifecycle?.dispose();
     _achievementTimer?.cancel();
     widget.session.relapses.removeListener(_checkAchievements);
     widget.session.smoked.removeListener(_checkAchievements);

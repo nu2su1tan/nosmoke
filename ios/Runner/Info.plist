@@ -4,6 +4,19 @@
 <dict>
 	<key>NSHealthShareUsageDescription</key>
 	<string>NoSmoke reads your resting heart rate and steps to show how your health changes after you quit smoking. The data stays on your device.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>kz.nosmoke.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>nosmoke</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>NoSmoke records a voice message to yourself that you can play during a craving. The recording stays on your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>

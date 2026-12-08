@@ -1220,7 +1220,7 @@ class AppL10nKk extends AppL10n {
   String get pfWeekly => 'Апта қорытындысы';
 
   @override
-  String get pfWidgets => 'Виджеттер';
+  String get pfWidgets => 'Виджеттер және Apple Watch';
 
   @override
   String get pfHealth => 'Денсаулық көрсеткіштері';
@@ -1766,7 +1766,7 @@ class AppL10nKk extends AppL10n {
   String get wrCardCaption => 'Темекісіз аптам. #NoSmoke';
 
   @override
-  String get pfCraving => 'Құмарлықтың толық талдауы';
+  String get pfCraving => 'Құштарлықтың толық талдауы';
 
   @override
   String get caRow => 'Толық талдау';
@@ -1775,7 +1775,7 @@ class AppL10nKk extends AppL10n {
   String get caRowSub => 'Қашан қатты тартады және саған не көмектеседі';
 
   @override
-  String get caTitle => 'Құмарлық талдауы';
+  String get caTitle => 'Құштарлық талдауы';
 
   @override
   String caNeedMore(int n) {
@@ -1783,7 +1783,7 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get caCravings => 'Жазылған құмарлық';
+  String get caCravings => 'Жазылған құштарлық';
 
   @override
   String get caPassed => 'Жеңілді';
@@ -1809,7 +1809,8 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get caMapEmpty => 'Әзірге айқын қауіпті уақыт жоқ: құмарлық біркелкі.';
+  String get caMapEmpty =>
+      'Әзірге айқын қауіпті уақыт жоқ: құштарлық біркелкі.';
 
   @override
   String get caTriggers => 'Триггерлер';
@@ -1852,14 +1853,14 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get caTrendDown =>
-      'Құмарлық азайды. Солай болуы керек: әр апта сайын жеңілдейді.';
+      'Құштарлық азайды. Солай болуы керек: әр апта сайын жеңілдейді.';
 
   @override
   String get caTrendUp =>
-      'Құмарлық көбейді. Стресс не мереке әсер етуі мүмкін — қай триггер өскенін қара.';
+      'Құштарлық көбейді. Стресс не мереке әсер етуі мүмкін — қай триггер өскенін қара.';
 
   @override
-  String get caTrendSame => 'Құмарлық сол деңгейде.';
+  String get caTrendSame => 'Құштарлық сол деңгейде.';
 
   @override
   String get pfPlans => '«Егер — онда» жоспарлары';
@@ -1872,7 +1873,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get plIntro =>
-      'Триггер іске қосылғанда не істейтініңді алдын ала шеш. Дайын жоспар өздігінен дерлік орындалады: құмарлық сәтінде ойлаудың қажеті жоқ. Қауіпті сағат алдында еске саламыз.';
+      'Триггер іске қосылғанда не істейтініңді алдын ала шеш. Дайын жоспар өздігінен дерлік орындалады: құштарлық сәтінде ойлаудың қажеті жоқ. Қауіпті сағат алдында еске саламыз.';
 
   @override
   String get plNone => 'Жоспар жоқ';
@@ -2089,7 +2090,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get drRowSub =>
-      'Өтіл, үзілістер, құмарлық және триггерлер — қабылдауға';
+      'Өтіл, үзілістер, құштарлық және триггерлер — қабылдауға';
 
   @override
   String get drTitle => 'Дәрігерге арналған есеп';
@@ -2156,11 +2157,11 @@ class AppL10nKk extends AppL10n {
 
   @override
   String drCravings(int n) {
-    return 'Құмарлық (соңғы $n күн)';
+    return 'Құштарлық (соңғы $n күн)';
   }
 
   @override
-  String get drCravCount => 'Жазылған құмарлық';
+  String get drCravCount => 'Жазылған құштарлық';
 
   @override
   String get drCravPassed => 'Темекісіз өтті';
@@ -2279,7 +2280,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get pg3B =>
-      '2–3 күндер әдетте ең ауыр: никотин ағзадан шығады. Алғашқы құмарлықта SOS-ты ашып, тыныс алуды соңына дейін жаса.';
+      '2–3 күндер әдетте ең ауыр: никотин ағзадан шығады. Алғашқы құштарлықта SOS-ты ашып, тыныс алуды соңына дейін жаса.';
 
   @override
   String get pg4T => 'Жаңа әдет';
@@ -2300,7 +2301,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get pg6B =>
-      '10 минут жылдам жүру құмарлықты басады. Бүгін темекі үзілісінің орнына серуенде.';
+      '10 минут жылдам жүру құштарлықты басады. Бүгін темекі үзілісінің орнына серуенде.';
 
   @override
   String get pg7T => 'Бірінші апта';
@@ -2345,11 +2346,11 @@ class AppL10nKk extends AppL10n {
       'Алғашқы апталарда алкоголь үзіліс қаупін қатты арттырады. Келесі кездесудің қалай өтетінін ойлап қой.';
 
   @override
-  String get pg13T => 'Құмарлық күнделігі';
+  String get pg13T => 'Құштарлық күнделігі';
 
   @override
   String get pg13B =>
-      'Бүгін әр құмарлықты жаз: алдында не болды және не көмектесті.';
+      'Бүгін әр құштарлықты жаз: алдында не болды және не көмектесті.';
 
   @override
   String get pg14T => 'Екі апта';
@@ -2469,4 +2470,10 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get pgOpenDay => 'Күнді ашу';
+
+  @override
+  String get wgSos => 'Шегім келеді';
+
+  @override
+  String get laTitle => 'Құштарлық басылады:';
 }

@@ -757,7 +757,7 @@
   "mt4t": "Keep moving",
   "mt4b": "Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.",
   "pfWeekly": "Weekly summary",
-  "pfWidgets": "Widgets",
+  "pfWidgets": "Widgets and Apple Watch",
   "pfHealth": "Health metrics",
   "pwTitle": "More support when you need it",
   "pwFreeForever": "SOS, the counter, the diary and reminders stay free forever.",
@@ -1513,5 +1513,7 @@
   "pg29B": "Think about upcoming holidays and trips: what will help you not slip?",
   "pg30T": "One month!",
   "pg30B": "A month done, and it gets easier from here. Celebrate and keep going: the hardest part is behind you.",
-  "pgOpenDay": "Open this day"
+  "pgOpenDay": "Open this day",
+  "wgSos": "I want to smoke",
+  "laTitle": "Craving eases in"
 }

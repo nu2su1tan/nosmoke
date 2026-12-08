@@ -95,6 +95,7 @@ void main() {
         'value': '1',
         'unit': 'день',
         'subtitle': 's',
+        'sos': 'Хочу курить',
       });
     });
   });

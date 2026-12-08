@@ -17,6 +17,7 @@ import 'package:nosmoke/features/plan/domain/entitlements.dart';
 import 'package:nosmoke/core/services/phone_dialer.dart';
 import 'package:nosmoke/core/services/analytics_service.dart';
 import 'package:nosmoke/core/services/share_service.dart';
+import 'package:nosmoke/core/services/system_bridge.dart';
 import 'package:nosmoke/features/notifications/data/notification_service.dart';
 import 'package:nosmoke/features/notifications/domain/reminder.dart';
 import 'package:nosmoke/features/profile/domain/profile.dart';
@@ -159,6 +160,34 @@ class FakeVoiceService implements VoiceService {
   Future<void> delete() async => hasFile = false;
 }
 
+class FakeSystemBridge implements SystemBridge {
+  final List<String> events = [];
+  final List<Map<String, String>> watch = [];
+
+  /// Просьба открыть SOS из Siri; сбрасывается при чтении.
+  bool pendingSos = false;
+
+  @override
+  Future<void> sosStarted({
+    required String title,
+    required String reason,
+    required Duration left,
+  }) async => events.add('start ${left.inSeconds}');
+
+  @override
+  Future<void> sosEnded() async => events.add('end');
+
+  @override
+  Future<bool> consumePendingSos() async {
+    final p = pendingSos;
+    pendingSos = false;
+    return p;
+  }
+
+  @override
+  Future<void> updateWatch(Map<String, String> data) async => watch.add(data);
+}
+
 class FakeWidgetService implements WidgetService {
   final List<WidgetSnapshot> updates = [];
   final StreamController<Uri?> clickController =
@@ -253,6 +282,7 @@ Services makeServices({
   FakeWidgetService? widgets,
   FakeVoiceService? voice,
   FakeAppIconService? appIcon,
+  FakeSystemBridge? system,
   http.Client Function()? httpClient,
   bool paywall = false,
 }) => Services(
@@ -265,6 +295,7 @@ Services makeServices({
   widgets: widgets ?? FakeWidgetService(),
   voice: voice ?? FakeVoiceService(),
   appIcon: appIcon ?? FakeAppIconService(),
+  system: system ?? FakeSystemBridge(),
   httpClient: httpClient ?? offlineClient,
   paywall: paywall,
 );

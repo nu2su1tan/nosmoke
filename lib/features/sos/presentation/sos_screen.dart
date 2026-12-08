@@ -52,15 +52,18 @@ Future<void> logBreathing(Session s, DateTime from, DateTime to) async {
   await s.services.health.logMindful(from, to);
 }
 
+/// SOS уже на экране: второй запрос (виджет, Siri) не откроет его поверх.
+Route<SosResult>? _sosRoute;
+
 Future<void> openSos(BuildContext context, {required Session session}) async {
+  if (_sosRoute?.isActive ?? false) return;
   session.services.analytics.log(Ev.sosOpened);
   final openedAt = DateTime.now();
-  final result = await Navigator.of(context).push<SosResult>(
-    CupertinoPageRoute(
-      fullscreenDialog: true,
-      builder: (_) => SosScreen(session: session),
-    ),
+  final route = _sosRoute = CupertinoPageRoute<SosResult>(
+    fullscreenDialog: true,
+    builder: (_) => SosScreen(session: session),
   );
+  final result = await Navigator.of(context).push(route);
   if (result != null) {
     session.services.analytics.log(Ev.sosResult, {'result': result.name});
   }
@@ -105,6 +108,12 @@ class _SosScreenState extends State<SosScreen>
     super.initState();
     // Близкие увидят, что человеку сейчас тяжело (если сервер подключён).
     widget.session.supporters.pingSos();
+    // Отсчёт виден на экране блокировки, если человек свернёт приложение.
+    widget.session.services.system.sosStarted(
+      title: tr.laTitle,
+      reason: widget.profile.motivationText,
+      left: _left,
+    );
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_left <= Duration.zero) return;
       setState(() => _left -= const Duration(seconds: 1));
@@ -123,6 +132,7 @@ class _SosScreenState extends State<SosScreen>
   void dispose() {
     _timer?.cancel();
     _breath.dispose();
+    widget.session.services.system.sosEnded();
     final voice = widget.session.voice;
     if (voice.state == VoiceState.playing) voice.stopPlaying();
     super.dispose();

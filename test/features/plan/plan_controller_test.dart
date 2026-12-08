@@ -83,12 +83,11 @@ void main() {
     });
   });
 
-  test('home screen widget is not sold on iOS (no Widget Extension)', () {
-    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    expect(PremiumFeature.available, isNot(contains(PremiumFeature.widgets)));
-
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    expect(PremiumFeature.available, PremiumFeature.values);
+  test('every feature is sold on both iOS and Android', () {
+    for (final p in [TargetPlatform.iOS, TargetPlatform.android]) {
+      debugDefaultTargetPlatformOverride = p;
+      expect(PremiumFeature.available, PremiumFeature.values, reason: '$p');
+    }
+    debugDefaultTargetPlatformOverride = null;
   });
 }

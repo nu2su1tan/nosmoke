@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import '../core/services/phone_dialer.dart';
 import '../core/services/analytics_service.dart';
 import '../core/services/share_service.dart';
+import '../core/services/system_bridge.dart';
 import '../features/account/data/account_store.dart';
 import '../features/account/presentation/account_controller.dart';
 import '../features/challenges/data/challenge_store.dart';
@@ -52,6 +53,7 @@ class Services {
     WidgetService? widgets,
     VoiceService? voice,
     this.appIcon = const PlatformAppIconService(),
+    this.system = const PlatformSystemBridge(),
     this.httpClient = http.Client.new,
     this.paywall = paywallEnabled,
   }) : purchases =
@@ -70,6 +72,7 @@ class Services {
   final WidgetService widgets;
   final VoiceService voice;
   final AppIconService appIcon;
+  final SystemBridge system;
   final http.Client Function() httpClient;
 
   /// Включена ли подписка (в тестах включается явно).
@@ -188,6 +191,7 @@ class Session {
       supporters: supporters,
       plan: plan,
       widgets: services.widgets,
+      system: services.system,
     );
     await scheduler.refresh();
     // Сеть не должна задерживать запуск: синхронизация идёт фоном.

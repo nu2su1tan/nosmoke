@@ -15,6 +15,10 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NoSmokeAppIcon") {
       AppIconChannel.register(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NoSmokeNative") {
+      NativeBridge.register(messenger: registrar.messenger())
+    }
+    WatchBridge.shared.activate()
   }
 }
 

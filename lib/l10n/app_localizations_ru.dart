@@ -1257,7 +1257,7 @@ class AppL10nRu extends AppL10n {
   String get pfWeekly => 'Итоги недели';
 
   @override
-  String get pfWidgets => 'Виджеты';
+  String get pfWidgets => 'Виджеты и Apple Watch';
 
   @override
   String get pfHealth => 'Показатели здоровья';
@@ -2557,4 +2557,10 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get pgOpenDay => 'Открыть день';
+
+  @override
+  String get wgSos => 'Хочу курить';
+
+  @override
+  String get laTitle => 'Тяга ослабнет через';
 }

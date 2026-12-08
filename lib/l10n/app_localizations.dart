@@ -2244,7 +2244,7 @@ abstract class AppL10n {
   /// No description provided for @pfWidgets.
   ///
   /// In en, this message translates to:
-  /// **'Widgets'**
+  /// **'Widgets and Apple Watch'**
   String get pfWidgets;
 
   /// No description provided for @pfHealth.
@@ -4406,6 +4406,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Open this day'**
   String get pgOpenDay;
+
+  /// No description provided for @wgSos.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to smoke'**
+  String get wgSos;
+
+  /// No description provided for @laTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving eases in'**
+  String get laTitle;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/services/system_bridge.dart';
 import '../features/home_widget/data/widget_service.dart';
 import '../features/home_widget/domain/widget_snapshot.dart';
 import '../features/plan/domain/entitlements.dart';
@@ -23,6 +24,7 @@ class LiveSync {
     required this.supporters,
     required this.plan,
     required this.widgets,
+    this.system,
     this.interval = const Duration(minutes: 15),
   }) {
     relapses.addListener(sync);
@@ -36,6 +38,9 @@ class LiveSync {
   final SupportersController supporters;
   final PlanController plan;
   final WidgetService widgets;
+
+  /// Передаёт те же данные на Apple Watch.
+  final SystemBridge? system;
   final Duration interval;
 
   Timer? _timer;
@@ -58,6 +63,7 @@ class LiveSync {
         if (snap != _lastWidget) {
           _lastWidget = snap;
           await widgets.update(snap);
+          await system?.updateWatch(snap.toMap());
         }
       }
     } catch (e) {

@@ -19,9 +19,17 @@ class HomeWidgetService implements WidgetService {
   static const androidProvider = 'NoSmokeWidgetProvider';
   static const iosWidget = 'NoSmokeWidget';
 
+  /// App Group, общий с расширением виджетов на iOS.
+  static const appGroup = 'group.kz.nosmoke.app';
+  static bool _groupSet = false;
+
   @override
   Future<void> update(WidgetSnapshot s) async {
     try {
+      if (!_groupSet && defaultTargetPlatform == TargetPlatform.iOS) {
+        await HomeWidget.setAppGroupId(appGroup);
+        _groupSet = true;
+      }
       for (final e in s.toMap().entries) {
         await HomeWidget.saveWidgetData<String>(e.key, e.value);
       }

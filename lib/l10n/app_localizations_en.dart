@@ -1245,7 +1245,7 @@ class AppL10nEn extends AppL10n {
   String get pfWeekly => 'Weekly summary';
 
   @override
-  String get pfWidgets => 'Widgets';
+  String get pfWidgets => 'Widgets and Apple Watch';
 
   @override
   String get pfHealth => 'Health metrics';
@@ -2538,4 +2538,10 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get pgOpenDay => 'Open this day';
+
+  @override
+  String get wgSos => 'I want to smoke';
+
+  @override
+  String get laTitle => 'Craving eases in';
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nosmoke/features/sos/presentation/sos_screen.dart';
 import 'package:nosmoke/core/ui/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:nosmoke/app/app.dart';
@@ -35,6 +36,7 @@ class _Env {
     required this.store,
     required this.health,
     required this.sharer,
+    required this.system,
   });
 
   final InProcessServer server;
@@ -42,6 +44,7 @@ class _Env {
   final FakePurchaseService store;
   final FakeHealthSource health;
   final FakeSharer sharer;
+  final FakeSystemBridge system;
 }
 
 /// Открывает приложение сразу на главном экране с готовым профилем.
@@ -53,6 +56,7 @@ Future<_Env> _pump(
   bool withCoach = true,
   bool paywall = false,
   FakeHealthSource? health,
+  bool pendingSos = false,
 }) async {
   _tallScreen(tester);
   final server = InProcessServer(withCoach: withCoach);
@@ -76,6 +80,7 @@ Future<_Env> _pump(
     store: FakePurchaseService(),
     health: health ?? FakeHealthSource(),
     sharer: FakeSharer(),
+    system: FakeSystemBridge()..pendingSos = pendingSos,
   );
   await tester.pumpWidget(
     NoSmokeApp(
@@ -85,6 +90,7 @@ Future<_Env> _pump(
         purchases: env.store,
         health: env.health,
         sharer: env.sharer,
+        system: env.system,
         paywall: paywall,
       ),
     ),
@@ -549,6 +555,33 @@ void main() {
       await _tap(tester, find.byKey(const Key('appearance-row')));
       await _tap(tester, find.byKey(const Key('palette-sage')));
       expect(find.textContaining('Темы и иконки приложения'), findsWidgets);
+      await _dispose(tester);
+    });
+  });
+
+  group('iOS: Siri, Live Activity, Apple Watch', () {
+    testWidgets('"I want to smoke" from Siri opens SOS once', (tester) async {
+      final env = await _pump(tester, pendingSos: true);
+      expect(find.byType(SosScreen), findsOneWidget);
+      expect(env.system.events.first, 'start 300');
+      // Повторная просьба, пока SOS открыт, не открывает второй экран.
+      env.system.pendingSos = true;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await _settle(tester);
+      expect(find.byType(SosScreen), findsOneWidget);
+      await tester.tap(find.text('Закрыть').first);
+      await _settle(tester);
+      expect(find.byType(SosScreen), findsNothing);
+      expect(env.system.events.last, 'end');
+      await _dispose(tester);
+    });
+
+    testWidgets('the watch gets the same data as the widget', (tester) async {
+      final env = await _pump(tester);
+      expect(env.system.watch, isNotEmpty);
+      expect(env.system.watch.last['value'], '3');
+      expect(env.system.watch.last['sos'], 'Хочу курить');
       await _dispose(tester);
     });
   });

@@ -22,6 +22,7 @@ class WidgetSnapshot {
     'value': value,
     'unit': unit,
     'subtitle': subtitle,
+    'sos': tr.wgSos,
   };
 
   @override
