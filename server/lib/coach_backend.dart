@@ -143,7 +143,15 @@ class GeminiCoachBackend implements CoachBackend {
       throw CoachUnavailable('upstream_${res.statusCode}');
     }
     final body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    // Запрос или ответ остановил фильтр безопасности Gemini.
+    final feedback = body['promptFeedback'] as Map?;
+    if (feedback?['blockReason'] != null) throw CoachUnavailable('blocked');
     final candidates = body['candidates'] as List? ?? [];
+    const blocked = {'SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII'};
+    if (candidates.isNotEmpty &&
+        blocked.contains((candidates.first as Map)['finishReason'])) {
+      throw CoachUnavailable('blocked');
+    }
     final parts = candidates.isEmpty
         ? const []
         : ((candidates.first as Map)['content'] as Map?)?['parts'] as List? ??

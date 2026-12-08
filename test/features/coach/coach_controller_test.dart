@@ -92,4 +92,13 @@ void main() {
       expect(coach.calls, 0);
     },
   );
+
+  test('coach is hidden where the Gemini free tier is not allowed', () {
+    expect(coachAvailableIn('KZ'), isTrue);
+    expect(coachAvailableIn('kg'), isTrue);
+    expect(coachAvailableIn(null), isTrue);
+    for (final c in ['DE', 'FR', 'GB', 'CH', 'NO', 'RU']) {
+      expect(coachAvailableIn(c), isFalse, reason: c);
+    }
+  });
 }

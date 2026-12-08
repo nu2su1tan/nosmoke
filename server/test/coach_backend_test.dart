@@ -106,6 +106,39 @@ void main() {
 }
 
 void geminiTests() {
+  test('Gemini safety blocks become CoachUnavailable', () async {
+    for (final reply in [
+      {
+        'promptFeedback': {'blockReason': 'SAFETY'},
+      },
+      {
+        'candidates': [
+          {
+            'finishReason': 'SAFETY',
+            'content': {
+              'parts': [
+                {'text': 'частично'},
+              ],
+            },
+          },
+        ],
+      },
+    ]) {
+      final b = GeminiCoachBackend(
+        apiKey: 'k',
+        client: MockClient(
+          (_) async => http.Response.bytes(utf8.encode(jsonEncode(reply)), 200),
+        ),
+      );
+      await expectLater(
+        b.reply([
+          {'role': 'user', 'content': 'x'},
+        ], 'ctx'),
+        throwsA(isA<CoachUnavailable>()),
+      );
+    }
+  });
+
   test('Gemini backend maps roles and parses reply', () async {
     late http.Request req;
     final b = GeminiCoachBackend(

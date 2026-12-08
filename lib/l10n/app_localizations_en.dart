@@ -2597,7 +2597,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get coConsentBody =>
-      'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Anthropic to get a reply.';
+      'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Google Gemini to get a reply. Google may use them to improve its services, and Google staff may read them. Don\'t share names, addresses or anything you wouldn\'t want others to see.';
 
   @override
   String get coAllow => 'Allow';

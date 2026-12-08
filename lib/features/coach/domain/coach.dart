@@ -5,6 +5,19 @@ import '../../progress/domain/progress.dart';
 /// Сколько сообщений в день коуч отвечает без подписки.
 const freeCoachPerDay = 3;
 
+/// Где коуч не показывается. Он работает на бесплатном тарифе Gemini API:
+/// по условиям Google его нельзя предлагать в ЕЭЗ, Швейцарии и
+/// Великобритании, а России нет в списке стран Gemini API.
+const coachBlockedRegions = {
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', //
+  'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', //
+  'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'CH', 'GB', 'RU',
+};
+
+/// Доступен ли коуч в стране устройства ([country] — код ISO, «KZ»).
+bool coachAvailableIn(String? country) =>
+    country == null || !coachBlockedRegions.contains(country.toUpperCase());
+
 enum CoachRole { user, assistant }
 
 class CoachMessage {

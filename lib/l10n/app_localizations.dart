@@ -4518,7 +4518,7 @@ abstract class AppL10n {
   /// No description provided for @coConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Anthropic to get a reply.'**
+  /// **'Your messages and a short summary (smoke-free days, slips, triggers, your reason; no name or contacts) go to the NoSmoke server and to Google Gemini to get a reply. Google may use them to improve its services, and Google staff may read them. Don\'t share names, addresses or anything you wouldn\'t want others to see.'**
   String get coConsentBody;
 
   /// No description provided for @coAllow.

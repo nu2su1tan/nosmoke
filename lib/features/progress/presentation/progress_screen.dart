@@ -16,6 +16,7 @@ import '../../diary/domain/diary_insights.dart';
 import '../../goals/presentation/goal_sheet.dart';
 import '../../goals/presentation/goals_screen.dart';
 import '../../../app/features.dart';
+import '../../coach/domain/coach.dart';
 import '../../coach/presentation/coach_screen.dart';
 import '../../program/presentation/program_widgets.dart';
 import '../../voice/presentation/voice_widgets.dart';
@@ -141,7 +142,8 @@ class ProgressScreen extends StatelessWidget {
                       header: tr.support,
                       children: [
                         // Коуч отвечает через сервер NoSmoke.
-                        if (communityEnabled || s.account.connected)
+                        if ((communityEnabled || s.account.connected) &&
+                            coachAvailableIn(deviceCountryCode()))
                           AppRow(
                             key: const Key('coach-row'),
                             title: tr.coRow,
