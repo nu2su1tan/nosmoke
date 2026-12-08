@@ -14,6 +14,7 @@ import 'package:nosmoke/features/home_widget/data/widget_service.dart';
 import 'package:nosmoke/features/home_widget/domain/widget_snapshot.dart';
 import 'package:nosmoke/features/plan/data/purchase_service.dart';
 import 'package:nosmoke/features/plan/domain/entitlements.dart';
+import 'package:nosmoke/core/services/contact_picker.dart';
 import 'package:nosmoke/core/services/phone_dialer.dart';
 import 'package:nosmoke/core/services/analytics_service.dart';
 import 'package:nosmoke/core/services/share_service.dart';
@@ -64,6 +65,20 @@ class FakeDialer implements PhoneDialer {
   Future<bool> call(String phone) async {
     calls.add(phone);
     return succeed;
+  }
+}
+
+class FakeContactPicker implements ContactPicker {
+  FakeContactPicker([this.contact]);
+
+  /// Что «выберет» человек; null — закроет окно.
+  PickedContact? contact;
+  int opened = 0;
+
+  @override
+  Future<PickedContact?> pickPhone() async {
+    opened++;
+    return contact;
   }
 }
 
@@ -297,6 +312,7 @@ http.Client offlineClient() =>
 Services makeServices({
   FakeNotificationService? notifications,
   FakeDialer? dialer,
+  FakeContactPicker? contacts,
   FakeSharer? sharer,
   FakeAnalytics? analytics,
   FakePurchaseService? purchases,
@@ -310,6 +326,7 @@ Services makeServices({
 }) => Services(
   notifications: notifications ?? FakeNotificationService(),
   dialer: dialer ?? FakeDialer(),
+  contacts: contacts ?? FakeContactPicker(),
   sharer: sharer ?? FakeSharer(),
   analytics: analytics ?? FakeAnalytics(),
   purchases: purchases ?? FakePurchaseService(),

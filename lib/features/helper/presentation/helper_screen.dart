@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../app/links.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../../core/services/share_service.dart';
 import '../../../core/ui/app_button.dart';
@@ -14,7 +15,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../../l10n/tr.dart';
 import '../../profile/domain/currencies.dart';
 import '../../profile/presentation/currency_picker.dart';
+import '../../progress/presentation/share_card.dart';
 import '../domain/helper_calc.dart';
+import 'helper_share_card.dart';
 
 /// Режим «Помогаю близкому»: без аккаунта и сервера. Считает, сколько человек
 /// тратит на сигареты, подсказывает, как говорить без давления, и даёт
@@ -168,15 +171,21 @@ class _HelperScreenState extends State<HelperScreen> {
                       key: const Key('helper-share'),
                       label: l.helperShare,
                       icon: CupertinoIcons.share,
-                      onPressed: () {
-                        widget.analytics.log(Ev.helperShared);
-                        widget.sharer.shareText(
-                          l.helperShareText(
-                            money(calc.perYear),
-                            money(calc.perTenYears),
-                          ),
-                        );
-                      },
+                      onPressed: () => showImageShareSheet(
+                        context,
+                        title: l.helperCardTitle,
+                        card: HelperShareCard(
+                          perYear: money(calc.perYear),
+                          perTenYears: money(calc.perTenYears),
+                        ),
+                        sharer: widget.sharer,
+                        caption: l.helperShareText(
+                          money(calc.perYear),
+                          money(calc.perTenYears),
+                          appDownloadUrl,
+                        ),
+                        onShare: () => widget.analytics.log(Ev.helperShared),
+                      ),
                     ),
                   ],
                 ),

@@ -79,7 +79,13 @@
   "helperDoHeader": "Что работает",
   "helperDontHeader": "Что не работает",
   "helperShare": "Отправить цифры",
-  "helperShareText": "Смотри, что получается: курение стоит примерно {perYear} в год и {perTenYears} за 10 лет. Я не осуждаю. Просто мне важно твоё здоровье, и я помогу, чем смогу. В этом помогает приложение NoSmoke.",
+  "helperCardTitle": "Карточка для близкого",
+  "helperCardCosts": "Сигареты стоят",
+  "helperCardPerYear": "в год",
+  "helperCardPerTenYears": "за 10 лет",
+  "helperCardCta": "Бросить можно. Вместе проще.",
+  "helperCardDownload": "Скачай NoSmoke:",
+  "helperShareText": "Смотри, что получается: курение стоит примерно {perYear} в год и {perTenYears} за 10 лет. Я не осуждаю. Просто мне важно твоё здоровье, и я помогу, чем смогу. Бросать помогает приложение NoSmoke: {link}",
   "helperBack": "Назад",
   "@helperShareText": {
     "placeholders": {
@@ -87,6 +93,9 @@
         "type": "String"
       },
       "perTenYears": {
+        "type": "String"
+      },
+      "link": {
         "type": "String"
       }
     }
@@ -113,7 +122,6 @@
   "progMessageFromLoved": "Сообщение от близкого",
   "progWeeklyTitle": "Итоги недели",
   "progWeeklySub": "Победы, триггеры, экономия",
-  "progRelapseBtn": "Случился срыв",
   "progMaintenance": "Режим закрепления · {title}",
   "progSmokedOne": "Отметить сигарету",
   "goalHeader": "Цель",
@@ -207,6 +215,7 @@
   "friendName": "Имя",
   "friendPhone": "Телефон",
   "friendBadPhone": "Введи корректный номер",
+  "friendFromContacts": "Выбрать из контактов",
   "relMsg": "Это часть пути. Ты уже {days} дн. в программе, сэкономлено {money}. Продолжаем!",
   "relTitle": "Бывает. Это не конец",
   "relBody": "Срыв не обнуляет твой прогресс. Дни в программе, деньги и достижения остаются с тобой. Важно понять, что пошло не так, и продолжить.",

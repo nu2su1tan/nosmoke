@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/app/features.dart';
+import 'package:nosmoke/core/services/contact_picker.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:nosmoke/features/sos/presentation/sos_screen.dart';
@@ -33,6 +34,7 @@ Future<_Env> _pumpHome(
   bool grant = true,
   bool dialSucceeds = true,
   Map<String, Object> extraPrefs = const {},
+  FakeContactPicker? contacts,
 }) async {
   _tallScreen(tester);
   final today = DateTime.now();
@@ -53,6 +55,7 @@ Future<_Env> _pumpHome(
       services: makeServices(
         notifications: env.notifications,
         dialer: env.dialer,
+        contacts: contacts,
         sharer: env.sharer,
       ),
     ),
@@ -212,7 +215,11 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    await tester.tap(find.text('Случился срыв'));
+    // Срыв записывается из SOS: на главной отдельной кнопки нет.
+    expect(find.text('Случился срыв'), findsNothing);
+    await tester.tap(find.text('Хочу курить — помогите'));
+    await _settle(tester);
+    await tester.tap(find.text('Не удалось удержаться'));
     await _settle(tester);
     expect(find.text('Бывает. Это не конец'), findsOneWidget);
 
@@ -385,6 +392,63 @@ void main() {
     await tester.tap(find.text('Позвонить: Айдос'));
     await _settle(tester);
     expect(env.dialer.calls, hasLength(2));
+    await _dispose(tester);
+  });
+
+  testWidgets('SOS: the friend can be picked from contacts', (tester) async {
+    final contacts = FakeContactPicker(
+      const PickedContact(name: 'Мама', phone: '+7 (701) 555-12-34'),
+    );
+    final env = await _pumpHome(tester, contacts: contacts);
+    await tester.tap(find.text('Хочу курить — помогите'));
+    await _settle(tester);
+    await tester.ensureVisible(find.text('Позвонить другу'));
+    await tester.tap(find.text('Позвонить другу'));
+    await _settle(tester);
+
+    await tester.tap(find.text('Выбрать из контактов'));
+    await tester.pump();
+    expect(contacts.opened, 1);
+    expect(find.text('Мама'), findsOneWidget);
+    expect(find.text('+7 (701) 555-12-34'), findsOneWidget);
+
+    await tester.tap(find.text('Сохранить'));
+    await _settle(tester);
+    expect(env.dialer.calls, ['+77015551234']);
+    expect(find.text('Позвонить: Мама'), findsOneWidget);
+    await _dispose(tester);
+  });
+
+  testWidgets('settings: a typed name stays when picking from contacts', (
+    tester,
+  ) async {
+    final contacts = FakeContactPicker();
+    await _pumpHome(tester, contacts: contacts);
+    await _openTab(tester, 'Настройки');
+    await tester.ensureVisible(find.text('Не задан'));
+    await tester.tap(find.text('Не задан'));
+    await _settle(tester);
+
+    await tester.enterText(find.byKey(const Key('friend-name')), 'Брат');
+    // Окно контактов закрыли без выбора — поля не меняются.
+    await tester.tap(find.text('Выбрать из контактов'));
+    await tester.pump();
+    expect(find.text('Брат'), findsOneWidget);
+
+    contacts.contact = const PickedContact(
+      name: 'Ерлан Сапаров',
+      phone: '+77019998877',
+    );
+    await tester.tap(find.text('Выбрать из контактов'));
+    await tester.pump();
+    expect(find.text('Брат'), findsOneWidget);
+    expect(find.text('Ерлан Сапаров'), findsNothing);
+
+    await tester.tap(find.text('Сохранить'));
+    await _settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('friend_name_v1'), 'Брат');
+    expect(prefs.getString('friend_phone_v1'), '+77019998877');
     await _dispose(tester);
   });
 

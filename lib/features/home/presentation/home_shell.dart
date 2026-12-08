@@ -173,6 +173,7 @@ class _HomeShellState extends State<HomeShell> {
             account: s.account,
             plan: s.plan,
             analytics: s.services.analytics,
+            contacts: s.services.contacts,
             personal: ListenableBuilder(
               listenable: Listenable.merge([
                 s.sosPrefs,

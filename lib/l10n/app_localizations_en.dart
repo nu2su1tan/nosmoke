@@ -255,8 +255,26 @@ class AppL10nEn extends AppL10n {
   String get helperShare => 'Send them the numbers';
 
   @override
-  String helperShareText(String perYear, String perTenYears) {
-    return 'I did the math: smoking costs about $perYear a year, $perTenYears in 10 years. I\'m not judging. I just want you healthy, and I\'ll help however I can. This app helps with quitting: NoSmoke.';
+  String get helperCardTitle => 'A card for them';
+
+  @override
+  String get helperCardCosts => 'Smoking costs';
+
+  @override
+  String get helperCardPerYear => 'a year';
+
+  @override
+  String get helperCardPerTenYears => 'in 10 years';
+
+  @override
+  String get helperCardCta => 'You can quit. It\'s easier together.';
+
+  @override
+  String get helperCardDownload => 'Get NoSmoke:';
+
+  @override
+  String helperShareText(String perYear, String perTenYears, String link) {
+    return 'I did the math: smoking costs about $perYear a year, $perTenYears in 10 years. I\'m not judging. I just want you healthy, and I\'ll help however I can. NoSmoke helps with quitting: $link';
   }
 
   @override
@@ -352,9 +370,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get progWeeklySub => 'Wins, triggers, savings';
-
-  @override
-  String get progRelapseBtn => 'I slipped';
 
   @override
   String progMaintenance(String title) {
@@ -666,6 +681,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get friendBadPhone => 'Enter a valid number';
+
+  @override
+  String get friendFromContacts => 'Choose from contacts';
 
   @override
   String relMsg(int days, String money) {

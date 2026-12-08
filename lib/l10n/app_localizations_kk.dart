@@ -254,8 +254,26 @@ class AppL10nKk extends AppL10n {
   String get helperShare => 'Сандарды жіберу';
 
   @override
-  String helperShareText(String perYear, String perTenYears) {
-    return 'Мен есептедім: темекі жылына шамамен $perYear, 10 жылда $perTenYears тұрады. Мен сені соттамаймын. Тек саулығыңды қалаймын және қолымнан келгенше көмектесемін. Тастауға NoSmoke қосымшасы көмектеседі.';
+  String get helperCardTitle => 'Жақыныңа карточка';
+
+  @override
+  String get helperCardCosts => 'Темекі құны';
+
+  @override
+  String get helperCardPerYear => 'жылына';
+
+  @override
+  String get helperCardPerTenYears => '10 жылда';
+
+  @override
+  String get helperCardCta => 'Тастауға болады. Бірге оңайырақ.';
+
+  @override
+  String get helperCardDownload => 'NoSmoke жүктеп ал:';
+
+  @override
+  String helperShareText(String perYear, String perTenYears, String link) {
+    return 'Мен есептедім: темекі жылына шамамен $perYear, 10 жылда $perTenYears тұрады. Мен сені соттамаймын. Тек саулығыңды қалаймын және қолымнан келгенше көмектесемін. Тастауға NoSmoke қосымшасы көмектеседі: $link';
   }
 
   @override
@@ -345,9 +363,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get progWeeklySub => 'Жеңістер, триггерлер, үнемдеу';
-
-  @override
-  String get progRelapseBtn => 'Қайта тарттым';
 
   @override
   String progMaintenance(String title) {
@@ -658,6 +673,9 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get friendBadPhone => 'Дұрыс нөмірді енгіз';
+
+  @override
+  String get friendFromContacts => 'Контактілерден таңдау';
 
   @override
   String relMsg(int days, String money) {

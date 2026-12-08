@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoSmoke — бросить курить</title>
+<meta name="description" content="Счётчик дней без сигарет, кнопка SOS при тяге и дневник триггеров.">
+<meta property="og:title" content="NoSmoke — бросить курить">
+<meta property="og:description" content="Счётчик дней без сигарет, кнопка SOS при тяге и дневник триггеров.">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         background: #FBF8F4; color: #1C1B1A;
+         font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 360px; padding: 32px 24px; }
+  .brand { letter-spacing: 3px; font-size: 12px; font-weight: 700; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 20px 0 12px; }
+  p { color: #6B655E; margin: 0 0 28px; }
+  a.btn { display: block; text-align: center; padding: 15px; margin-bottom: 12px;
+          border-radius: 14px; background: #1C1B1A; color: #fff;
+          text-decoration: none; font-weight: 600; }
+  a.btn.alt { background: transparent; color: #1C1B1A; border: 1.5px solid #1C1B1A; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">NOSMOKE</div>
+  <h1>Бросить курить можно</h1>
+  <p>Счётчик дней без сигарет, кнопка SOS при тяге и дневник, который находит твои триггеры.</p>
+  <a class="btn" id="ios" href="#">App Store</a>
+  <a class="btn alt" id="android" href="#">Google Play</a>
+</main>
+<script>
+  // Apple ID приложения: App Store Connect → Приложение → Информация о приложении.
+  var APP_STORE_ID = '';
+  var IOS = APP_STORE_ID
+    ? 'https://apps.apple.com/app/id' + APP_STORE_ID
+    : 'https://apps.apple.com/search?term=NoSmoke';
+  var ANDROID = 'https://play.google.com/store/apps/details?id=kz.nosmoke.app';
+  document.getElementById('ios').href = IOS;
+  document.getElementById('android').href = ANDROID;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) location.replace(IOS);
+  else if (/Android/.test(ua)) location.replace(ANDROID);
+</script>
+</body>
+</html>

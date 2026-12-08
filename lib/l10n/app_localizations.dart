@@ -573,11 +573,47 @@ abstract class AppL10n {
   /// **'Send them the numbers'**
   String get helperShare;
 
+  /// No description provided for @helperCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A card for them'**
+  String get helperCardTitle;
+
+  /// No description provided for @helperCardCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking costs'**
+  String get helperCardCosts;
+
+  /// No description provided for @helperCardPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'a year'**
+  String get helperCardPerYear;
+
+  /// No description provided for @helperCardPerTenYears.
+  ///
+  /// In en, this message translates to:
+  /// **'in 10 years'**
+  String get helperCardPerTenYears;
+
+  /// No description provided for @helperCardCta.
+  ///
+  /// In en, this message translates to:
+  /// **'You can quit. It\'s easier together.'**
+  String get helperCardCta;
+
+  /// No description provided for @helperCardDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Get NoSmoke:'**
+  String get helperCardDownload;
+
   /// No description provided for @helperShareText.
   ///
   /// In en, this message translates to:
-  /// **'I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I\'m not judging. I just want you healthy, and I\'ll help however I can. This app helps with quitting: NoSmoke.'**
-  String helperShareText(String perYear, String perTenYears);
+  /// **'I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I\'m not judging. I just want you healthy, and I\'ll help however I can. NoSmoke helps with quitting: {link}'**
+  String helperShareText(String perYear, String perTenYears, String link);
 
   /// No description provided for @helperBack.
   ///
@@ -716,12 +752,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Wins, triggers, savings'**
   String get progWeeklySub;
-
-  /// No description provided for @progRelapseBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'I slipped'**
-  String get progRelapseBtn;
 
   /// No description provided for @progMaintenance.
   ///
@@ -1280,6 +1310,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Enter a valid number'**
   String get friendBadPhone;
+
+  /// No description provided for @friendFromContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from contacts'**
+  String get friendFromContacts;
 
   /// No description provided for @relMsg.
   ///

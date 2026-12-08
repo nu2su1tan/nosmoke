@@ -23,7 +23,6 @@ import '../../voice/presentation/voice_widgets.dart';
 import '../../health/domain/health_milestones.dart';
 import '../../plan/domain/maintenance.dart';
 import '../../profile/domain/profile.dart';
-import '../../relapse/presentation/relapse_sheet.dart';
 import '../../sos/presentation/sos_screen.dart';
 import '../../weekly_report/presentation/weekly_report_screen.dart';
 import '../domain/progress.dart';
@@ -177,23 +176,6 @@ class ProgressScreen extends StatelessWidget {
                           ),
                       ],
                     ),
-                    if (snap.started)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: Center(
-                          child: AppButton(
-                            label: tr.progRelapseBtn,
-                            style: AppButtonStyle.text,
-                            expand: false,
-                            onPressed: () => showRelapseSheet(
-                              context,
-                              profile: profile,
-                              relapses: s.relapses,
-                              smoked: s.smoked.items,
-                            ),
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),

@@ -171,7 +171,10 @@ class _SosScreenState extends State<SosScreen>
     final messenger = ScaffoldMessenger.of(context);
     var friend = widget.settings.friend;
     if (friend == null) {
-      friend = await showFriendDialog(context);
+      friend = await showFriendDialog(
+        context,
+        contacts: widget.session.services.contacts,
+      );
       if (friend == null) return;
       await widget.settings.setFriend(friend);
     }

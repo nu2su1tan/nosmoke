@@ -30,7 +30,7 @@ void main() {
     expect(l.daysUnit(1), 'күн');
     expect(l.daysUnit(5), 'күн');
     expect(l.goalProgress('5', '10'), '5 / 10');
-    expect(l.helperShareText('100', '1000'), contains('100'));
+    expect(l.helperShareText('100', '1000', 'https://x'), contains('100'));
   });
 
   testWidgets('kazakh device language shows the Kazakh UI', (tester) async {

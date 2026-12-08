@@ -1,5 +1,6 @@
 import 'package:http/http.dart' as http;
 
+import '../core/services/contact_picker.dart';
 import '../core/services/phone_dialer.dart';
 import '../core/services/analytics_service.dart';
 import '../core/services/share_service.dart';
@@ -50,6 +51,7 @@ class Services {
   Services({
     required this.notifications,
     this.dialer = const UrlLauncherDialer(),
+    this.contacts = const NativeContactPicker(),
     this.sharer = const SharePlusService(),
     this.analytics = const NoAnalytics(),
     PurchaseService? purchases,
@@ -69,6 +71,7 @@ class Services {
 
   final NotificationService notifications;
   final PhoneDialer dialer;
+  final ContactPicker contacts;
   final ShareService sharer;
   final AnalyticsService analytics;
   final PurchaseService purchases;

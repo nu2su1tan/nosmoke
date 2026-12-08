@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import '../../../core/services/contact_picker.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/utils/phone.dart';
@@ -7,17 +8,23 @@ import '../domain/friend.dart';
 import '../../../l10n/tr.dart';
 
 /// Нативный iOS-диалог ввода контакта друга. Возвращает null при отмене.
-Future<Friend?> showFriendDialog(BuildContext context, {Friend? initial}) {
+/// С [contacts] номер можно выбрать из адресной книги.
+Future<Friend?> showFriendDialog(
+  BuildContext context, {
+  Friend? initial,
+  ContactPicker? contacts,
+}) {
   return showCupertinoDialog<Friend>(
     context: context,
-    builder: (_) => _FriendDialog(initial: initial),
+    builder: (_) => _FriendDialog(initial: initial, contacts: contacts),
   );
 }
 
 class _FriendDialog extends StatefulWidget {
-  const _FriendDialog({this.initial});
+  const _FriendDialog({this.initial, this.contacts});
 
   final Friend? initial;
+  final ContactPicker? contacts;
 
   @override
   State<_FriendDialog> createState() => _FriendDialogState();
@@ -33,6 +40,18 @@ class _FriendDialogState extends State<_FriendDialog> {
     _name.dispose();
     _phone.dispose();
     super.dispose();
+  }
+
+  /// Подставляет имя и номер из выбранного контакта. Имя, которое человек
+  /// уже ввёл сам, не перезаписывается.
+  Future<void> _pickContact() async {
+    final picked = await widget.contacts!.pickPhone();
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (_name.text.trim().isEmpty) _name.text = picked.name;
+      _phone.text = picked.phone;
+      _showError = !isValidPhone(picked.phone);
+    });
   }
 
   void _save() {
@@ -69,6 +88,30 @@ class _FriendDialogState extends State<_FriendDialog> {
               placeholder: tr.friendPhone,
               keyboardType: TextInputType.phone,
             ),
+            if (widget.contacts != null)
+              CupertinoButton(
+                key: const Key('friend-from-contacts'),
+                padding: const EdgeInsets.only(top: 10),
+                minimumSize: Size.zero,
+                onPressed: _pickContact,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      CupertinoIcons.person_crop_circle,
+                      size: 18,
+                      color: c.ink,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        tr.friendFromContacts,
+                        style: t.callout.copyWith(color: c.ink),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (_showError) ...[
               const SizedBox(height: 8),
               Text(

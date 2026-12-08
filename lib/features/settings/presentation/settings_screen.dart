@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/links.dart';
+import '../../../core/services/contact_picker.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
@@ -35,6 +36,7 @@ class SettingsScreen extends StatelessWidget {
     required this.account,
     required this.plan,
     this.analytics = const NoAnalytics(),
+    this.contacts = const NativeContactPicker(),
     this.personal,
   });
 
@@ -45,6 +47,7 @@ class SettingsScreen extends StatelessWidget {
   final AccountController account;
   final PlanController plan;
   final AnalyticsService analytics;
+  final ContactPicker contacts;
 
   /// Блок «Под себя» (SOS, оформление, отчёт); строится снаружи из сессии.
   final Widget? personal;
@@ -227,7 +230,7 @@ class SettingsScreen extends StatelessWidget {
                         },
                       ),
                     ),
-                    _FriendRow(settings: settings),
+                    _FriendRow(settings: settings, contacts: contacts),
                   ],
                 ),
               ),
@@ -500,9 +503,10 @@ class _PriceSheetState extends State<_PriceSheet> {
 }
 
 class _FriendRow extends StatelessWidget {
-  const _FriendRow({required this.settings});
+  const _FriendRow({required this.settings, required this.contacts});
 
   final SettingsController settings;
+  final ContactPicker contacts;
 
   @override
   Widget build(BuildContext context) {
@@ -526,7 +530,11 @@ class _FriendRow extends StatelessWidget {
               ),
             ),
       onTap: () async {
-        final friend = await showFriendDialog(context, initial: f);
+        final friend = await showFriendDialog(
+          context,
+          initial: f,
+          contacts: contacts,
+        );
         if (friend != null) await settings.setFriend(friend);
       },
     );

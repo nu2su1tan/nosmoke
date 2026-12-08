@@ -26,3 +26,11 @@ Future<bool> openExternalUrl(String url) async {
     return false;
   }
 }
+
+/// Ссылка «скачать NoSmoke» для тех, кому отправили карточку. Страница
+/// (docs/get.html на GitHub Pages) сама открывает App Store или Google Play
+/// в зависимости от телефона получателя.
+const appDownloadUrl = 'https://nu2su1tan.github.io/nosmoke/get';
+
+/// Та же ссылка без схемы — короче, чтобы напечатать на карточке.
+const appDownloadLabel = 'nu2su1tan.github.io/nosmoke/get';

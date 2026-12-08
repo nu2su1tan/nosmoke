@@ -79,7 +79,13 @@
   "helperDoHeader": "What works",
   "helperDontHeader": "What doesn't",
   "helperShare": "Send them the numbers",
-  "helperShareText": "I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I'm not judging. I just want you healthy, and I'll help however I can. This app helps with quitting: NoSmoke.",
+  "helperCardTitle": "A card for them",
+  "helperCardCosts": "Smoking costs",
+  "helperCardPerYear": "a year",
+  "helperCardPerTenYears": "in 10 years",
+  "helperCardCta": "You can quit. It's easier together.",
+  "helperCardDownload": "Get NoSmoke:",
+  "helperShareText": "I did the math: smoking costs about {perYear} a year, {perTenYears} in 10 years. I'm not judging. I just want you healthy, and I'll help however I can. NoSmoke helps with quitting: {link}",
   "helperBack": "Back",
   "@helperShareText": {
     "placeholders": {
@@ -87,6 +93,9 @@
         "type": "String"
       },
       "perTenYears": {
+        "type": "String"
+      },
+      "link": {
         "type": "String"
       }
     }
@@ -158,7 +167,6 @@
   "progMessageFromLoved": "Message from someone close",
   "progWeeklyTitle": "Weekly summary",
   "progWeeklySub": "Wins, triggers, savings",
-  "progRelapseBtn": "I slipped",
   "progMaintenance": "Maintenance mode · {title}",
   "@progMaintenance": {
     "placeholders": {
@@ -358,6 +366,7 @@
   "friendName": "Name",
   "friendPhone": "Phone",
   "friendBadPhone": "Enter a valid number",
+  "friendFromContacts": "Choose from contacts",
   "relMsg": "It's part of the journey. You're {days} days into the program and saved {money}. Keep going!",
   "@relMsg": {
     "placeholders": {
