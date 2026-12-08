@@ -7,7 +7,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>NoSmoke records a voice message to yourself that you can play during a craving. The recording stays on your device.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>NoSmoke does not write anything to Health.</string>
+	<string>If you turn it on in SOS settings, NoSmoke saves your SOS breathing time as Mindful Minutes. Nothing else is written.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>

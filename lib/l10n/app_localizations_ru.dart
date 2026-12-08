@@ -2163,4 +2163,11 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get setPersonal => 'Под себя';
+
+  @override
+  String get sosHealthRow => 'Записывать дыхание в «Здоровье»';
+
+  @override
+  String get sosHealthFooter =>
+      'Время в SOS попадёт в Apple Health как «Минуты осознанности», если SOS был открыт хотя бы 30 секунд.';
 }

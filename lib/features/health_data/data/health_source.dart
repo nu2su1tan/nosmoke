@@ -11,7 +11,17 @@ enum HealthAccess { granted, denied, unavailable }
 abstract class HealthSource {
   Future<HealthAccess> connect();
   Future<List<DailyHealth>> daily(DateTime from, DateTime to);
+
+  /// Доступ на запись «минут осознанности» (только Apple Health).
+  Future<bool> allowMindfulWrite();
+
+  /// Записывает дыхание из SOS как «минуты осознанности».
+  Future<bool> logMindful(DateTime start, DateTime end);
 }
+
+/// Пишем в «Здоровье» только на iPhone: в Health Connect нет такого типа.
+bool get mindfulLoggingSupported =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
 /// Apple Health (iOS) и Health Connect (Android).
 ///
@@ -46,6 +56,40 @@ class PlatformHealthSource implements HealthSource {
     } catch (e) {
       debugPrint('Health connect failed: $e');
       return HealthAccess.unavailable;
+    }
+  }
+
+  @override
+  Future<bool> allowMindfulWrite() async {
+    if (!_supported || !Platform.isIOS) return false;
+    try {
+      if (!_configured) {
+        await _health.configure();
+        _configured = true;
+      }
+      return await _health.requestAuthorization(
+        const [HealthDataType.MINDFULNESS],
+        permissions: const [HealthDataAccess.WRITE],
+      );
+    } catch (e) {
+      debugPrint('Health write auth failed: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> logMindful(DateTime start, DateTime end) async {
+    if (!_supported || !Platform.isIOS) return false;
+    try {
+      return await _health.writeHealthData(
+        value: end.difference(start).inSeconds / 60,
+        type: HealthDataType.MINDFULNESS,
+        startTime: start,
+        endTime: end,
+      );
+    } catch (e) {
+      debugPrint('Health write failed: $e');
+      return false;
     }
   }
 

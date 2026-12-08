@@ -1344,5 +1344,7 @@
   "sosSetTipsFooter": "They'll come first in “What to do instead”. What works for you?",
   "sosSetTipHint": "E.g. eat an apple",
   "sosSetTipAdd": "Add a tip",
-  "setPersonal": "Make it yours"
+  "setPersonal": "Make it yours",
+  "sosHealthRow": "Log breathing to Health",
+  "sosHealthFooter": "Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds."
 }

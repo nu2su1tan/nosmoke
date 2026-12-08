@@ -164,6 +164,18 @@ class FakeHealthSource implements HealthSource {
 
   @override
   Future<List<DailyHealth>> daily(DateTime from, DateTime to) async => days;
+
+  bool mindfulAllowed = true;
+  final List<Duration> mindful = [];
+
+  @override
+  Future<bool> allowMindfulWrite() async => mindfulAllowed;
+
+  @override
+  Future<bool> logMindful(DateTime start, DateTime end) async {
+    mindful.add(end.difference(start));
+    return true;
+  }
 }
 
 class FakePurchaseService implements PurchaseService {

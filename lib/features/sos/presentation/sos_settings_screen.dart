@@ -8,6 +8,7 @@ import '../../../core/ui/app_text_field.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../l10n/tr.dart';
+import '../../health_data/data/health_source.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
 import '../data/sos_prefs_controller.dart';
@@ -57,6 +58,14 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
     _tip.clear();
   }
 
+  /// Бесплатно: это помощь, а не украшение.
+  Future<void> _toggleHealth(bool v) async {
+    if (v && !await widget.session.services.health.allowMindfulWrite()) {
+      return;
+    }
+    await _prefs.setLogToHealth(v);
+  }
+
   String _subtitle(BreathingTechnique t) => switch (t) {
     BreathingTechnique.calm => tr.brCalmSub,
     BreathingTechnique.box => tr.brBoxSub,
@@ -89,6 +98,22 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
                   ),
               ],
             ),
+            if (mindfulLoggingSupported)
+              AppSection(
+                padding: const EdgeInsets.only(top: 28),
+                footer: tr.sosHealthFooter,
+                children: [
+                  AppRow(
+                    title: tr.sosHealthRow,
+                    trailing: CupertinoSwitch(
+                      key: const Key('sos-health-switch'),
+                      value: _prefs.logToHealth,
+                      activeTrackColor: c.positive,
+                      onChanged: _toggleHealth,
+                    ),
+                  ),
+                ],
+              ),
             AppSection(
               padding: const EdgeInsets.only(top: 28),
               header: tr.sosSetTips,

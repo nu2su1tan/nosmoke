@@ -3704,6 +3704,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Make it yours'**
   String get setPersonal;
+
+  /// No description provided for @sosHealthRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Log breathing to Health'**
+  String get sosHealthRow;
+
+  /// No description provided for @sosHealthFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds.'**
+  String get sosHealthFooter;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

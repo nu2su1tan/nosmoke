@@ -2142,4 +2142,11 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get setPersonal => 'Make it yours';
+
+  @override
+  String get sosHealthRow => 'Log breathing to Health';
+
+  @override
+  String get sosHealthFooter =>
+      'Time in SOS goes to Apple Health as Mindful Minutes if SOS was open for at least 30 seconds.';
 }

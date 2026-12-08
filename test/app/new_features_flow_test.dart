@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/app/features.dart';
@@ -451,6 +452,42 @@ void main() {
         find.textContaining('Свои техники дыхания и советы в SOS'),
         findsWidgets,
       );
+      await _dispose(tester);
+    });
+  });
+
+  group('SOS breathing goes to Apple Health (iPhone only)', () {
+    Future<void> closeSos(WidgetTester tester) =>
+        _tap(tester, find.text('Закрыть').last);
+
+    testWidgets('the switch turns logging on; a quick peek is not logged', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      final env = await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('sos-settings-row')));
+      await _tap(tester, find.byKey(const Key('sos-health-switch')));
+      Navigator.of(tester.element(find.byKey(const Key('breath-box')))).pop();
+      await _settle(tester);
+      await _tab(tester, 'Главная');
+
+      // Открыли и сразу закрыли — не считается.
+      await _tap(tester, find.text('Хочу курить — помогите'));
+      await closeSos(tester);
+      expect(env.health.mindful, isEmpty);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('sos_prefs_v1'), contains('"health":true'));
+      await _dispose(tester);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    testWidgets('no Health switch on Android', (tester) async {
+      await _pump(tester);
+      await _tab(tester, 'Настройки');
+      await _tap(tester, find.byKey(const Key('sos-settings-row')));
+      expect(find.byKey(const Key('sos-health-switch')), findsNothing);
       await _dispose(tester);
     });
   });

@@ -17,6 +17,7 @@ import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../diary/domain/craving_entry.dart';
 import '../../diary/presentation/diary_controller.dart';
+import '../../health_data/data/health_source.dart';
 import '../../plans/domain/coping_plan.dart';
 import '../domain/breathing.dart';
 import '../../voice/presentation/voice_controller.dart';
@@ -40,8 +41,20 @@ List<String> get sosTips => [
   tr.sosTip5,
 ];
 
+/// Короче этого дыхание в «Здоровье» не записываем: SOS открыли случайно.
+const minMindful = Duration(seconds: 30);
+
+/// Записывает время в SOS как «минуты осознанности», если человек включил
+/// это в настройках SOS (только iPhone).
+Future<void> logBreathing(Session s, DateTime from, DateTime to) async {
+  if (!s.sosPrefs.logToHealth || !mindfulLoggingSupported) return;
+  if (to.difference(from) < minMindful) return;
+  await s.services.health.logMindful(from, to);
+}
+
 Future<void> openSos(BuildContext context, {required Session session}) async {
   session.services.analytics.log(Ev.sosOpened);
+  final openedAt = DateTime.now();
   final result = await Navigator.of(context).push<SosResult>(
     CupertinoPageRoute(
       fullscreenDialog: true,
@@ -51,6 +64,7 @@ Future<void> openSos(BuildContext context, {required Session session}) async {
   if (result != null) {
     session.services.analytics.log(Ev.sosResult, {'result': result.name});
   }
+  await logBreathing(session, openedAt, DateTime.now());
   if (result == SosResult.relapsed && context.mounted) {
     await showRelapseSheet(
       context,

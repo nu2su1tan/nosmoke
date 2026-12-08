@@ -2073,4 +2073,11 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get setPersonal => 'Өзіңе бейімде';
+
+  @override
+  String get sosHealthRow => 'Тыныс алуды «Денсаулыққа» жазу';
+
+  @override
+  String get sosHealthFooter =>
+      'SOS кемінде 30 секунд ашық болса, уақыт Apple Health-қа «Зейін минуттары» ретінде жазылады.';
 }

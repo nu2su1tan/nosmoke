@@ -14,6 +14,15 @@ class SosPrefsController extends ChangeNotifier {
 
   BreathingTechnique _technique = BreathingTechnique.calm;
   List<String> _tips = const [];
+  bool _logToHealth = false;
+
+  /// Записывать дыхание из SOS в Apple Health.
+  bool get logToHealth => _logToHealth;
+
+  Future<void> setLogToHealth(bool v) async {
+    _logToHealth = v;
+    await _save();
+  }
 
   BreathingTechnique get technique => _technique;
   List<String> get tips => _tips;
@@ -26,6 +35,7 @@ class SosPrefsController extends ChangeNotifier {
           BreathingTechnique.values.asNameMap()[j['technique']] ??
           BreathingTechnique.calm;
       _tips = [for (final t in (j['tips'] as List? ?? const [])) t as String];
+      _logToHealth = j['health'] as bool? ?? false;
     }
     notifyListeners();
   }
@@ -50,6 +60,7 @@ class SosPrefsController extends ChangeNotifier {
   Future<void> clear() async {
     _technique = BreathingTechnique.calm;
     _tips = const [];
+    _logToHealth = false;
     notifyListeners();
     await (await SharedPreferences.getInstance()).remove(_key);
   }
@@ -58,7 +69,11 @@ class SosPrefsController extends ChangeNotifier {
     notifyListeners();
     await (await SharedPreferences.getInstance()).setString(
       _key,
-      jsonEncode({'technique': _technique.name, 'tips': _tips}),
+      jsonEncode({
+        'technique': _technique.name,
+        'tips': _tips,
+        'health': _logToHealth,
+      }),
     );
   }
 }
