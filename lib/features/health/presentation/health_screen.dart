@@ -48,7 +48,11 @@ class _HealthScreenState extends State<HealthScreen> {
         ),
         SliverToBoxAdapter(
           child: _tab == 1
-              ? HealthMetricsTab(session: s)
+              ? HealthMetricsTab(
+                  health: s.healthData,
+                  plan: s.plan,
+                  quitDate: s.profile.quitDate,
+                )
               : ListenableBuilder(
                   listenable: Listenable.merge([s.relapses, s.smoked]),
                   builder: (context, _) => TickBuilder(

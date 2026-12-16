@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../app/session.dart';
 import '../../../core/ui/app_banner.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
@@ -8,24 +7,32 @@ import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_type.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
+import '../../plan/presentation/plan_controller.dart';
 import '../data/health_source.dart';
+import 'health_controller.dart';
 import '../../../l10n/tr.dart';
 
 /// Вкладка «Показатели»: реальные изменения пульса покоя и активности.
 class HealthMetricsTab extends StatelessWidget {
-  const HealthMetricsTab({super.key, required this.session});
+  const HealthMetricsTab({
+    super.key,
+    required this.health,
+    required this.plan,
+    required this.quitDate,
+  });
 
-  final Session session;
+  final HealthController health;
+  final PlanController plan;
+  final DateTime quitDate;
 
   @override
   Widget build(BuildContext context) {
-    final s = session;
     final t = context.type;
     return ListenableBuilder(
-      listenable: Listenable.merge([s.healthData, s.plan]),
+      listenable: Listenable.merge([health, plan]),
       builder: (context, _) {
-        final h = s.healthData;
-        if (!s.plan.can(PremiumFeature.healthMetrics)) {
+        final h = health;
+        if (!plan.can(PremiumFeature.healthMetrics)) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -43,7 +50,7 @@ class HealthMetricsTab extends StatelessWidget {
                   expand: false,
                   onPressed: () => requirePremium(
                     context,
-                    s.plan,
+                    plan,
                     PremiumFeature.healthMetrics,
                   ),
                 ),
@@ -79,7 +86,7 @@ class HealthMetricsTab extends StatelessWidget {
                   key: const Key('health-connect'),
                   label: tr.hdConnect,
                   icon: CupertinoIcons.heart_fill,
-                  onPressed: () => h.connect(s.profile.quitDate),
+                  onPressed: () => h.connect(quitDate),
                 ),
               ],
             ),

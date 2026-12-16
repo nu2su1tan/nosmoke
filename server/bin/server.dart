@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:nosmoke_server/app.dart';
 import 'package:nosmoke_server/coach_backend.dart';
 import 'package:nosmoke_server/db.dart';
+import 'package:nosmoke_server/premium.dart';
 import 'package:shelf/shelf_io.dart' as io;
 
 /// Запуск: ANTHROPIC_API_KEY=... PORT=8080 DATA_FILE=data.json dart run bin/server.dart
@@ -18,7 +19,23 @@ Future<void> main() async {
           models: _models(env['GEMINI_MODEL']) ?? geminiModels,
         )
       : null;
-  final handler = buildHandler(Db.load(env['DATA_FILE']), coach: backend);
+  final Db db;
+  try {
+    db = Db.load(env['DATA_FILE']);
+  } on CorruptDataError catch (e) {
+    stderr.writeln(e);
+    exit(1);
+  }
+  final rcKey = env['REVENUECAT_SECRET_KEY'] ?? '';
+  final handler = buildHandler(
+    db,
+    coach: backend,
+    // без ключа бесплатный лимит не проверяем (например, пока пейвол выключен)
+    premium: rcKey.isEmpty ? null : RevenueCatChecker(rcKey),
+    coachLimits: CoachLimits(
+      totalPerDay: int.tryParse(env['COACH_DAILY_LIMIT'] ?? '') ?? 1000,
+    ),
+  );
   final server = await io.serve(
     handler,
     InternetAddress.anyIPv4,

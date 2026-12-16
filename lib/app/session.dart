@@ -23,7 +23,7 @@ import '../features/health_data/data/health_source.dart';
 import '../features/health_data/presentation/health_controller.dart';
 import '../features/home_widget/data/widget_service.dart';
 import '../features/notifications/data/notification_service.dart';
-import '../features/notifications/data/reminder_scheduler.dart';
+import 'reminder_scheduler.dart';
 import '../features/plans/data/plans_store.dart';
 import '../features/appearance/data/app_icon_service.dart';
 import '../features/program/presentation/program_controller.dart';
@@ -230,7 +230,8 @@ class Session {
   CoachController newCoachChat() => CoachController(
     remote: () {
       final api = account.api;
-      return api == null ? null : RemoteCoach(api);
+      if (api == null) return null;
+      return RemoteCoach(api, purchaseUserId: services.purchases.appUserId);
     },
     context: () => coachContext(
       profile,

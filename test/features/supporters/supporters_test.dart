@@ -101,7 +101,7 @@ void main() {
 
   test('only three numbers leave the device', () async {
     await owner.syncProgress(snap(days: 12, avoided: 240));
-    final progress = server.db.progress[account.account!.userId]!;
+    final progress = server.db.progress[account.account!.userId]!.toJson();
     expect(progress['smokeFreeDays'], 12);
     expect(progress['daysInProgram'], 14);
     expect(progress['cigsAvoided'], 240);
@@ -134,7 +134,10 @@ void main() {
     'a gradual-ramp user reports 0 smoke-free days, not the ramp length',
     () async {
       await owner.syncProgress(snap(days: 9, streak: false));
-      expect(server.db.progress[account.account!.userId]!['smokeFreeDays'], 0);
+      expect(
+        server.db.progress[account.account!.userId]!.toJson()['smokeFreeDays'],
+        0,
+      );
     },
   );
 
@@ -269,7 +272,7 @@ void main() {
     final p = makeProfile(quitDate: DateTime(2026, 11, 1));
     final s = computeProgress(p, [], DateTime(2026, 11, 9, 12));
     await owner.syncProgress(s);
-    final stored = server.db.progress[account.account!.userId]!;
+    final stored = server.db.progress[account.account!.userId]!.toJson();
     expect(stored['smokeFreeDays'], 8);
     expect(stored['daysInProgram'], 8);
     expect(p.quitMode, QuitMode.cold);

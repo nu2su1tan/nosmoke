@@ -50,8 +50,12 @@ class ProgressScreen extends StatelessWidget {
         s.plan,
         s.supporters,
         s.settings,
+        s.account,
       ]),
+      // весь экран обновляем раз в полминуты, секунды нужны только таймеру
+      // в шапке, у него свой TickBuilder
       builder: (context, _) => TickBuilder(
+        interval: const Duration(seconds: 30),
         builder: (context, now) {
           final snap = s.progressNow(now);
           final profile = s.profile;
@@ -75,12 +79,14 @@ class ProgressScreen extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                       child: Text(formatLongDate(now), style: t.label),
                     ),
-                    _Hero(
-                      profile: profile,
-                      s: snap,
-                      now: now,
-                      smoked: s.smoked.countOn(now),
-                      limit: s.settings.dailyLimit,
+                    TickBuilder(
+                      builder: (context, t) => _Hero(
+                        profile: profile,
+                        s: s.progressNow(t),
+                        now: t,
+                        smoked: s.smoked.countOn(t),
+                        limit: s.settings.dailyLimit,
+                      ),
                     ),
                     if (risk != null)
                       AppBanner(

@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:nosmoke/features/account/data/account_store.dart';
 import 'package:nosmoke/features/account/presentation/account_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -57,6 +61,7 @@ void main() {
   test('default server url connects automatically on load', () async {
     final a = make(initialUrl: InProcessServer.baseUrl);
     await a.load();
+    await a.settled;
     expect(a.connected, isTrue);
   });
 
@@ -71,6 +76,7 @@ void main() {
     );
     final a = make(initialUrl: InProcessServer.baseUrl);
     await a.load();
+    await a.settled;
     expect(a.account!.baseUrl, InProcessServer.baseUrl);
     expect(server.db.users, hasLength(1));
     expect((await AccountStore().load())!.baseUrl, InProcessServer.baseUrl);
@@ -86,6 +92,7 @@ void main() {
     await AccountStore().save(mine);
     final a = make(initialUrl: InProcessServer.baseUrl);
     await a.load();
+    await a.settled;
     expect(a.account!.baseUrl, mine.baseUrl);
     expect(server.requests, isEmpty);
   });
@@ -117,6 +124,39 @@ void main() {
     await offline.deleteRemote();
     expect(offline.connected, isFalse);
     expect(await AccountStore().load(), isNull);
+  });
+
+  test('load does not wait for the network', () async {
+    final hang = Completer<http.Response>();
+    final a = AccountController(
+      AccountStore(),
+      clientFactory: () => MockClient((_) => hang.future),
+      initialUrl: InProcessServer.baseUrl,
+    );
+    await a.load().timeout(const Duration(seconds: 1));
+    expect(a.connected, isFalse);
+    hang.complete(http.Response('{}', 500));
+    await a.settled;
+  });
+
+  test('a deletion made offline is sent on the next launch', () async {
+    final a = make();
+    await a.connect(InProcessServer.baseUrl);
+    final offline = AccountController(
+      AccountStore(),
+      clientFactory: offlineClient,
+    );
+    await offline.load();
+    await offline.settled;
+    await offline.deleteRemote();
+    expect(server.db.users, hasLength(1));
+    expect(await AccountStore().pendingDeletions(), hasLength(1));
+
+    final next = make();
+    await next.load();
+    await next.settled;
+    expect(server.db.users, isEmpty);
+    expect(await AccountStore().pendingDeletions(), isEmpty);
   });
 
   test('corrupted stored account is ignored', () async {

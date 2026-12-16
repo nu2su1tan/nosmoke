@@ -90,7 +90,7 @@ void main() {
     expect(feed.posts, isEmpty);
     expect(feed.isReported(id), isTrue);
     expect(
-      (server.db.posts.single['reports'] as List),
+      (server.db.posts.values.single.toJson()['reports'] as List),
       contains(account.account!.userId),
     );
     // Одной жалобы мало, чтобы сервер скрыл пост, но у автора жалобы он

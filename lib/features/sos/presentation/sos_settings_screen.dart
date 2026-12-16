@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 
 import '../../../app/session.dart';
+import '../../health_data/data/health_source.dart';
+import '../../plan/presentation/plan_controller.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
@@ -8,7 +10,6 @@ import '../../../core/ui/app_text_field.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../l10n/tr.dart';
-import '../../health_data/data/health_source.dart';
 import '../../plan/domain/entitlements.dart';
 import '../../plan/presentation/paywall_screen.dart';
 import '../data/sos_prefs_controller.dart';
@@ -18,16 +19,27 @@ Future<void> openSosSettings(BuildContext context, Session session) =>
     Navigator.of(context).push<void>(
       CupertinoPageRoute(
         fullscreenDialog: true,
-        builder: (_) => SosSettingsScreen(session: session),
+        builder: (_) => SosSettingsScreen(
+          prefs: session.sosPrefs,
+          plan: session.plan,
+          health: session.services.health,
+        ),
       ),
     );
 
 /// Настройки SOS. «Спокойное» дыхание бесплатно; другие техники и свои
 /// советы — NoSmoke+. Пейвол только здесь, а не в самом SOS.
 class SosSettingsScreen extends StatefulWidget {
-  const SosSettingsScreen({super.key, required this.session});
+  const SosSettingsScreen({
+    super.key,
+    required this.prefs,
+    required this.plan,
+    required this.health,
+  });
 
-  final Session session;
+  final SosPrefsController prefs;
+  final PlanController plan;
+  final HealthSource health;
 
   @override
   State<SosSettingsScreen> createState() => _SosSettingsScreenState();
@@ -36,7 +48,7 @@ class SosSettingsScreen extends StatefulWidget {
 class _SosSettingsScreenState extends State<SosSettingsScreen> {
   final _tip = TextEditingController();
 
-  SosPrefsController get _prefs => widget.session.sosPrefs;
+  SosPrefsController get _prefs => widget.prefs;
 
   @override
   void dispose() {
@@ -45,7 +57,7 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
   }
 
   Future<bool> _premium() =>
-      requirePremium(context, widget.session.plan, PremiumFeature.sosCustom);
+      requirePremium(context, widget.plan, PremiumFeature.sosCustom);
 
   Future<void> _pick(BreathingTechnique t) async {
     if (!t.free && !await _premium()) return;
@@ -60,7 +72,7 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
 
   /// Бесплатно: это помощь, а не украшение.
   Future<void> _toggleHealth(bool v) async {
-    if (v && !await widget.session.services.health.allowMindfulWrite()) {
+    if (v && !await widget.health.allowMindfulWrite()) {
       return;
     }
     await _prefs.setLogToHealth(v);
@@ -90,9 +102,7 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
                 for (final b in BreathingTechnique.values)
                   AppRow(
                     key: Key('breath-${b.name}'),
-                    title:
-                        b.free ||
-                            widget.session.plan.can(PremiumFeature.sosCustom)
+                    title: b.free || widget.plan.can(PremiumFeature.sosCustom)
                         ? b.title
                         : '${b.title} · NoSmoke+',
                     subtitle: _subtitle(b),
@@ -165,7 +175,7 @@ class _SosSettingsScreenState extends State<SosSettingsScreen> {
                   ),
               ],
             ),
-            if (!widget.session.plan.can(PremiumFeature.sosCustom))
+            if (!widget.plan.can(PremiumFeature.sosCustom))
               Padding(
                 padding: const EdgeInsets.only(top: 16),
                 child: Text(tr.pwFreeForever, style: t.caption),

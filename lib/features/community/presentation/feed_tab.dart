@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Tooltip;
 
-import '../../../app/session.dart';
+import '../../account/presentation/account_controller.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_overlays.dart';
@@ -15,16 +15,17 @@ import 'connect_prompt.dart';
 import '../../../l10n/tr.dart';
 
 class FeedTab extends StatefulWidget {
-  const FeedTab({super.key, required this.session});
+  const FeedTab({super.key, required this.feed, required this.account});
 
-  final Session session;
+  final FeedController feed;
+  final AccountController account;
 
   @override
   State<FeedTab> createState() => _FeedTabState();
 }
 
 class _FeedTabState extends State<FeedTab> {
-  FeedController get feed => widget.session.feed;
+  FeedController get feed => widget.feed;
 
   @override
   void initState() {
@@ -39,7 +40,7 @@ class _FeedTabState extends State<FeedTab> {
   void didUpdateWidget(FeedTab old) {
     super.didUpdateWidget(old);
     // Новая сессия (после смены плана) приходит с пустой лентой.
-    if (old.session != widget.session) {
+    if (old.feed != widget.feed || old.account != widget.account) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) feed.refresh();
       });
@@ -48,13 +49,13 @@ class _FeedTabState extends State<FeedTab> {
 
   @override
   Widget build(BuildContext context) {
-    final s = widget.session;
+    final account = widget.account;
     return ListenableBuilder(
-      listenable: Listenable.merge([feed, s.account]),
+      listenable: Listenable.merge([feed, account]),
       builder: (context, _) {
-        if (!s.account.connected) {
+        if (!account.connected) {
           return ConnectPrompt(
-            session: s,
+            account: account,
             title: tr.cmFeedTitle,
             body: tr.cmFeedBody,
           );
@@ -70,7 +71,7 @@ class _FeedTabState extends State<FeedTab> {
                 children: [
                   Expanded(
                     child: Text(
-                      tr.cmYouAre(s.account.account!.nick),
+                      tr.cmYouAre(account.account!.nick),
                       style: t.label,
                     ),
                   ),

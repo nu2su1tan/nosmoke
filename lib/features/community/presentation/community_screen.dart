@@ -43,7 +43,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
         SliverToBoxAdapter(
           child: switch (communityEnabled ? _tab : 0) {
             0 => RewardsView(session: s),
-            1 => FeedTab(session: s),
+            1 => FeedTab(feed: s.feed, account: s.account),
             _ => SupportTab(session: s),
           },
         ),

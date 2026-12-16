@@ -249,6 +249,9 @@ class FakeHealthSource implements HealthSource {
 }
 
 class FakePurchaseService implements PurchaseService {
+  @override
+  Future<String?> appUserId() async => null;
+
   final StreamController<bool> _premium = StreamController<bool>.broadcast();
   final List<String> bought = [];
   int restores = 0;

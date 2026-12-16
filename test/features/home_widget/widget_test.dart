@@ -146,7 +146,10 @@ void main() {
       await sync.sync();
       expect(widgets.updates, hasLength(1));
       expect(widgets.updates.single.value, '5');
-      expect(server.db.progress[account.account!.userId]!['smokeFreeDays'], 5);
+      expect(
+        server.db.progress[account.account!.userId]!.toJson()['smokeFreeDays'],
+        5,
+      );
       sync.dispose();
     });
 

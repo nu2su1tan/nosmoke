@@ -915,9 +915,12 @@ void main() {
       expect(find.text('Неделя без сигарет!'), findsOneWidget);
       expect(env.server.db.posts, hasLength(1));
 
-      final id = env.server.db.posts.single['id'];
+      final id = env.server.db.posts.values.single.toJson()['id'];
       await _tap(tester, find.byKey(Key('like-$id')));
-      expect((env.server.db.posts.single['likes'] as List), hasLength(1));
+      expect(
+        (env.server.db.posts.values.single.toJson()['likes'] as List),
+        hasLength(1),
+      );
 
       await _tap(tester, find.byTooltip('Действия с постом'));
       await _tap(tester, find.text('Удалить'));
@@ -959,7 +962,10 @@ void main() {
       await _tap(tester, find.byTooltip('Действия с постом'));
       await _tap(tester, find.text('Пожаловаться'));
       expect(find.text('Чужой пост'), findsNothing);
-      expect((env.server.db.posts.single['reports'] as List), hasLength(1));
+      expect(
+        (env.server.db.posts.values.single.toJson()['reports'] as List),
+        hasLength(1),
+      );
       await _dispose(tester);
     });
 

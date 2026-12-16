@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../app/session.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_type.dart';
+import '../../account/presentation/account_controller.dart';
 import '../../account/presentation/server_dialog.dart';
 import '../../../l10n/tr.dart';
 
@@ -10,12 +10,12 @@ import '../../../l10n/tr.dart';
 class ConnectPrompt extends StatelessWidget {
   const ConnectPrompt({
     super.key,
-    required this.session,
+    required this.account,
     required this.title,
     required this.body,
   });
 
-  final Session session;
+  final AccountController account;
   final String title;
   final String body;
 
@@ -37,7 +37,7 @@ class ConnectPrompt extends StatelessWidget {
             style: AppButtonStyle.outlined,
             compact: true,
             expand: false,
-            onPressed: () => showServerDialog(context, session.account),
+            onPressed: () => showServerDialog(context, account),
           ),
         ],
       ),

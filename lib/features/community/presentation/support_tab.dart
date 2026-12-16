@@ -120,7 +120,7 @@ class _SupportTabState extends State<SupportTab> {
   Widget _closeOnes(BuildContext context) {
     if (!s.account.connected) {
       return ConnectPrompt(
-        session: s,
+        account: s.account,
         title: tr.cmLovedTitle,
         body: tr.cmLovedBody,
       );

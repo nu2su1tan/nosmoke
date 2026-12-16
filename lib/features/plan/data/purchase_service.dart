@@ -31,6 +31,9 @@ abstract class PurchaseService {
 
   Future<List<PremiumProduct>> products();
 
+  /// Анонимный id покупателя (для проверки подписки на нашем сервере).
+  Future<String?> appUserId();
+
   Future<PurchaseOutcome> buy(String productId);
 
   /// Восстанавливает покупки. Возвращает, активна ли подписка; null — ошибка.
@@ -133,6 +136,17 @@ class RevenueCatPurchaseService implements PurchaseService {
   }
 
   @override
+  Future<String?> appUserId() async {
+    if (!await _ready) return null;
+    try {
+      return await Purchases.appUserID;
+    } catch (e) {
+      debugPrint('App user id failed: $e');
+      return null;
+    }
+  }
+
+  @override
   Future<PurchaseOutcome> buy(String productId) async {
     final p = _cache[productId];
     if (p == null || !await _ready) return PurchaseOutcome.failed;
@@ -183,6 +197,9 @@ class NoPurchaseService implements PurchaseService {
 
   @override
   Future<List<PremiumProduct>> products() async => [];
+
+  @override
+  Future<String?> appUserId() async => null;
 
   @override
   Future<PurchaseOutcome> buy(String productId) async => PurchaseOutcome.failed;

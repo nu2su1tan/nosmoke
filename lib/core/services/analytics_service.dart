@@ -52,6 +52,7 @@ abstract class Ev {
   static const sosOpened = 'sos_opened';
   static const sosResult = 'sos_result';
   static const shareCard = 'share_card';
+  static const appError = 'app_error';
 }
 
 /// Страны, где аналитика по умолчанию выключена, пока человек не согласится

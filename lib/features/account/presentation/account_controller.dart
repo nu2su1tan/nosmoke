@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
@@ -28,6 +30,16 @@ class AccountController extends ChangeNotifier {
 
   RemoteAccount? _account;
   bool _busy = false;
+  bool _disposed = false;
+
+  // растёт при disconnect: ответ на старый /register после сброса не сохраняем
+  int _generation = 0;
+
+  Future<void> _settled = Future.value();
+
+  /// Завершается, когда закончилась фоновая работа, начатая в [load].
+  @visibleForTesting
+  Future<void> get settled => _settled;
   ConnectError? _error;
 
   RemoteAccount? get account => _account;
@@ -45,6 +57,41 @@ class AccountController extends ChangeNotifier {
   Future<void> load() async {
     _account = await _store.load();
     notifyListeners();
+    // Всё, что ходит в сеть, идёт фоном: load() ждёт запуск приложения.
+    _settled = _syncInBackground();
+    unawaited(_settled);
+  }
+
+  Future<void> _syncInBackground() async {
+    try {
+      await retryPendingDeletions(_http);
+      if (_disposed) return;
+      await _autoConnect();
+    } catch (e) {
+      debugPrint('Account sync failed: $e');
+    }
+  }
+
+  /// Досылает удаления аккаунтов, которые не дошли до сервера (не было сети).
+  static Future<void> retryPendingDeletions(http.Client client) async {
+    final store = AccountStore();
+    for (final a in await store.pendingDeletions()) {
+      final api = ApiClient(baseUrl: a.baseUrl, token: a.token, client: client);
+      if (await _tryDelete(api)) await store.removePendingDeletion(a.token);
+    }
+  }
+
+  /// true — на сервере данных больше нет (удалили сейчас или раньше).
+  static Future<bool> _tryDelete(ApiClient api) async {
+    try {
+      await api.delete('/account');
+      return true;
+    } on ApiException catch (e) {
+      return e.status == 401;
+    }
+  }
+
+  Future<void> _autoConnect() async {
     if (initialUrl.isEmpty) return;
     final stored = _account;
     // Учётку на локальном сервере разработки (localhost и т. п.) меняем на
@@ -83,8 +130,10 @@ class AccountController extends ChangeNotifier {
     _error = null;
     notifyListeners();
     final client = ApiClient(baseUrl: base, client: _http);
+    final gen = _generation;
     try {
       final j = await client.post('/register');
+      if (gen != _generation || _disposed) return false;
       _account = RemoteAccount(
         baseUrl: base,
         userId: j['userId'] as String,
@@ -105,27 +154,35 @@ class AccountController extends ChangeNotifier {
     }
   }
 
-  /// Удаляет данные пользователя на сервере (если получится) и локальную
-  /// учётку. Сбой сети не мешает локальному сбросу.
+  /// Удаляет данные пользователя на сервере и локальную учётку. Если сервер
+  /// недоступен, локально всё равно чистим, а токен откладываем и пробуем
+  /// удалить ещё раз при следующем запуске.
   Future<void> deleteRemote() async {
+    final a = _account;
     final client = api;
-    if (client != null) {
-      try {
-        await client.delete('/account');
-      } on ApiException {
-        // сервер недоступен: локальные данные всё равно очищаем
-      }
+    if (a != null && client != null) {
+      // сначала записываем намерение: если приложение убьют посреди запроса,
+      // удаление не потеряется
+      await _store.addPendingDeletion(a);
+      if (await _tryDelete(client)) await _store.removePendingDeletion(a.token);
     }
     await disconnect();
   }
 
   @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
   void dispose() {
+    _disposed = true;
     _http.close();
     super.dispose();
   }
 
   Future<void> disconnect() async {
+    _generation++;
     _account = null;
     _error = null;
     notifyListeners();

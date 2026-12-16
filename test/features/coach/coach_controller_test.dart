@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nosmoke/core/network/api_client.dart';
 import 'package:nosmoke/features/coach/data/coach_service.dart';
 import 'package:nosmoke/features/coach/domain/coach.dart';
 import 'package:nosmoke/features/coach/presentation/coach_controller.dart';
@@ -7,11 +8,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _Coach implements CoachService {
   int calls = 0;
   bool fail = false;
+  bool freeLimit = false;
 
   @override
   Future<String> reply(List<CoachMessage> history, String context) async {
     calls++;
     if (fail) throw Exception('down');
+    if (freeLimit) throw const ApiException(402, 'free_limit');
     return 'ok ${history.length}';
   }
 }
@@ -72,6 +75,25 @@ void main() {
     coach.fail = false;
     await c.send('b');
     expect(c.messages.last.text, 'ok 3');
+  });
+
+  test('402 from the server opens the paywall for a free user', () async {
+    final c = make();
+    await c.load();
+    await c.allow();
+    coach.freeLimit = true;
+    expect(await c.send('a'), CoachSend.limit);
+    expect(c.messages, isEmpty);
+    expect(c.sending, isFalse);
+  });
+
+  test('402 for someone already unlimited is a plain error, no loop', () async {
+    final c = make(unlimited: true);
+    await c.load();
+    await c.allow();
+    coach.freeLimit = true;
+    expect(await c.send('a'), CoachSend.sent);
+    expect(c.messages.last.error, isTrue);
   });
 
   test('NoSmoke+ has no limit; offline has no server', () async {

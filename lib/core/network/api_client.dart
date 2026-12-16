@@ -47,8 +47,12 @@ class ApiClient {
   Future<Map<String, dynamic>> get(String path, {Map<String, String>? query}) =>
       _send('GET', path, query: query);
 
-  Future<Map<String, dynamic>> post(String path, [Object? body]) =>
-      _send('POST', path, body: body);
+  Future<Map<String, dynamic>> post(
+    String path, [
+    Object? body,
+    Duration? timeout,
+    Map<String, String>? headers,
+  ]) => _send('POST', path, body: body, timeout: timeout, headers: headers);
 
   Future<Map<String, dynamic>> put(String path, [Object? body]) =>
       _send('PUT', path, body: body);
@@ -60,17 +64,22 @@ class ApiClient {
     String path, {
     Object? body,
     Map<String, String>? query,
+    Duration? timeout,
+    Map<String, String>? headers,
   }) async {
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);
     final request = http.Request(method, uri)
       ..headers['content-type'] = 'application/json; charset=utf-8';
     if (token != null) request.headers['x-user-token'] = token!;
+    if (headers != null) request.headers.addAll(headers);
     if (body != null) request.body = jsonEncode(body);
 
     final http.Response res;
     try {
       res = await http.Response.fromStream(
-        await _client.send(request).timeout(const Duration(seconds: 20)),
+        await _client
+            .send(request)
+            .timeout(timeout ?? const Duration(seconds: 20)),
       );
     } on TimeoutException {
       throw const ApiException(0, 'timeout');

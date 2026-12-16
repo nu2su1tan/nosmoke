@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/network/api_client.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/tr.dart';
 import '../data/coach_service.dart';
@@ -89,6 +90,14 @@ class CoachController extends ChangeNotifier {
       final reply = await service.reply(List.of(_messages), context());
       _messages.add(CoachMessage(CoachRole.assistant, reply));
       await _count();
+    } on ApiException catch (e) {
+      // 402: бесплатные ответы кончились по счёту сервера (например, после
+      // переустановки локальный счётчик пустой). Показываем пейвол.
+      if (e.status == 402 && !unlimited()) {
+        _messages.removeLast();
+        return CoachSend.limit;
+      }
+      _messages.add(CoachMessage(CoachRole.assistant, tr.coError, error: true));
     } catch (_) {
       _messages.add(CoachMessage(CoachRole.assistant, tr.coError, error: true));
     } finally {

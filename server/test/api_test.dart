@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:nosmoke_server/app.dart';
 import 'package:nosmoke_server/coach_backend.dart';
 import 'package:nosmoke_server/db.dart';
+import 'package:nosmoke_server/premium.dart';
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
 
@@ -23,6 +24,11 @@ class FakeCoach implements CoachBackend {
     lastContext = context;
     return 'Держись, тяга пройдёт.';
   }
+}
+
+class FakePremium implements PremiumChecker {
+  @override
+  Future<bool> isPremium(String? appUserId) async => appUserId == 'paid';
 }
 
 class Client {
@@ -623,7 +629,7 @@ void main() {
   });
 
   group('persistence', () {
-    test('state survives a restart; a corrupted file does not crash', () async {
+    test('state survives a restart', () async {
       final dir = Directory.systemTemp.createTempSync('nosmoke_db');
       addTearDown(() => dir.deleteSync(recursive: true));
       final path = '${dir.path}/data.json';
@@ -636,9 +642,160 @@ void main() {
       final again = Client(h2, a.token);
       final posts = (await again.call('GET', '/posts')).$2['posts'] as List;
       expect(posts.single['text'], 'Сохранится');
+    });
 
+    test('a corrupted file stops the load and is left untouched', () {
+      final dir = Directory.systemTemp.createTempSync('nosmoke_db');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final path = '${dir.path}/data.json';
       File(path).writeAsStringSync('{broken');
-      expect(() => Db.load(path), returnsNormally);
+      expect(() => Db.load(path), throwsA(isA<CorruptDataError>()));
+      expect(File(path).readAsStringSync(), '{broken');
+    });
+
+    test('sqlite: state survives a restart, deletes are persisted', () async {
+      final dir = Directory.systemTemp.createTempSync('nosmoke_db');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final path = '${dir.path}/data.db';
+
+      var d = Db.load(path);
+      var h = buildHandler(d, now: () => now, random: Random(7));
+      final a = await Client(h).register();
+      final b = await Client(h).register();
+      final kept = await a.call('POST', '/posts', {
+        'text': 'Сәлем, сохранится',
+      });
+      final id = kept.$2['id'];
+      await b.call('POST', '/posts/$id/like');
+      await b.call('POST', '/posts', {'text': 'удалится'});
+      expect((await b.call('DELETE', '/account')).$1, 200);
+      d.close();
+
+      d = Db.load(path);
+      addTearDown(d.close);
+      h = buildHandler(d, now: () => now, random: Random(8));
+      final posts =
+          (await Client(h, a.token).call('GET', '/posts')).$2['posts'] as List;
+      expect(posts.single['text'], 'Сәлем, сохранится');
+      expect(posts.single['likes'], 0);
+      expect((await Client(h, b.token).call('GET', '/posts')).$1, 401);
+    });
+
+    test('sqlite: imports an existing data.json once', () async {
+      final dir = Directory.systemTemp.createTempSync('nosmoke_db');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File('${dir.path}/data.json').writeAsStringSync(
+        jsonEncode({
+          'users': {
+            'u1': {'id': 'u1', 'token': 'old', 'nick': 'Тихий кедр 101'},
+          },
+          'posts': [
+            {
+              'id': 'p1',
+              'userId': 'u1',
+              'nick': 'Тихий кедр 101',
+              'text': 'старый',
+              'at': '2026-11-01',
+              'likes': [],
+              'reports': [],
+              'hidden': false,
+            },
+          ],
+          'comments': {
+            'p1': [
+              {
+                'id': 'c1',
+                'userId': 'u1',
+                'nick': 'x',
+                'text': 'коммент',
+                'at': '2026-11-02',
+              },
+            ],
+          },
+        }),
+      );
+      final path = '${dir.path}/data.db';
+      Db.load(path).close();
+      final d = Db.load(path);
+      addTearDown(d.close);
+      expect(d.userByToken('old')!.id, 'u1');
+      expect(d.posts['p1']!.text, 'старый');
+      expect(d.comments['p1']!.single.text, 'коммент');
+    });
+
+    test('sqlite: a broken data.json does not leave an empty .db behind', () {
+      final dir = Directory.systemTemp.createTempSync('nosmoke_db');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File('${dir.path}/data.json').writeAsStringSync('{broken');
+      expect(
+        () => Db.load('${dir.path}/data.db'),
+        throwsA(isA<CorruptDataError>()),
+      );
+      expect(File('${dir.path}/data.db').existsSync(), isFalse);
+    });
+  });
+
+  group('coach limits', () {
+    Handler make(CoachLimits lim) => buildHandler(
+      db,
+      coach: coach,
+      premium: FakePremium(),
+      coachLimits: lim,
+      now: () => now,
+      random: Random(3),
+    );
+    Future<int> ask(Handler h, String token, {String? rc}) async {
+      final res = await h(
+        Request(
+          'POST',
+          Uri.parse('http://localhost/coach'),
+          headers: {'x-user-token': token, 'x-rc-user': ?rc},
+          body: jsonEncode({
+            'messages': [
+              {'role': 'user', 'text': 'hi'},
+            ],
+          }),
+        ),
+      );
+      return res.statusCode;
+    }
+
+    test('free users get 3 replies a day, then 402', () async {
+      final h = make(const CoachLimits());
+      final a = await Client(h).register();
+      for (var i = 0; i < 3; i++) {
+        expect(await ask(h, a.token!), 200);
+      }
+      expect(await ask(h, a.token!), 402);
+      now = now.add(const Duration(days: 1, minutes: 1));
+      expect(await ask(h, a.token!), 200);
+    });
+
+    test('subscribers are not held to the free limit', () async {
+      final h = make(const CoachLimits());
+      final a = await Client(h).register();
+      for (var i = 0; i < 10; i++) {
+        expect(await ask(h, a.token!, rc: 'paid'), 200);
+      }
+    });
+
+    test('new accounts from the same IP share a free limit', () async {
+      final h = make(const CoachLimits(freePerIpDay: 4));
+      final a = await Client(h).register();
+      final b = await Client(h).register();
+      for (var i = 0; i < 3; i++) {
+        expect(await ask(h, a.token!), 200);
+      }
+      expect(await ask(h, b.token!), 200);
+      expect(await ask(h, b.token!), 402);
+    });
+
+    test('daily cap for the whole server applies to subscribers too', () async {
+      final h = make(const CoachLimits(totalPerDay: 2));
+      final a = await Client(h).register();
+      expect(await ask(h, a.token!, rc: 'paid'), 200);
+      expect(await ask(h, a.token!, rc: 'paid'), 200);
+      expect(await ask(h, a.token!, rc: 'paid'), 429);
     });
   });
 }

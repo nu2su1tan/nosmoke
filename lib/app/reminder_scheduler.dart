@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-import '../../diary/presentation/diary_controller.dart';
-import '../../plan/domain/maintenance.dart';
-import '../../plans/presentation/plans_controller.dart';
-import '../../profile/domain/profile.dart';
-import '../../progress/domain/progress.dart';
-import '../../relapse/presentation/relapse_controller.dart';
-import '../../settings/presentation/settings_controller.dart';
-import '../../smoked/presentation/smoked_controller.dart';
-import '../domain/reminder.dart';
-import 'notification_service.dart';
+import '../features/diary/presentation/diary_controller.dart';
+import '../features/plan/domain/maintenance.dart';
+import '../features/plans/presentation/plans_controller.dart';
+import '../features/profile/domain/profile.dart';
+import '../features/progress/domain/progress.dart';
+import '../features/relapse/presentation/relapse_controller.dart';
+import '../features/settings/presentation/settings_controller.dart';
+import '../features/smoked/presentation/smoked_controller.dart';
+import '../features/notifications/domain/reminder.dart';
+import '../features/notifications/data/notification_service.dart';
 
 /// Пересобирает расписание напоминаний при изменении дневника, срывов
 /// или настроек. В режиме закрепления (90+ дней) напоминаний меньше.

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +8,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/tr.dart';
 import '../core/ui/app_button.dart';
 import '../core/ui/app_type.dart';
+import '../features/account/presentation/account_controller.dart';
 import '../features/appearance/presentation/appearance_controller.dart';
 import '../features/home/presentation/home_shell.dart';
 import '../features/notifications/data/notification_service.dart';
@@ -45,6 +48,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     try {
       await _appearance.load();
       final profile = await _store.load();
+      if (profile == null) unawaited(_finishDeletions());
       final session = profile == null
           ? null
           : await Session.start(profile, _services);
@@ -61,6 +65,17 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
         _loading = false;
         _failed = true;
       });
+    }
+  }
+
+  Future<void> _finishDeletions() async {
+    final client = _services.httpClient();
+    try {
+      await AccountController.retryPendingDeletions(client);
+    } catch (e) {
+      debugPrint('Pending deletions failed: $e');
+    } finally {
+      client.close();
     }
   }
 
