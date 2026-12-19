@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../app/session.dart';
 import '../../../core/ui/app_banner.dart';
@@ -77,7 +78,9 @@ class HealthMetricsTab extends StatelessWidget {
                 const SizedBox(height: 16),
                 AppButton(
                   key: const Key('health-connect'),
-                  label: tr.hdConnect,
+                  label: defaultTargetPlatform == TargetPlatform.iOS
+                      ? tr.hdConnectApple
+                      : tr.hdConnect,
                   icon: CupertinoIcons.heart_fill,
                   onPressed: () => h.connect(s.profile.quitDate),
                 ),

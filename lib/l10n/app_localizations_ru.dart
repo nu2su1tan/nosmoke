@@ -876,7 +876,7 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get hdPlusBody =>
-      'Смотри, как менялся твой пульс покоя и активность после отказа от курения.';
+      'Подключи Apple Health или Health Connect и смотри, как менялись пульс покоя и шаги после отказа от курения.';
 
   @override
   String get learnMore => 'Подробнее';
@@ -897,7 +897,10 @@ class AppL10nRu extends AppL10n {
       'На этом устройстве данные о здоровье недоступны.';
 
   @override
-  String get hdConnect => 'Подключить здоровье';
+  String get hdConnect => 'Подключить Health Connect';
+
+  @override
+  String get hdConnectApple => 'Подключить Apple Health';
 
   @override
   String get hdTooLittle =>

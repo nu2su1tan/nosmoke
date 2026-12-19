@@ -862,7 +862,7 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get hdPlusBody =>
-      'Темекіні тастағаннан кейін тыныш күйдегі пульсің мен белсенділігің қалай өзгергенін көр.';
+      'Apple Health немесе Health Connect қосып, темекіні тастағаннан кейін тыныш күйдегі пульсің мен қадамдарың қалай өзгергенін көр.';
 
   @override
   String get learnMore => 'Толығырақ';
@@ -882,7 +882,10 @@ class AppL10nKk extends AppL10n {
   String get hdUnavailable => 'Бұл құрылғыда денсаулық деректері қолжетімсіз.';
 
   @override
-  String get hdConnect => 'Денсаулықты қосу';
+  String get hdConnect => 'Health Connect қосу';
+
+  @override
+  String get hdConnectApple => 'Apple Health қосу';
 
   @override
   String get hdTooLittle =>

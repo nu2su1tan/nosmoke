@@ -870,7 +870,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get hdPlusBody =>
-      'See how your resting heart rate and activity changed after quitting.';
+      'Connect Apple Health or Health Connect and see how your resting heart rate and steps changed after quitting.';
 
   @override
   String get learnMore => 'Learn more';
@@ -890,7 +890,10 @@ class AppL10nEn extends AppL10n {
   String get hdUnavailable => 'Health data isn\'t available on this device.';
 
   @override
-  String get hdConnect => 'Connect health data';
+  String get hdConnect => 'Connect Health Connect';
+
+  @override
+  String get hdConnectApple => 'Connect Apple Health';
 
   @override
   String get hdTooLittle =>

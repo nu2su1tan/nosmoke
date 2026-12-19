@@ -1632,7 +1632,7 @@ abstract class AppL10n {
   /// No description provided for @hdPlusBody.
   ///
   /// In en, this message translates to:
-  /// **'See how your resting heart rate and activity changed after quitting.'**
+  /// **'Connect Apple Health or Health Connect and see how your resting heart rate and steps changed after quitting.'**
   String get hdPlusBody;
 
   /// No description provided for @learnMore.
@@ -1668,8 +1668,14 @@ abstract class AppL10n {
   /// No description provided for @hdConnect.
   ///
   /// In en, this message translates to:
-  /// **'Connect health data'**
+  /// **'Connect Health Connect'**
   String get hdConnect;
+
+  /// No description provided for @hdConnectApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Apple Health'**
+  String get hdConnectApple;
 
   /// No description provided for @hdTooLittle.
   ///

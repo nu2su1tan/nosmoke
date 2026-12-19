@@ -14,6 +14,7 @@
   • SOS button for cravings: a 5-minute timer, breathing, ideas for what to do instead and your own reason to quit
   • Smoke-free counter: days, money saved, cigarettes not smoked, life regained
   • Health timeline: what happens in your body after 20 minutes, 8 hours, a day, a year
+  • Connect Apple Health to see how your resting heart rate and steps changed after quitting (read-only, data stays on your device)
   • Diary of cravings: the app finds your triggers and warns you before risky hours
   • Quit cold turkey or gradually, with a weekly plan
   • Achievements and challenges that keep you going
@@ -33,6 +34,7 @@
   • Кнопка SOS при тяге: таймер на 5 минут, дыхание, чем отвлечься и твоя причина бросить
   • Счётчик: дни без сигарет, сэкономленные деньги, не выкуренные сигареты, возвращённая жизнь
   • Таймлайн здоровья: что происходит в организме через 20 минут, 8 часов, сутки, год
+  • Подключи Apple Health и смотри, как менялись пульс покоя и шаги после отказа (только чтение, данные остаются на устройстве)
   • Дневник тяги: приложение находит твои триггеры и предупреждает перед опасным временем
   • Бросай сразу или постепенно, с планом по неделям
   • Достижения и челленджи, которые не дают остановиться
@@ -52,6 +54,7 @@
   • Құштарлық кезіндегі SOS түймесі: 5 минуттық таймер, тыныс алу, немен алаңдауға болады және тастау себебің
   • Санауыш: темекісіз күндер, үнемделген ақша, тартылмаған темекі, қайтарылған өмір
   • Денсаулық хронологиясы: 20 минуттан, 8 сағаттан, бір тәуліктен, бір жылдан кейін ағзада не болады
+  • Apple Health қосып, тастағаннан кейін тыныш күйдегі пульс пен қадамдар қалай өзгергенін көр (тек оқу, деректер құрылғыда қалады)
   • Құштарлық күнделігі: қосымша триггерлеріңді табады және қауіпті уақыт алдында ескертеді
   • Бірден немесе біртіндеп тастау, апталық жоспармен
   • Тоқтатпайтын жетістіктер мен челленджтер
