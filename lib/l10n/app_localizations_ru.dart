@@ -74,13 +74,7 @@ class AppL10nRu extends AppL10n {
   String get onbPackPrice => 'Цена пачки';
 
   @override
-  String get onbCigsPerPack => 'сигарет в пачке';
-
-  @override
   String get onbYearsTitle => 'Сколько лет ты куришь?';
-
-  @override
-  String get onbYears => 'лет';
 
   @override
   String get onbTriggersTitle => 'Когда тянет сильнее всего?';
@@ -135,12 +129,6 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get onbSumByWeek => 'Лимит в день по неделям';
-
-  @override
-  String get onbSumMonth => 'Сэкономишь за месяц';
-
-  @override
-  String get onbSumYear => 'Сэкономишь за год';
 
   @override
   String get onbSumReason => 'Твоя причина';
@@ -220,9 +208,6 @@ class AppL10nRu extends AppL10n {
   String get helperPerTenYears => 'За 10 лет';
 
   @override
-  String get helperTalkHeader => 'Как говорить об этом';
-
-  @override
   String get helperDo1 =>
       'Спроси, почему человек курит, и выслушай без осуждения.';
 
@@ -295,11 +280,6 @@ class AppL10nRu extends AppL10n {
       one: 'день',
     );
     return '$_temp0';
-  }
-
-  @override
-  String durDays(int d, String hms) {
-    return '$d д $hms';
   }
 
   @override
@@ -414,11 +394,6 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String progRelapses(int n) {
-    return ' · срывов: $n';
-  }
-
-  @override
   String get progLimitToday => 'Лимит на сегодня';
 
   @override
@@ -489,12 +464,6 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get sosTitle => 'Тяга пройдёт';
-
-  @override
-  String get sosTimeDone => 'Пять минут прошло';
-
-  @override
-  String get sosTimeLeft => 'Осталось';
 
   @override
   String get sosWeakened => 'Тяга должна ослабнуть. Получилось!';
@@ -625,15 +594,6 @@ class AppL10nRu extends AppL10n {
   String get setDisconnectMsg => 'Твои данные на сервере будут удалены.';
 
   @override
-  String get setSubscription => 'Подписка';
-
-  @override
-  String get setSubActive => 'Активна';
-
-  @override
-  String get setSubFeatures => 'Итоги недели, виджеты';
-
-  @override
   String get setData => 'Данные';
 
   @override
@@ -723,11 +683,6 @@ class AppL10nRu extends AppL10n {
   String get diaryAdd => 'Добавить запись';
 
   @override
-  String diaryEntries(int n) {
-    return 'Записи · $n';
-  }
-
-  @override
   String get diaryNoTrigger => 'Без триггера';
 
   @override
@@ -799,9 +754,6 @@ class AppL10nRu extends AppL10n {
   String get healthTabTimeline => 'Таймлайн';
 
   @override
-  String get healthTabAchievements => 'Достижения';
-
-  @override
   String get healthTabMetrics => 'Показатели';
 
   @override
@@ -870,16 +822,6 @@ class AppL10nRu extends AppL10n {
   @override
   String get hm9d =>
       'Риск ишемической болезни сердца вдвое ниже, чем у курильщика.';
-
-  @override
-  String get hdPlusTitle => 'Показатели здоровья в NoSmoke+';
-
-  @override
-  String get hdPlusBody =>
-      'Подключи Apple Health или Health Connect и смотри, как менялись пульс покоя и шаги после отказа от курения.';
-
-  @override
-  String get learnMore => 'Подробнее';
 
   @override
   String get hdRealTitle => 'Покажем реальный прогресс';
@@ -1077,29 +1019,6 @@ class AppL10nRu extends AppL10n {
       'Отмечай, что вызывает тягу: через пару недель приложение покажет твои закономерности.';
 
   @override
-  String get wrShareTitle => 'Моя неделя без сигарет:';
-
-  @override
-  String wrShareClean(int n, int total) {
-    return 'Дней без срывов: $n из $total';
-  }
-
-  @override
-  String wrShareAvoided(int n) {
-    return 'Не выкурено: $n';
-  }
-
-  @override
-  String wrShareSaved(String amount) {
-    return 'Сэкономлено: $amount';
-  }
-
-  @override
-  String wrShareCravings(int n, int total) {
-    return 'Тяга пережита: $n из $total';
-  }
-
-  @override
   String get wrTitle => 'Итоги недели';
 
   @override
@@ -1257,36 +1176,6 @@ class AppL10nRu extends AppL10n {
       'Регулярная активность снижает тягу и помогает не набрать вес, частую причину возвращения к курению.';
 
   @override
-  String get pfWeekly => 'Итоги недели';
-
-  @override
-  String get pfWidgets => 'Виджеты';
-
-  @override
-  String get pfHealth => 'Показатели здоровья';
-
-  @override
-  String get pwTitle => 'Больше поддержки, когда она нужна';
-
-  @override
-  String get pwFreeForever =>
-      'SOS, счётчик, дневник и напоминания остаются бесплатными навсегда.';
-
-  @override
-  String pwFeatureIncluded(String feature) {
-    return '«$feature» входит в подписку. SOS, счётчик, дневник и напоминания остаются бесплатными.';
-  }
-
-  @override
-  String get pwIncluded => 'Что входит';
-
-  @override
-  String get pwStoreDown => 'Магазин сейчас недоступен. Попробуй позже.';
-
-  @override
-  String get pwRestore => 'Восстановить покупки';
-
-  @override
   String get wgSoon => 'Скоро старт';
 
   @override
@@ -1429,9 +1318,6 @@ class AppL10nRu extends AppL10n {
   @override
   String get cmRules =>
       'Анонимно. Без ссылок и оскорблений. Нарушения можно скрыть жалобой.';
-
-  @override
-  String get retry2 => 'Повторить';
 
   @override
   String get cmQuiet =>
@@ -1661,16 +1547,6 @@ class AppL10nRu extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Помогает улучшать приложение: на каких шагах люди уходят, помогает ли SOS. Без имён, дневника и данных о здоровье.';
-
-  @override
-  String get pwLegal =>
-      'Подписка продлевается автоматически по указанной цене, если не отменить её минимум за 24 часа до конца периода. Оплата списывается с аккаунта магазина. Управлять подпиской и отменить её можно в настройках аккаунта магазина.';
-
-  @override
-  String get pwTerms => 'Условия использования';
-
-  @override
-  String get pwPrivacyPolicy => 'Политика конфиденциальности';
 
   @override
   String get setPrivacyPolicy => 'Политика конфиденциальности';

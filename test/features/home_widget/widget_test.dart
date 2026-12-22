@@ -3,7 +3,6 @@ import 'package:nosmoke/app/live_sync.dart';
 import 'package:nosmoke/features/account/data/account_store.dart';
 import 'package:nosmoke/features/account/presentation/account_controller.dart';
 import 'package:nosmoke/features/home_widget/domain/widget_snapshot.dart';
-import 'package:nosmoke/features/plan/presentation/plan_controller.dart';
 import 'package:nosmoke/features/profile/domain/profile.dart';
 import 'package:nosmoke/features/progress/domain/progress.dart';
 import 'package:nosmoke/features/relapse/data/relapse_store.dart';
@@ -107,7 +106,7 @@ void main() {
     late SmokedController smoked;
     late SupportersController supporters;
 
-    LiveSync make({bool paywall = false, FakePurchaseService? store}) =>
+    LiveSync make() =>
         LiveSync(
           profile: makeProfile(
             quitDate: DateTime.now().subtract(const Duration(days: 5)),
@@ -115,10 +114,6 @@ void main() {
           relapses: relapses,
           smoked: smoked,
           supporters: supporters,
-          plan: PlanController(
-            store ?? FakePurchaseService(),
-            paywall: paywall,
-          ),
           widgets: widgets,
           interval: const Duration(hours: 1),
         );
@@ -167,21 +162,6 @@ void main() {
       sync.dispose();
     });
 
-    test('widgets are a premium feature when the paywall is on', () async {
-      final store = FakePurchaseService();
-      final sync = make(paywall: true, store: store);
-      await sync.sync();
-      expect(widgets.updates, isEmpty);
-      // сводка для близких при этом всё равно уходит (это бесплатно)
-      expect(server.db.progress, isNotEmpty);
-
-      store.completePurchase();
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-      await sync.sync();
-      expect(widgets.updates, hasLength(1));
-      sync.dispose();
-    });
-
     test('after dispose nothing is sent', () async {
       final sync = make();
       sync.dispose();
@@ -199,7 +179,6 @@ void main() {
         relapses: relapses,
         smoked: smoked,
         supporters: offline,
-        plan: PlanController(FakePurchaseService(), paywall: false),
         widgets: widgets,
         interval: const Duration(hours: 1),
       );

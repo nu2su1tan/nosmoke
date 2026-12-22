@@ -15,5 +15,4 @@ class HelperCalc {
   double get perMonth => perDay * 30;
   double get perYear => perDay * 365;
   double get perTenYears => perYear * 10;
-  int get cigsPerYear => cigsPerDay * 365;
 }

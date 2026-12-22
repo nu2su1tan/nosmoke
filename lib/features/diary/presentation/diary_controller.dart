@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../../core/storage/json_list_store.dart';
 import '../domain/craving_entry.dart';
 import '../domain/diary_insights.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class DiaryController extends ChangeNotifier {
+class DiaryController extends ChangeNotifier with SafeNotifier {
   DiaryController(this._store);
 
   final JsonListStore<CravingEntry> _store;

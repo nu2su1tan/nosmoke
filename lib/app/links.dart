@@ -6,14 +6,6 @@ import 'package:url_launcher/url_launcher.dart';
 /// Без адреса ссылки в приложении скрыты.
 const privacyPolicyUrl = String.fromEnvironment('PRIVACY_URL');
 
-/// Условия использования. По умолчанию — стандартное лицензионное
-/// соглашение Apple (EULA), его принимают и в App Store, и в Google Play.
-const termsOfUseUrl = String.fromEnvironment(
-  'TERMS_URL',
-  defaultValue:
-      'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-);
-
 /// Открывает ссылку во внешнем браузере. false — не удалось.
 Future<bool> openExternalUrl(String url) async {
   try {

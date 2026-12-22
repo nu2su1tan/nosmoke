@@ -70,7 +70,10 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   Future<void> _onboardingDone(Profile p, bool reminders) async {
     await _store.save(p);
     final session = await Session.start(p, _services);
-    if (!mounted) return;
+    if (!mounted) {
+      session.dispose();
+      return;
+    }
     setState(() => _session = session);
     // Разрешение просим здесь, когда человек только что сам составил план.
     if (reminders) {
@@ -89,7 +92,10 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     if (old == null) return;
     await _store.save(updated);
     final session = await Session.start(updated, _services);
-    if (!mounted) return;
+    if (!mounted) {
+      session.dispose();
+      return;
+    }
     setState(() => _session = session);
     _disposeLater(old);
   }
@@ -143,6 +149,9 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
               analytics: _services.analytics,
             )
           : HomeShell(
+              // Новая сессия = новый State: иначе экран остался бы подписан
+              // на контроллеры старой сессии.
+              key: ObjectKey(session),
               session: session,
               onReset: _reset,
               onProfileChanged: _changeProfile,

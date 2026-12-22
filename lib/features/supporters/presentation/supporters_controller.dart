@@ -4,8 +4,9 @@ import '../../../core/network/api_client.dart';
 import '../../progress/domain/progress.dart';
 import '../data/supporters_repository.dart';
 import '../domain/supporters_models.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class SupportersController extends ChangeNotifier {
+class SupportersController extends ChangeNotifier with SafeNotifier {
   SupportersController(
     this._repoFactory, {
     this._seen = const SeenMarker(),
@@ -33,7 +34,6 @@ class SupportersController extends ChangeNotifier {
   bool get loading => _loading;
   String? get error => _error;
   bool get available => _repoFactory() != null;
-  bool get hasSupporters => _supporters.isNotEmpty;
 
   Future<void> refresh() async {
     final repo = _repoFactory();

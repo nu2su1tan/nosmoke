@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiException implements Exception {
@@ -28,6 +29,8 @@ String? normalizeServerUrl(String input) {
       uri.host.isEmpty) {
     return null;
   }
+  // В релизе токен не должен уходить по открытому каналу.
+  if (kReleaseMode && uri.scheme != 'https') return null;
   final path = uri.path.endsWith('/')
       ? uri.path.substring(0, uri.path.length - 1)
       : uri.path;

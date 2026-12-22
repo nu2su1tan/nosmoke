@@ -3,9 +3,10 @@ import 'package:flutter/foundation.dart';
 import '../../../core/network/api_client.dart';
 import '../data/feed_repository.dart';
 import '../domain/feed_models.dart';
+import '../../../core/utils/safe_notifier.dart';
 
 /// Состояние ленты. [repoFactory] возвращает null, если сервер не подключён.
-class FeedController extends ChangeNotifier {
+class FeedController extends ChangeNotifier with SafeNotifier {
   FeedController(this._repoFactory);
 
   final FeedRepository? Function() _repoFactory;
@@ -33,9 +34,14 @@ class FeedController extends ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      _posts = await repo.posts();
+      final posts = await repo.posts();
+      // Пожаловавшись на пост, автор не должен увидеть его после обновления.
+      _posts = posts.where((p) => !_reported.contains(p.id)).toList();
     } on ApiException catch (e) {
       _error = e.code;
+    } catch (_) {
+      // Неожиданный ответ сервера (не тот JSON и т.п.).
+      _error = 'server';
     } finally {
       _loading = false;
       notifyListeners();
@@ -84,8 +90,6 @@ class FeedController extends ChangeNotifier {
       }
     }
   }
-
-  bool isReported(String id) => _reported.contains(id);
 
   /// Пожаловаться: пост сразу скрывается у автора жалобы.
   Future<void> report(String id) async {

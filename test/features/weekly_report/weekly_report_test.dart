@@ -33,7 +33,6 @@ void main() {
     expect(r.cigsAvoided, greaterThan(0));
     expect(r.moneySaved, closeTo(r.cigsAvoided * 100, 0.01));
     expect(r.hardestWeekday, isNull);
-    expect(r.winRate, isNull);
     expect(r.suggestion, contains('Спокойная неделя'));
   });
 
@@ -54,7 +53,6 @@ void main() {
     final r = buildWeeklyReport(p, [], diary, [], now);
     expect(r.cravings, 4);
     expect(r.overcame, 3);
-    expect(r.winRate, 0.75);
     expect(r.hardestWeekday, DateTime.thursday); // 5 ноября — четверг
     expect(r.hardestWeekdayName, 'четверг');
     expect(r.topTrigger, Trigger.coffee);
@@ -89,15 +87,6 @@ void main() {
     expect(r.daysInWindow, 0);
     expect(r.cigsAvoided, 0);
     expect(r.moneySaved, 0);
-  });
-
-  test('share text', () {
-    final r = buildWeeklyReport(p, [], [e(DateTime(2026, 11, 5, 9))], [], now);
-    final text = buildWeeklyShareText(p, r);
-    expect(text, contains('Дней без срывов: 7 из 7'));
-    expect(text, contains('Тяга пережита: 1 из 1'));
-    expect(text, contains('₸'));
-    expect(text, endsWith('#NoSmoke'));
   });
 
   test('ties are not presented as the hardest day or the main trigger', () {

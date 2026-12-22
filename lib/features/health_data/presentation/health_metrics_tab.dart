@@ -2,13 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../app/session.dart';
-import '../../../core/ui/app_banner.dart';
 import '../../../core/ui/app_button.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_type.dart';
-import '../../plan/domain/entitlements.dart';
-import '../../plan/presentation/paywall_screen.dart';
 import '../data/health_source.dart';
 import '../../../l10n/tr.dart';
 
@@ -23,35 +20,9 @@ class HealthMetricsTab extends StatelessWidget {
     final s = session;
     final t = context.type;
     return ListenableBuilder(
-      listenable: Listenable.merge([s.healthData, s.plan]),
+      listenable: s.healthData,
       builder: (context, _) {
         final h = s.healthData;
-        if (!s.plan.can(PremiumFeature.healthMetrics)) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppBanner(
-                padding: EdgeInsets.fromLTRB(20, 24, 20, 0),
-                title: tr.hdPlusTitle,
-                body: tr.hdPlusBody,
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: AppButton(
-                  label: tr.learnMore,
-                  style: AppButtonStyle.outlined,
-                  compact: true,
-                  expand: false,
-                  onPressed: () => requirePremium(
-                    context,
-                    s.plan,
-                    PremiumFeature.healthMetrics,
-                  ),
-                ),
-              ),
-            ],
-          );
-        }
         if (!h.connected) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),

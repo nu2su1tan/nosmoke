@@ -57,7 +57,9 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Future<void> _initAchievements() async {
-    _seen = await _achievementsStore.load();
+    final seen = await _achievementsStore.load();
+    if (!mounted) return;
+    _seen = seen;
     _seenLoaded = true;
     final s = widget.session;
     s.relapses.addListener(_checkAchievements);
@@ -74,6 +76,8 @@ class _HomeShellState extends State<HomeShell> {
   /// уже полученные достижения молча отмечаются как виденные.
   Future<void> _checkAchievements() async {
     if (!_seenLoaded || _showingAchievement || !mounted) return;
+    // Во время стирания данных списки пустеют: это не повод что-то отмечать.
+    if (widget.session.isWiping) return;
     final all = computeAchievements(widget.session.progressNow());
     final first = _seen == null;
     final seen = _seen ?? <String>{};
@@ -132,7 +136,6 @@ class _HomeShellState extends State<HomeShell> {
             onReset: widget.onReset,
             onProfileChanged: widget.onProfileChanged,
             account: s.account,
-            plan: s.plan,
             analytics: s.services.analytics,
           ),
         ],

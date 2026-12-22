@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/storage/json_list_store.dart';
 import '../domain/savings_goal.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class GoalController extends ChangeNotifier {
+class GoalController extends ChangeNotifier with SafeNotifier {
   GoalController(this._store);
 
   final JsonListStore<SavingsGoal> _store;

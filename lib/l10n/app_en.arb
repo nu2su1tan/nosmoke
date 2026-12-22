@@ -21,9 +21,7 @@
   "onbPriceTitle": "How much does a pack cost?",
   "onbPriceSubtitle": "This is how we calculate how much money you'll save.",
   "onbPackPrice": "Pack price",
-  "onbCigsPerPack": "cigarettes per pack",
   "onbYearsTitle": "How many years have you smoked?",
-  "onbYears": "years",
   "onbTriggersTitle": "When are cravings strongest?",
   "onbTriggersSubtitle": "We'll send support before these moments. Pick everything that fits.",
   "onbMotivationTitle": "Why do you want to quit?",
@@ -41,8 +39,6 @@
   "onbSumStart": "Start",
   "onbSumMode": "Method",
   "onbSumByWeek": "Daily limit by week",
-  "onbSumMonth": "You'll save in a month",
-  "onbSumYear": "You'll save in a year",
   "onbSumReason": "Your reason",
   "onbAdvice": "Tip",
   "onbDoctor": "With this much smoking history, it's worth discussing nicotine replacement therapy with a doctor. It improves your chances of success.",
@@ -68,7 +64,6 @@
   "helperPerMonth": "Per month",
   "helperPerYear": "Per year",
   "helperPerTenYears": "In 10 years",
-  "helperTalkHeader": "How to talk about it",
   "helperDo1": "Ask why they smoke and listen without judging.",
   "helperDo2": "Say you care about them, not that smoking is bad.",
   "helperDo3": "Offer concrete help: walk together, be the person they can call.",
@@ -106,17 +101,6 @@
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "durDays": "{d} d {hms}",
-  "@durDays": {
-    "placeholders": {
-      "d": {
-        "type": "int"
-      },
-      "hms": {
-        "type": "String"
       }
     }
   },
@@ -220,14 +204,6 @@
       }
     }
   },
-  "progRelapses": " · slips: {n}",
-  "@progRelapses": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "progLimitToday": "Today's limit",
   "progDayQuitOn": "Program day: {n}. You quit completely on {date}.",
   "@progDayQuitOn": {
@@ -286,8 +262,6 @@
   "sosPhoneFail": "Couldn't open the phone",
   "sosOvercameSnack": "Well done! Another craving behind you.",
   "sosTitle": "The craving will pass",
-  "sosTimeDone": "Five minutes passed",
-  "sosTimeLeft": "Remaining",
   "sosWeakened": "The craving should fade. You did it.",
   "sosLasts": "A craving usually lasts 3–5 minutes. Just ride it out.",
   "sosInhale": "Inhale…",
@@ -342,9 +316,6 @@
   "setDisconnectSub": "Posts, links and summary will be deleted from the server",
   "setDisconnectQ": "Disconnect the server?",
   "setDisconnectMsg": "Your data on the server will be deleted.",
-  "setSubscription": "Subscription",
-  "setSubActive": "Active",
-  "setSubFeatures": "Weekly summary, widgets",
   "setData": "Data",
   "setReset": "Start over",
   "setResetSub": "Deletes your profile, diary and slips",
@@ -390,14 +361,6 @@
   "goalDelete": "Delete goal",
   "diaryTitle": "Diary",
   "diaryAdd": "Add entry",
-  "diaryEntries": "Entries · {n}",
-  "@diaryEntries": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "diaryNoTrigger": "No trigger",
   "diaryStrength": " · strength {n}/5",
   "@diaryStrength": {
@@ -459,7 +422,6 @@
   "riskPlan": "Get a plan ready.",
   "healthTitle": "Health",
   "healthTabTimeline": "Timeline",
-  "healthTabAchievements": "Achievements",
   "healthTabMetrics": "Metrics",
   "healthTimelineLater": "The timeline starts when you fully quit.",
   "healthUnlocked": "Unlocked {n} of {total}",
@@ -491,9 +453,6 @@
   "hm8d": "Lung function noticeably improves.",
   "hm9t": "1 year",
   "hm9d": "The risk of coronary heart disease is half that of a smoker.",
-  "hdPlusTitle": "Health metrics in NoSmoke+",
-  "hdPlusBody": "Connect Apple Health or Health Connect and see how your resting heart rate and steps changed after quitting.",
-  "learnMore": "Learn more",
   "hdRealTitle": "We'll show real progress",
   "hdRealBody": "Connect Apple Health or Health Connect: we only read resting heart rate and steps and compare the period before quitting with the last two weeks. Data stays on your device.",
   "hdDenied": "Access not granted. Allow reading in your health settings.",
@@ -633,45 +592,6 @@
   },
   "wrAdviceCalm": "A calm week. Keep it up. If the craving returns, note it in the diary.",
   "wrAdviceTrack": "Note what triggers your cravings: in a couple of weeks the app will show your patterns.",
-  "wrShareTitle": "My smoke-free week:",
-  "wrShareClean": "Days without slips: {n} of {total}",
-  "@wrShareClean": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "wrShareAvoided": "Not smoked: {n}",
-  "@wrShareAvoided": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "wrShareSaved": "Saved: {amount}",
-  "@wrShareSaved": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "wrShareCravings": "Cravings overcome: {n} of {total}",
-  "@wrShareCravings": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "wrTitle": "Weekly summary",
   "wrOf": " of {n}",
   "@wrOf": {
@@ -757,22 +677,6 @@
   "mt3b": "Open the Health section once a week: visible progress sustains motivation better than willpower.",
   "mt4t": "Keep moving",
   "mt4b": "Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.",
-  "pfWeekly": "Weekly summary",
-  "pfWidgets": "Widgets",
-  "pfHealth": "Health metrics",
-  "pwTitle": "More support when you need it",
-  "pwFreeForever": "SOS, the counter, the diary and reminders stay free forever.",
-  "pwFeatureIncluded": "\"{feature}\" is part of the subscription. SOS, the counter, the diary and reminders stay free.",
-  "@pwFeatureIncluded": {
-    "placeholders": {
-      "feature": {
-        "type": "String"
-      }
-    }
-  },
-  "pwIncluded": "What's included",
-  "pwStoreDown": "The store is unavailable right now. Try again later.",
-  "pwRestore": "Restore purchases",
   "wgSoon": "Starting soon",
   "wgSaved": "Saved: {amount}",
   "@wgSaved": {
@@ -895,7 +799,6 @@
   },
   "cmWrite": "Write",
   "cmRules": "Anonymous. No links or insults. Violations can be hidden with a report.",
-  "retry2": "Try again",
   "cmQuiet": "Quiet so far. Be the first: share how your day is going.",
   "cmFeed": "Feed",
   "cmPostActions": "Post actions",
@@ -986,9 +889,6 @@
   "setPrivacy": "Privacy",
   "setAnalytics": "Anonymous usage statistics",
   "setAnalyticsSub": "Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.",
-  "pwLegal": "Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.",
-  "pwTerms": "Terms of use",
-  "pwPrivacyPolicy": "Privacy policy",
   "setPrivacyPolicy": "Privacy policy",
   "curSearch": "Name or code",
   "curSuggested": "Suggested",

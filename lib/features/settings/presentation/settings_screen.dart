@@ -17,8 +17,6 @@ import '../../profile/domain/profile.dart';
 import '../../account/presentation/account_controller.dart';
 import '../../../app/features.dart';
 import '../../account/presentation/server_dialog.dart';
-import '../../plan/presentation/paywall_screen.dart';
-import '../../plan/presentation/plan_controller.dart';
 import '../../profile/domain/currencies.dart';
 import '../../profile/presentation/currency_picker.dart';
 import 'friend_dialog.dart';
@@ -33,7 +31,6 @@ class SettingsScreen extends StatelessWidget {
     required this.onReset,
     required this.onProfileChanged,
     required this.account,
-    required this.plan,
     this.analytics = const NoAnalytics(),
   });
 
@@ -42,7 +39,6 @@ class SettingsScreen extends StatelessWidget {
   final Future<void> Function() onReset;
   final Future<void> Function(Profile profile) onProfileChanged;
   final AccountController account;
-  final PlanController plan;
   final AnalyticsService analytics;
 
   Future<void> _pickLimit(BuildContext context, int current) async {
@@ -348,28 +344,6 @@ class SettingsScreen extends StatelessWidget {
                             if (ok) await account.deleteRemote();
                           },
                         ),
-                    ],
-                  ),
-                ),
-              if (plan.paywall)
-                ListenableBuilder(
-                  listenable: plan,
-                  builder: (context, _) => AppSection(
-                    header: tr.setSubscription,
-                    children: [
-                      AppRow(
-                        title: 'NoSmoke+',
-                        subtitle: plan.isPremium
-                            ? tr.setSubActive
-                            : tr.setSubFeatures,
-                        trailing: const _Value('', chevron: true),
-                        onTap: () => Navigator.of(context).push<void>(
-                          CupertinoPageRoute(
-                            fullscreenDialog: true,
-                            builder: (_) => PaywallScreen(plan: plan),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),

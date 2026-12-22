@@ -4,6 +4,7 @@ import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
+import 'package:nosmoke/features/home/presentation/home_shell.dart';
 import 'package:nosmoke/features/sos/presentation/sos_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -446,6 +447,24 @@ void main() {
     await _openTab(tester, 'Главная');
     expect(find.textContaining('сом'), findsWidgets);
     expect(find.textContaining('₸'), findsNothing);
+    await _dispose(tester);
+  });
+
+  testWidgets('profile change gives HomeShell a fresh State', (tester) async {
+    // Регрессия: старый State оставался подписан на контроллеры прежней
+    // сессии, и достижения переставали срабатывать.
+    await _pumpHome(tester);
+    final before = tester.state(find.byType(HomeShell));
+
+    await _openTab(tester, 'Настройки');
+    await tester.tap(find.text('Валюта'));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('currency-KGS')));
+    await _settle(tester);
+    await _settle(tester);
+
+    final after = tester.state(find.byType(HomeShell));
+    expect(after, isNot(same(before)));
     await _dispose(tester);
   });
 

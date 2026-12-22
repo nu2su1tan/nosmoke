@@ -12,16 +12,6 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('limit state', () {
-    test('ok / last / reached', () {
-      expect(limitState(0, 5), LimitState.ok);
-      expect(limitState(3, 5), LimitState.ok);
-      expect(limitState(4, 5), LimitState.last);
-      expect(limitState(5, 5), LimitState.reached);
-      expect(limitState(7, 5), LimitState.reached);
-      expect(limitState(0, 1), LimitState.last);
-      expect(limitState(0, 0), LimitState.reached);
-    });
-
     test('smokedOn counts only the given calendar day', () {
       final e = [
         SmokedEntry(at: DateTime(2026, 3, 1, 0, 5)),

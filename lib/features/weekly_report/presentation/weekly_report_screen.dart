@@ -8,8 +8,6 @@ import '../../../core/ui/app_section.dart';
 import '../../../core/ui/app_type.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
-import '../../plan/domain/entitlements.dart';
-import '../../plan/presentation/paywall_screen.dart';
 import '../../../core/services/analytics_service.dart';
 import '../../progress/domain/week.dart';
 import '../../progress/presentation/share_card.dart';
@@ -19,14 +17,6 @@ import '../../../l10n/tr.dart';
 import '../../diary/domain/craving_entry.dart';
 
 Future<void> openWeeklyReport(BuildContext context, Session session) async {
-  if (!await requirePremium(
-    context,
-    session.plan,
-    PremiumFeature.weeklyReport,
-  )) {
-    return;
-  }
-  if (!context.mounted) return;
   await Navigator.of(context).push<void>(
     CupertinoPageRoute(
       fullscreenDialog: true,

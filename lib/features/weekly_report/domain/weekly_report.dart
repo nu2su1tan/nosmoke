@@ -55,9 +55,6 @@ class WeeklyReport {
 
   String? get hardestWeekdayName =>
       hardestWeekday == null ? null : _weekdayNames[hardestWeekday! - 1];
-
-  /// Доля побед над тягой, 0..1 (null, если тяг не было).
-  double? get winRate => cravings == 0 ? null : overcame / cravings;
 }
 
 /// Итоги последних 7 дней (включая сегодня).
@@ -163,17 +160,4 @@ String _suggest({
     return tr.wrAdviceCalm;
   }
   return tr.wrAdviceTrack;
-}
-
-/// Текст итогов для отправки друзьям.
-String buildWeeklyShareText(Profile p, WeeklyReport r) {
-  final lines = <String>[
-    tr.wrShareTitle,
-    tr.wrShareClean(r.cleanDays, r.daysInWindow),
-    tr.wrShareAvoided(r.cigsAvoided),
-    tr.wrShareSaved(p.money(r.moneySaved)),
-    if (r.cravings > 0) tr.wrShareCravings(r.overcame, r.cravings),
-    '#NoSmoke',
-  ];
-  return lines.join('\n');
 }

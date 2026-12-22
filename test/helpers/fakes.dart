@@ -10,8 +10,6 @@ import 'package:nosmoke/features/health_data/data/health_source.dart';
 import 'package:nosmoke/features/health_data/domain/health_metrics.dart';
 import 'package:nosmoke/features/home_widget/data/widget_service.dart';
 import 'package:nosmoke/features/home_widget/domain/widget_snapshot.dart';
-import 'package:nosmoke/features/plan/data/purchase_service.dart';
-import 'package:nosmoke/features/plan/domain/entitlements.dart';
 import 'package:nosmoke/core/services/phone_dialer.dart';
 import 'package:nosmoke/core/services/analytics_service.dart';
 import 'package:nosmoke/core/services/share_service.dart';
@@ -133,41 +131,6 @@ class FakeHealthSource implements HealthSource {
   Future<List<DailyHealth>> daily(DateTime from, DateTime to) async => days;
 }
 
-class FakePurchaseService implements PurchaseService {
-  final StreamController<bool> _premium = StreamController<bool>.broadcast();
-  final List<String> bought = [];
-  int restores = 0;
-  List<PremiumProduct> available = const [
-    PremiumProduct(
-      id: 'nosmoke_premium_monthly',
-      title: 'Месяц',
-      price: '299 ₸',
-    ),
-    PremiumProduct(id: 'nosmoke_premium_yearly', title: 'Год', price: '1990 ₸'),
-  ];
-
-  /// Имитирует успешную покупку.
-  void completePurchase() => _premium.add(true);
-
-  @override
-  Stream<bool> get premiumChanges => _premium.stream;
-
-  @override
-  Future<List<PremiumProduct>> products() async => available;
-
-  @override
-  Future<bool> buy(String productId) async {
-    bought.add(productId);
-    return true;
-  }
-
-  @override
-  Future<void> restore() async => restores++;
-
-  @override
-  void dispose() => _premium.close();
-}
-
 /// HTTP-клиент, который никуда не ходит: любой запрос — «нет связи».
 http.Client offlineClient() =>
     MockClient((_) async => throw http.ClientException('offline'));
@@ -177,21 +140,17 @@ Services makeServices({
   FakeDialer? dialer,
   FakeSharer? sharer,
   FakeAnalytics? analytics,
-  FakePurchaseService? purchases,
   FakeHealthSource? health,
   FakeWidgetService? widgets,
   http.Client Function()? httpClient,
-  bool paywall = false,
 }) => Services(
   notifications: notifications ?? FakeNotificationService(),
   dialer: dialer ?? FakeDialer(),
   sharer: sharer ?? FakeSharer(),
   analytics: analytics ?? FakeAnalytics(),
-  purchases: purchases ?? FakePurchaseService(),
   health: health ?? FakeHealthSource(),
   widgets: widgets ?? FakeWidgetService(),
   httpClient: httpClient ?? offlineClient,
-  paywall: paywall,
 );
 
 Profile makeProfile({

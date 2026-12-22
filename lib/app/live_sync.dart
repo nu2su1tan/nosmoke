@@ -4,8 +4,6 @@ import 'package:flutter/foundation.dart';
 
 import '../features/home_widget/data/widget_service.dart';
 import '../features/home_widget/domain/widget_snapshot.dart';
-import '../features/plan/domain/entitlements.dart';
-import '../features/plan/presentation/plan_controller.dart';
 import '../features/profile/domain/profile.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/relapse/presentation/relapse_controller.dart';
@@ -21,7 +19,6 @@ class LiveSync {
     required this.relapses,
     required this.smoked,
     required this.supporters,
-    required this.plan,
     required this.widgets,
     this.interval = const Duration(minutes: 15),
   }) {
@@ -34,7 +31,6 @@ class LiveSync {
   final RelapseController relapses;
   final SmokedController smoked;
   final SupportersController supporters;
-  final PlanController plan;
   final WidgetService widgets;
   final Duration interval;
 
@@ -53,12 +49,10 @@ class LiveSync {
     );
     try {
       await supporters.syncProgress(s);
-      if (plan.can(PremiumFeature.widgets)) {
-        final snap = buildWidgetSnapshot(profile, s, now);
-        if (snap != _lastWidget) {
-          _lastWidget = snap;
-          await widgets.update(snap);
-        }
+      final snap = buildWidgetSnapshot(profile, s, now);
+      if (snap != _lastWidget) {
+        _lastWidget = snap;
+        await widgets.update(snap);
       }
     } catch (e) {
       debugPrint('Live sync failed: $e');

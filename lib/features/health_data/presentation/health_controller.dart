@@ -3,8 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/health_source.dart';
 import '../domain/health_metrics.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class HealthController extends ChangeNotifier {
+class HealthController extends ChangeNotifier with SafeNotifier {
   HealthController(this._source);
 
   static const _key = 'health_connected_v1';

@@ -69,7 +69,7 @@ void main() {
 
     await owner.refresh();
     expect(owner.supporters.single.nick, friend.nick);
-    expect(owner.hasSupporters, isTrue);
+    expect(owner.supporters, isNotEmpty);
   });
 
   test('accepting a code as the supporter', () async {

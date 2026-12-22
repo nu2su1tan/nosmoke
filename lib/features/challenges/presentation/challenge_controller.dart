@@ -4,8 +4,9 @@ import '../../../core/storage/json_list_store.dart';
 import '../../diary/presentation/diary_controller.dart';
 import '../../relapse/presentation/relapse_controller.dart';
 import '../domain/challenge.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class ChallengeController extends ChangeNotifier {
+class ChallengeController extends ChangeNotifier with SafeNotifier {
   ChallengeController(this._store, this._diary, this._relapses) {
     _diary.addListener(evaluate);
     _relapses.addListener(evaluate);

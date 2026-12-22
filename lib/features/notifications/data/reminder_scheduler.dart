@@ -24,6 +24,7 @@ class ReminderScheduler {
     diary.addListener(refresh);
     settings.addListener(refresh);
     relapses.addListener(refresh);
+    smoked.addListener(refresh);
   }
 
   final Profile profile;
@@ -49,7 +50,13 @@ class ReminderScheduler {
     );
   }
 
-  Future<void> refresh() async {
+  /// Обновления идут строго по очереди: иначе два параллельных вызова могут
+  /// перемешать «отменить всё» и «запланировать» и оставить лишнее напоминание.
+  Future<void> _queue = Future.value();
+
+  Future<void> refresh() => _queue = _queue.then((_) => _refresh());
+
+  Future<void> _refresh() async {
     if (_disposed || !settings.notificationsEnabled) return;
     try {
       await service.schedule(currentPlan);
@@ -65,5 +72,6 @@ class ReminderScheduler {
     diary.removeListener(refresh);
     settings.removeListener(refresh);
     relapses.removeListener(refresh);
+    smoked.removeListener(refresh);
   }
 }

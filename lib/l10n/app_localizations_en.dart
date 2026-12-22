@@ -74,13 +74,7 @@ class AppL10nEn extends AppL10n {
   String get onbPackPrice => 'Pack price';
 
   @override
-  String get onbCigsPerPack => 'cigarettes per pack';
-
-  @override
   String get onbYearsTitle => 'How many years have you smoked?';
-
-  @override
-  String get onbYears => 'years';
 
   @override
   String get onbTriggersTitle => 'When are cravings strongest?';
@@ -134,12 +128,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get onbSumByWeek => 'Daily limit by week';
-
-  @override
-  String get onbSumMonth => 'You\'ll save in a month';
-
-  @override
-  String get onbSumYear => 'You\'ll save in a year';
 
   @override
   String get onbSumReason => 'Your reason';
@@ -219,9 +207,6 @@ class AppL10nEn extends AppL10n {
   String get helperPerTenYears => 'In 10 years';
 
   @override
-  String get helperTalkHeader => 'How to talk about it';
-
-  @override
   String get helperDo1 => 'Ask why they smoke and listen without judging.';
 
   @override
@@ -289,11 +274,6 @@ class AppL10nEn extends AppL10n {
       one: 'day',
     );
     return '$_temp0';
-  }
-
-  @override
-  String durDays(int d, String hms) {
-    return '$d d $hms';
   }
 
   @override
@@ -409,11 +389,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String progRelapses(int n) {
-    return ' · slips: $n';
-  }
-
-  @override
   String get progLimitToday => 'Today\'s limit';
 
   @override
@@ -483,12 +458,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get sosTitle => 'The craving will pass';
-
-  @override
-  String get sosTimeDone => 'Five minutes passed';
-
-  @override
-  String get sosTimeLeft => 'Remaining';
 
   @override
   String get sosWeakened => 'The craving should fade. You did it.';
@@ -620,15 +589,6 @@ class AppL10nEn extends AppL10n {
   String get setDisconnectMsg => 'Your data on the server will be deleted.';
 
   @override
-  String get setSubscription => 'Subscription';
-
-  @override
-  String get setSubActive => 'Active';
-
-  @override
-  String get setSubFeatures => 'Weekly summary, widgets';
-
-  @override
   String get setData => 'Data';
 
   @override
@@ -718,11 +678,6 @@ class AppL10nEn extends AppL10n {
   String get diaryAdd => 'Add entry';
 
   @override
-  String diaryEntries(int n) {
-    return 'Entries · $n';
-  }
-
-  @override
   String get diaryNoTrigger => 'No trigger';
 
   @override
@@ -794,9 +749,6 @@ class AppL10nEn extends AppL10n {
   String get healthTabTimeline => 'Timeline';
 
   @override
-  String get healthTabAchievements => 'Achievements';
-
-  @override
   String get healthTabMetrics => 'Metrics';
 
   @override
@@ -864,16 +816,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get hm9d =>
       'The risk of coronary heart disease is half that of a smoker.';
-
-  @override
-  String get hdPlusTitle => 'Health metrics in NoSmoke+';
-
-  @override
-  String get hdPlusBody =>
-      'Connect Apple Health or Health Connect and see how your resting heart rate and steps changed after quitting.';
-
-  @override
-  String get learnMore => 'Learn more';
 
   @override
   String get hdRealTitle => 'We\'ll show real progress';
@@ -1064,29 +1006,6 @@ class AppL10nEn extends AppL10n {
       'Note what triggers your cravings: in a couple of weeks the app will show your patterns.';
 
   @override
-  String get wrShareTitle => 'My smoke-free week:';
-
-  @override
-  String wrShareClean(int n, int total) {
-    return 'Days without slips: $n of $total';
-  }
-
-  @override
-  String wrShareAvoided(int n) {
-    return 'Not smoked: $n';
-  }
-
-  @override
-  String wrShareSaved(String amount) {
-    return 'Saved: $amount';
-  }
-
-  @override
-  String wrShareCravings(int n, int total) {
-    return 'Cravings overcome: $n of $total';
-  }
-
-  @override
   String get wrTitle => 'Weekly summary';
 
   @override
@@ -1245,37 +1164,6 @@ class AppL10nEn extends AppL10n {
       'Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.';
 
   @override
-  String get pfWeekly => 'Weekly summary';
-
-  @override
-  String get pfWidgets => 'Widgets';
-
-  @override
-  String get pfHealth => 'Health metrics';
-
-  @override
-  String get pwTitle => 'More support when you need it';
-
-  @override
-  String get pwFreeForever =>
-      'SOS, the counter, the diary and reminders stay free forever.';
-
-  @override
-  String pwFeatureIncluded(String feature) {
-    return '\"$feature\" is part of the subscription. SOS, the counter, the diary and reminders stay free.';
-  }
-
-  @override
-  String get pwIncluded => 'What\'s included';
-
-  @override
-  String get pwStoreDown =>
-      'The store is unavailable right now. Try again later.';
-
-  @override
-  String get pwRestore => 'Restore purchases';
-
-  @override
   String get wgSoon => 'Starting soon';
 
   @override
@@ -1418,9 +1306,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get cmRules =>
       'Anonymous. No links or insults. Violations can be hidden with a report.';
-
-  @override
-  String get retry2 => 'Try again';
 
   @override
   String get cmQuiet =>
@@ -1649,16 +1534,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.';
-
-  @override
-  String get pwLegal =>
-      'Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.';
-
-  @override
-  String get pwTerms => 'Terms of use';
-
-  @override
-  String get pwPrivacyPolicy => 'Privacy policy';
 
   @override
   String get setPrivacyPolicy => 'Privacy policy';

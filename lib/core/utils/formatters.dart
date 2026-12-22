@@ -24,16 +24,6 @@ String formatDate(DateTime d) =>
 
 String two(int n) => n.toString().padLeft(2, '0');
 
-/// «3 д 04:15:09» / «04:15:09»
-String formatDuration(Duration d, {bool withDays = true}) {
-  final days = d.inDays;
-  final h = d.inHours % 24;
-  final m = d.inMinutes % 60;
-  final s = d.inSeconds % 60;
-  final hms = '${two(h)}:${two(m)}:${two(s)}';
-  return withDays && days > 0 ? tr.durDays(days, hms) : hms;
-}
-
 /// «4 дн 10 ч 05 мин» / «10 ч 05 мин»: длительность с единицами, без секунд,
 /// чтобы её нельзя было принять за время суток.
 String formatSpan(Duration d) {

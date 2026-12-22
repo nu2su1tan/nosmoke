@@ -225,23 +225,11 @@ abstract class AppL10n {
   /// **'Pack price'**
   String get onbPackPrice;
 
-  /// No description provided for @onbCigsPerPack.
-  ///
-  /// In en, this message translates to:
-  /// **'cigarettes per pack'**
-  String get onbCigsPerPack;
-
   /// No description provided for @onbYearsTitle.
   ///
   /// In en, this message translates to:
   /// **'How many years have you smoked?'**
   String get onbYearsTitle;
-
-  /// No description provided for @onbYears.
-  ///
-  /// In en, this message translates to:
-  /// **'years'**
-  String get onbYears;
 
   /// No description provided for @onbTriggersTitle.
   ///
@@ -344,18 +332,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Daily limit by week'**
   String get onbSumByWeek;
-
-  /// No description provided for @onbSumMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll save in a month'**
-  String get onbSumMonth;
-
-  /// No description provided for @onbSumYear.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll save in a year'**
-  String get onbSumYear;
 
   /// No description provided for @onbSumReason.
   ///
@@ -507,12 +483,6 @@ abstract class AppL10n {
   /// **'In 10 years'**
   String get helperPerTenYears;
 
-  /// No description provided for @helperTalkHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'How to talk about it'**
-  String get helperTalkHeader;
-
   /// No description provided for @helperDo1.
   ///
   /// In en, this message translates to:
@@ -608,12 +578,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{n, plural, one{day} other{days}}'**
   String daysUnit(int n);
-
-  /// No description provided for @durDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{d} d {hms}'**
-  String durDays(int d, String hms);
 
   /// No description provided for @agoJustNow.
   ///
@@ -801,12 +765,6 @@ abstract class AppL10n {
   /// **'Program day: {n}'**
   String progDay(int n);
 
-  /// No description provided for @progRelapses.
-  ///
-  /// In en, this message translates to:
-  /// **' · slips: {n}'**
-  String progRelapses(int n);
-
   /// No description provided for @progLimitToday.
   ///
   /// In en, this message translates to:
@@ -932,18 +890,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The craving will pass'**
   String get sosTitle;
-
-  /// No description provided for @sosTimeDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Five minutes passed'**
-  String get sosTimeDone;
-
-  /// No description provided for @sosTimeLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get sosTimeLeft;
 
   /// No description provided for @sosWeakened.
   ///
@@ -1185,24 +1131,6 @@ abstract class AppL10n {
   /// **'Your data on the server will be deleted.'**
   String get setDisconnectMsg;
 
-  /// No description provided for @setSubscription.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscription'**
-  String get setSubscription;
-
-  /// No description provided for @setSubActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Active'**
-  String get setSubActive;
-
-  /// No description provided for @setSubFeatures.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly summary, widgets'**
-  String get setSubFeatures;
-
   /// No description provided for @setData.
   ///
   /// In en, this message translates to:
@@ -1371,12 +1299,6 @@ abstract class AppL10n {
   /// **'Add entry'**
   String get diaryAdd;
 
-  /// No description provided for @diaryEntries.
-  ///
-  /// In en, this message translates to:
-  /// **'Entries · {n}'**
-  String diaryEntries(int n);
-
   /// No description provided for @diaryNoTrigger.
   ///
   /// In en, this message translates to:
@@ -1490,12 +1412,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Timeline'**
   String get healthTabTimeline;
-
-  /// No description provided for @healthTabAchievements.
-  ///
-  /// In en, this message translates to:
-  /// **'Achievements'**
-  String get healthTabAchievements;
 
   /// No description provided for @healthTabMetrics.
   ///
@@ -1622,24 +1538,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The risk of coronary heart disease is half that of a smoker.'**
   String get hm9d;
-
-  /// No description provided for @hdPlusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Health metrics in NoSmoke+'**
-  String get hdPlusTitle;
-
-  /// No description provided for @hdPlusBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect Apple Health or Health Connect and see how your resting heart rate and steps changed after quitting.'**
-  String get hdPlusBody;
-
-  /// No description provided for @learnMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn more'**
-  String get learnMore;
 
   /// No description provided for @hdRealTitle.
   ///
@@ -1922,36 +1820,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Note what triggers your cravings: in a couple of weeks the app will show your patterns.'**
   String get wrAdviceTrack;
-
-  /// No description provided for @wrShareTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My smoke-free week:'**
-  String get wrShareTitle;
-
-  /// No description provided for @wrShareClean.
-  ///
-  /// In en, this message translates to:
-  /// **'Days without slips: {n} of {total}'**
-  String wrShareClean(int n, int total);
-
-  /// No description provided for @wrShareAvoided.
-  ///
-  /// In en, this message translates to:
-  /// **'Not smoked: {n}'**
-  String wrShareAvoided(int n);
-
-  /// No description provided for @wrShareSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved: {amount}'**
-  String wrShareSaved(String amount);
-
-  /// No description provided for @wrShareCravings.
-  ///
-  /// In en, this message translates to:
-  /// **'Cravings overcome: {n} of {total}'**
-  String wrShareCravings(int n, int total);
 
   /// No description provided for @wrTitle.
   ///
@@ -2241,60 +2109,6 @@ abstract class AppL10n {
   /// **'Regular activity reduces cravings and helps avoid weight gain, a common reason for going back to smoking.'**
   String get mt4b;
 
-  /// No description provided for @pfWeekly.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly summary'**
-  String get pfWeekly;
-
-  /// No description provided for @pfWidgets.
-  ///
-  /// In en, this message translates to:
-  /// **'Widgets'**
-  String get pfWidgets;
-
-  /// No description provided for @pfHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'Health metrics'**
-  String get pfHealth;
-
-  /// No description provided for @pwTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'More support when you need it'**
-  String get pwTitle;
-
-  /// No description provided for @pwFreeForever.
-  ///
-  /// In en, this message translates to:
-  /// **'SOS, the counter, the diary and reminders stay free forever.'**
-  String get pwFreeForever;
-
-  /// No description provided for @pwFeatureIncluded.
-  ///
-  /// In en, this message translates to:
-  /// **'\"{feature}\" is part of the subscription. SOS, the counter, the diary and reminders stay free.'**
-  String pwFeatureIncluded(String feature);
-
-  /// No description provided for @pwIncluded.
-  ///
-  /// In en, this message translates to:
-  /// **'What\'s included'**
-  String get pwIncluded;
-
-  /// No description provided for @pwStoreDown.
-  ///
-  /// In en, this message translates to:
-  /// **'The store is unavailable right now. Try again later.'**
-  String get pwStoreDown;
-
-  /// No description provided for @pwRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore purchases'**
-  String get pwRestore;
-
   /// No description provided for @wgSoon.
   ///
   /// In en, this message translates to:
@@ -2528,12 +2342,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Anonymous. No links or insults. Violations can be hidden with a report.'**
   String get cmRules;
-
-  /// No description provided for @retry2.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get retry2;
 
   /// No description provided for @cmQuiet.
   ///
@@ -2930,24 +2738,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.'**
   String get setAnalyticsSub;
-
-  /// No description provided for @pwLegal.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscription renews automatically at the price shown until you cancel it at least 24 hours before the end of the period. Payment is charged to your store account. You can manage or cancel it in your store account settings.'**
-  String get pwLegal;
-
-  /// No description provided for @pwTerms.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of use'**
-  String get pwTerms;
-
-  /// No description provided for @pwPrivacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy policy'**
-  String get pwPrivacyPolicy;
 
   /// No description provided for @setPrivacyPolicy.
   ///

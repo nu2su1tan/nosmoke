@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/network/api_client.dart';
 import '../data/account_store.dart';
+import '../../../core/utils/safe_notifier.dart';
 
 /// Адрес сервера по умолчанию (для продакшена):
 /// flutter build ... --dart-define=SERVER_URL=https://api.example.com
@@ -12,7 +15,7 @@ enum ConnectError { invalidUrl, network, server }
 
 /// Подключение к серверу сообщества. Работает анонимно: сервер выдаёт
 /// псевдоним и токен, никаких личных данных не нужно.
-class AccountController extends ChangeNotifier {
+class AccountController extends ChangeNotifier with SafeNotifier {
   AccountController(
     this._store, {
     http.Client Function()? clientFactory,
@@ -27,12 +30,10 @@ class AccountController extends ChangeNotifier {
   late final http.Client _http = _clientFactory();
 
   RemoteAccount? _account;
-  bool _busy = false;
   ConnectError? _error;
 
   RemoteAccount? get account => _account;
   bool get connected => _account != null;
-  bool get busy => _busy;
   ConnectError? get error => _error;
 
   /// Клиент для запросов или null, если сервер не подключён.
@@ -45,7 +46,10 @@ class AccountController extends ChangeNotifier {
   Future<void> load() async {
     _account = await _store.load();
     notifyListeners();
-    if (_account == null && initialUrl.isNotEmpty) await connect(initialUrl);
+    // Сеть не должна задерживать запуск приложения: подключаемся фоном.
+    if (_account == null && initialUrl.isNotEmpty) {
+      unawaited(connect(initialUrl));
+    }
   }
 
   /// Подключается к серверу [url]. Если уже есть учётка на этом адресе, она
@@ -58,7 +62,6 @@ class AccountController extends ChangeNotifier {
       return false;
     }
     if (_account?.baseUrl == base) return true;
-    _busy = true;
     _error = null;
     notifyListeners();
     final client = ApiClient(baseUrl: base, client: _http);
@@ -79,7 +82,6 @@ class AccountController extends ChangeNotifier {
       _error = ConnectError.server;
       return false;
     } finally {
-      _busy = false;
       notifyListeners();
     }
   }

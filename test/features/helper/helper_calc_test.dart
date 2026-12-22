@@ -8,7 +8,6 @@ void main() {
     expect(c.perMonth, 30000);
     expect(c.perYear, 365000);
     expect(c.perTenYears, 3650000);
-    expect(c.cigsPerYear, 7300);
   });
 
   test('пачка из нуля сигарет не даёт деления на ноль', () {

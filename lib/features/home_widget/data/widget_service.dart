@@ -53,14 +53,3 @@ class HomeWidgetService implements WidgetService {
     }
   }
 }
-
-class NoWidgetService implements WidgetService {
-  @override
-  Stream<Uri?> get clicks => const Stream.empty();
-
-  @override
-  Future<Uri?> launchUri() async => null;
-
-  @override
-  Future<void> update(WidgetSnapshot s) async {}
-}

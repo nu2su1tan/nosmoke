@@ -51,12 +51,13 @@ void main() {
     expect(await a.connect('https://nowhere.test'), isFalse);
     expect(a.error, ConnectError.network);
     expect(a.connected, isFalse);
-    expect(a.busy, isFalse);
   });
 
   test('default server url connects automatically on load', () async {
     final a = make(initialUrl: InProcessServer.baseUrl);
     await a.load();
+    // Подключение идёт фоном и не задерживает запуск: ждём его завершения.
+    await pumpEventQueue();
     expect(a.connected, isTrue);
   });
 

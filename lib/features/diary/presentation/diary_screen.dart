@@ -199,12 +199,13 @@ class _EntrySheetState extends State<_EntrySheet> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final tr in Trigger.values)
+              for (final trigger in Trigger.values)
                 AppChip(
-                  label: tr.label,
-                  selected: _trigger == tr,
-                  onTap: () =>
-                      setState(() => _trigger = _trigger == tr ? null : tr),
+                  label: trigger.label,
+                  selected: _trigger == trigger,
+                  onTap: () => setState(
+                    () => _trigger = _trigger == trigger ? null : trigger,
+                  ),
                 ),
             ],
           ),

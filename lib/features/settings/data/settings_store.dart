@@ -59,6 +59,5 @@ class SettingsStore {
     await prefs.remove('achievements_seen_v1');
     await prefs.remove(_friendNameKey);
     await prefs.remove(_friendPhoneKey);
-    await prefs.remove('coach_ai_v1'); // осталось от старых версий
   }
 }

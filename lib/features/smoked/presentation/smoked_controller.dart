@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/storage/json_list_store.dart';
 import '../domain/smoked_entry.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class SmokedController extends ChangeNotifier {
+class SmokedController extends ChangeNotifier with SafeNotifier {
   SmokedController(this._store);
 
   final JsonListStore<SmokedEntry> _store;

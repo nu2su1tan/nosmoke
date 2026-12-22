@@ -18,9 +18,6 @@ import '../features/health_data/presentation/health_controller.dart';
 import '../features/home_widget/data/widget_service.dart';
 import '../features/notifications/data/notification_service.dart';
 import '../features/notifications/data/reminder_scheduler.dart';
-import '../features/plan/data/purchase_service.dart';
-import '../features/plan/domain/entitlements.dart';
-import '../features/plan/presentation/plan_controller.dart';
 import '../features/profile/domain/profile.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/relapse/data/relapse_store.dart';
@@ -40,28 +37,19 @@ class Services {
     this.dialer = const UrlLauncherDialer(),
     this.sharer = const SharePlusService(),
     this.analytics = const NoAnalytics(),
-    PurchaseService? purchases,
     HealthSource? health,
     WidgetService? widgets,
     this.httpClient = http.Client.new,
-    this.paywall = paywallEnabled,
-  }) : purchases =
-           purchases ??
-           (paywall ? StorePurchaseService() : NoPurchaseService()),
-       health = health ?? PlatformHealthSource(),
+  }) : health = health ?? PlatformHealthSource(),
        widgets = widgets ?? HomeWidgetService();
 
   final NotificationService notifications;
   final PhoneDialer dialer;
   final ShareService sharer;
   final AnalyticsService analytics;
-  final PurchaseService purchases;
   final HealthSource health;
   final WidgetService widgets;
   final http.Client Function() httpClient;
-
-  /// Включена ли подписка (в тестах включается явно).
-  final bool paywall;
 }
 
 /// Всё состояние, которое существует, пока профиль создан.
@@ -74,7 +62,6 @@ class Session {
     required this.goals,
     required this.settings,
     required this.challenges,
-    required this.plan,
     required this.account,
     required this.feed,
     required this.supporters,
@@ -91,7 +78,6 @@ class Session {
   final GoalController goals;
   final SettingsController settings;
   final ChallengeController challenges;
-  final PlanController plan;
   final AccountController account;
   final FeedController feed;
   final SupportersController supporters;
@@ -99,6 +85,12 @@ class Session {
   final ReminderScheduler scheduler;
   final LiveSync liveSync;
   final Services services;
+
+  bool _wiping = false;
+
+  /// Идёт стирание данных: экраны не должны реагировать на пустеющие списки
+  /// (например, показывать достижения).
+  bool get isWiping => _wiping;
 
   static Future<Session> start(Profile profile, Services services) async {
     final diary = DiaryController(diaryStore());
@@ -109,7 +101,6 @@ class Session {
       SettingsStore(),
       services.notifications,
     );
-    final plan = PlanController(services.purchases, paywall: services.paywall);
     final account = AccountController(
       AccountStore(),
       clientFactory: services.httpClient,
@@ -121,7 +112,6 @@ class Session {
       smoked.load(),
       goals.load(),
       settings.load(),
-      plan.load(),
       account.load(),
       healthData.load(),
     ]);
@@ -149,7 +139,6 @@ class Session {
       relapses: relapses,
       smoked: smoked,
       supporters: supporters,
-      plan: plan,
       widgets: services.widgets,
     );
     await scheduler.refresh();
@@ -163,7 +152,6 @@ class Session {
       goals: goals,
       settings: settings,
       challenges: challenges,
-      plan: plan,
       account: account,
       feed: feed,
       supporters: supporters,
@@ -184,6 +172,7 @@ class Session {
 
   /// Стирает все пользовательские данные, в том числе на сервере.
   Future<void> wipe() async {
+    _wiping = true;
     // Сначала отписываем фоновые обновления, иначе очистка данных заново
     // запланирует напоминания и отправит сводку.
     scheduler.dispose();
@@ -196,7 +185,6 @@ class Session {
     await goals.clear();
     await challenges.clear();
     await healthData.clear();
-    await plan.clear();
     await settings.clear();
     await services.notifications.cancelAll();
   }
@@ -210,7 +198,6 @@ class Session {
     smoked.dispose();
     goals.dispose();
     settings.dispose();
-    plan.dispose();
     account.dispose();
     feed.dispose();
     supporters.dispose();

@@ -29,14 +29,12 @@ class _Env {
   _Env({
     required this.server,
     required this.widgets,
-    required this.store,
     required this.health,
     required this.sharer,
   });
 
   final InProcessServer server;
   final FakeWidgetService widgets;
-  final FakePurchaseService store;
   final FakeHealthSource health;
   final FakeSharer sharer;
 }
@@ -48,7 +46,6 @@ Future<_Env> _pump(
   Map<String, Object> prefs = const {},
   bool connected = false,
   bool withCoach = true,
-  bool paywall = false,
   FakeHealthSource? health,
 }) async {
   _tallScreen(tester);
@@ -70,7 +67,6 @@ Future<_Env> _pump(
   final env = _Env(
     server: server,
     widgets: FakeWidgetService(),
-    store: FakePurchaseService(),
     health: health ?? FakeHealthSource(),
     sharer: FakeSharer(),
   );
@@ -79,10 +75,8 @@ Future<_Env> _pump(
       services: makeServices(
         httpClient: server.clientFactory,
         widgets: env.widgets,
-        purchases: env.store,
         health: env.health,
         sharer: env.sharer,
-        paywall: paywall,
       ),
     ),
   );
@@ -366,28 +360,16 @@ void main() {
       await _dispose(tester);
     });
 
-    testWidgets('with the paywall on, a free user sees the offer first', (
-      tester,
-    ) async {
-      final env = await _pump(tester, paywall: true);
+    testWidgets('the weekly summary is free for everyone', (tester) async {
+      await _pump(tester);
       await _tap(tester, find.text('Итоги недели'));
-      expect(find.text('NoSmoke+'), findsWidgets);
-      expect(find.textContaining('входит в подписку'), findsOneWidget);
-      expect(find.text('Дней без срывов'), findsNothing);
-      expect(find.textContaining('299'), findsOneWidget);
-
-      await _tap(tester, find.textContaining('Месяц'));
-      expect(env.store.bought, ['nosmoke_premium_monthly']);
-
-      // покупка прошла: экран подписки закрывается
-      env.store.completePurchase();
-      await _settle(tester);
-      expect(find.textContaining('входит в подписку'), findsNothing);
+      expect(find.text('Дней без срывов'), findsOneWidget);
+      expect(find.text('NoSmoke+'), findsNothing);
       await _dispose(tester);
     });
 
-    testWidgets('free core stays free with the paywall on', (tester) async {
-      await _pump(tester, paywall: true);
+    testWidgets('free core: SOS opens right away', (tester) async {
+      await _pump(tester);
       await _tap(tester, find.text('Хочу курить — помогите'));
       expect(find.text('Тяга пройдёт'), findsOneWidget); // SOS
       await _dispose(tester);
@@ -688,12 +670,12 @@ void main() {
       await _dispose(tester);
     });
 
-    testWidgets('premium feature when the paywall is on', (tester) async {
-      await _pump(tester, paywall: true);
+    testWidgets('health metrics are open to everyone', (tester) async {
+      await _pump(tester);
       await _tab(tester, 'Здоровье');
       await _tap(tester, find.text('Показатели'));
-      expect(find.text('Показатели здоровья в NoSmoke+'), findsOneWidget);
-      expect(find.byKey(const Key('health-connect')), findsNothing);
+      expect(find.byKey(const Key('health-connect')), findsOneWidget);
+      expect(find.textContaining('NoSmoke+'), findsNothing);
       await _dispose(tester);
     });
   });
@@ -737,7 +719,7 @@ void main() {
     });
   });
 
-  group('settings: server, AI, subscription, reset', () {
+  group('settings: server, reset', () {
     testWidgets('connect, toggle AI, disconnect and erase', (tester) async {
       final env = await _pump(tester);
       await _tab(tester, 'Настройки');
@@ -790,17 +772,10 @@ void main() {
       await _dispose(tester);
     }, skip: !communityEnabled);
 
-    testWidgets('subscription row exists only when the paywall is on', (
-      tester,
-    ) async {
+    testWidgets('settings have no subscription section', (tester) async {
       await _pump(tester);
       await _tab(tester, 'Настройки');
       expect(find.text('NoSmoke+'), findsNothing);
-      await _dispose(tester);
-
-      await _pump(tester, paywall: true);
-      await _tab(tester, 'Настройки');
-      expect(find.text('NoSmoke+'), findsOneWidget);
       await _dispose(tester);
     });
 

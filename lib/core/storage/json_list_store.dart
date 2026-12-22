@@ -22,17 +22,22 @@ class JsonListStore<T> {
     try {
       decoded = jsonDecode(raw) as List;
     } catch (_) {
-      return []; // файл целиком повреждён
+      // Данные повреждены. Следующее сохранение перезапишет ключ, поэтому
+      // сначала откладываем исходный текст в сторону, а не теряем его.
+      await _backup(prefs, raw);
+      return [];
     }
     // Одна плохая запись не должна стирать остальные.
     final items = <T>[];
+    var skipped = false;
     for (final e in decoded) {
       try {
         items.add(fromJson(e as Map<String, dynamic>));
       } catch (_) {
-        continue;
+        skipped = true;
       }
     }
+    if (skipped) await _backup(prefs, raw);
     return items;
   }
 
@@ -44,5 +49,11 @@ class JsonListStore<T> {
   Future<void> clear() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(key);
+    await prefs.remove(_backupKey);
   }
+
+  String get _backupKey => '${key}_corrupted';
+
+  Future<void> _backup(SharedPreferences prefs, String raw) =>
+      prefs.setString(_backupKey, raw);
 }

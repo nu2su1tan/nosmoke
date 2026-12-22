@@ -88,7 +88,9 @@ void main() {
 
     await feed.report(id);
     expect(feed.posts, isEmpty);
-    expect(feed.isReported(id), isTrue);
+    // После обновления ленты пожалованный пост не возвращается.
+    await feed.refresh();
+    expect(feed.posts, isEmpty);
     expect(
       (server.db.posts.single['reports'] as List),
       contains(account.account!.userId),

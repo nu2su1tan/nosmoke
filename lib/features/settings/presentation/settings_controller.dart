@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../notifications/data/notification_service.dart';
 import '../data/settings_store.dart';
 import '../domain/friend.dart';
+import '../../../core/utils/safe_notifier.dart';
 
-class SettingsController extends ChangeNotifier {
+class SettingsController extends ChangeNotifier with SafeNotifier {
   SettingsController(this._store, this._notifications);
 
   final SettingsStore _store;

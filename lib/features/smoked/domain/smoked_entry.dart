@@ -15,21 +15,3 @@ class SmokedEntry {
 /// Сколько сигарет записано за конкретный день.
 int smokedOn(List<SmokedEntry> entries, DateTime day) =>
     entries.where((e) => dateOnly(e.at) == dateOnly(day)).length;
-
-/// Состояние дневного лимита.
-enum LimitState {
-  /// Есть запас.
-  ok,
-
-  /// Остался последний шаг до лимита.
-  last,
-
-  /// Лимит исчерпан: следующая сигарета выйдет за план (срыв).
-  reached,
-}
-
-LimitState limitState(int smoked, int limit) {
-  if (smoked >= limit) return LimitState.reached;
-  if (smoked == limit - 1) return LimitState.last;
-  return LimitState.ok;
-}

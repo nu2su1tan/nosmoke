@@ -73,13 +73,7 @@ class AppL10nKk extends AppL10n {
   String get onbPackPrice => 'Қорап бағасы';
 
   @override
-  String get onbCigsPerPack => 'қораптағы темекі саны';
-
-  @override
   String get onbYearsTitle => 'Неше жылдан бері темекі тартасың?';
-
-  @override
-  String get onbYears => 'жыл';
 
   @override
   String get onbTriggersTitle => 'Темекіге ең қатты қашан тартады?';
@@ -133,12 +127,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get onbSumByWeek => 'Апталар бойынша күндік лимит';
-
-  @override
-  String get onbSumMonth => 'Бір айда үнемдейсің';
-
-  @override
-  String get onbSumYear => 'Бір жылда үнемдейсің';
 
   @override
   String get onbSumReason => 'Сенің себебің';
@@ -218,9 +206,6 @@ class AppL10nKk extends AppL10n {
   String get helperPerTenYears => '10 жылда';
 
   @override
-  String get helperTalkHeader => 'Бұл туралы қалай сөйлесу керек';
-
-  @override
   String get helperDo1 => 'Неге темекі тартатынын сұра да, соттамай тыңда.';
 
   @override
@@ -282,11 +267,6 @@ class AppL10nKk extends AppL10n {
   String daysUnit(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'күн');
     return '$_temp0';
-  }
-
-  @override
-  String durDays(int d, String hms) {
-    return '$d күн $hms';
   }
 
   @override
@@ -401,11 +381,6 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String progRelapses(int n) {
-    return ' · қайта тартқан: $n';
-  }
-
-  @override
   String get progLimitToday => 'Бүгінгі лимит';
 
   @override
@@ -475,12 +450,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get sosTitle => 'Құштарлық өтіп кетеді';
-
-  @override
-  String get sosTimeDone => 'Бес минут өтті';
-
-  @override
-  String get sosTimeLeft => 'Қалды';
 
   @override
   String get sosWeakened => 'Құштарлық әлсіреуі керек. Сен жеңдің.';
@@ -612,15 +581,6 @@ class AppL10nKk extends AppL10n {
   String get setDisconnectMsg => 'Серверде сенің деректерің жойылады.';
 
   @override
-  String get setSubscription => 'Жазылым';
-
-  @override
-  String get setSubActive => 'Белсенді';
-
-  @override
-  String get setSubFeatures => 'Апта қорытындысы, виджеттер';
-
-  @override
   String get setData => 'Деректер';
 
   @override
@@ -710,11 +670,6 @@ class AppL10nKk extends AppL10n {
   String get diaryAdd => 'Жазба қосу';
 
   @override
-  String diaryEntries(int n) {
-    return 'Жазбалар · $n';
-  }
-
-  @override
   String get diaryNoTrigger => 'Триггерсіз';
 
   @override
@@ -786,9 +741,6 @@ class AppL10nKk extends AppL10n {
   String get healthTabTimeline => 'Хронология';
 
   @override
-  String get healthTabAchievements => 'Жетістіктер';
-
-  @override
   String get healthTabMetrics => 'Көрсеткіштер';
 
   @override
@@ -856,16 +808,6 @@ class AppL10nKk extends AppL10n {
   @override
   String get hm9d =>
       'Жүректің ишемиялық ауруы қаупі темекі шегушіден екі есе төмен.';
-
-  @override
-  String get hdPlusTitle => 'NoSmoke+ ішіндегі денсаулық көрсеткіштері';
-
-  @override
-  String get hdPlusBody =>
-      'Apple Health немесе Health Connect қосып, темекіні тастағаннан кейін тыныш күйдегі пульсің мен қадамдарың қалай өзгергенін көр.';
-
-  @override
-  String get learnMore => 'Толығырақ';
 
   @override
   String get hdRealTitle => 'Нақты прогресті көрсетеміз';
@@ -1039,29 +981,6 @@ class AppL10nKk extends AppL10n {
       'Құштарлықты не туғызатынын белгілеп отыр: бір-екі аптадан кейін қосымша заңдылықтарыңды көрсетеді.';
 
   @override
-  String get wrShareTitle => 'Менің темекісіз аптам:';
-
-  @override
-  String wrShareClean(int n, int total) {
-    return 'Қайта тартпаған күндер: $n / $total';
-  }
-
-  @override
-  String wrShareAvoided(int n) {
-    return 'Тартылмады: $n';
-  }
-
-  @override
-  String wrShareSaved(String amount) {
-    return 'Үнемделді: $amount';
-  }
-
-  @override
-  String wrShareCravings(int n, int total) {
-    return 'Жеңілген құштарлық: $n / $total';
-  }
-
-  @override
   String get wrTitle => 'Апта қорытындысы';
 
   @override
@@ -1220,36 +1139,6 @@ class AppL10nKk extends AppL10n {
       'Тұрақты белсенділік құштарлықты азайтады және артық салмақ жинамауға көмектеседі, ал бұл темекіге оралудың жиі себебі.';
 
   @override
-  String get pfWeekly => 'Апта қорытындысы';
-
-  @override
-  String get pfWidgets => 'Виджеттер';
-
-  @override
-  String get pfHealth => 'Денсаулық көрсеткіштері';
-
-  @override
-  String get pwTitle => 'Қажет кезде көбірек қолдау';
-
-  @override
-  String get pwFreeForever =>
-      'SOS, санауыш, күнделік және еске салғыштар мәңгі тегін болып қалады.';
-
-  @override
-  String pwFeatureIncluded(String feature) {
-    return '«$feature» жазылымға кіреді. SOS, санауыш, күнделік және еске салғыштар тегін болып қалады.';
-  }
-
-  @override
-  String get pwIncluded => 'Не кіреді';
-
-  @override
-  String get pwStoreDown => 'Дүкен қазір қолжетімсіз. Кейінірек қайталап көр.';
-
-  @override
-  String get pwRestore => 'Сатып алуларды қалпына келтіру';
-
-  @override
   String get wgSoon => 'Жақында басталады';
 
   @override
@@ -1392,9 +1281,6 @@ class AppL10nKk extends AppL10n {
   @override
   String get cmRules =>
       'Анонимді. Сілтемелер мен қорлаусыз. Ережені бұзғандарды шағыммен жасыруға болады.';
-
-  @override
-  String get retry2 => 'Қайталау';
 
   @override
   String get cmQuiet =>
@@ -1609,16 +1495,6 @@ class AppL10nKk extends AppL10n {
   @override
   String get setAnalyticsSub =>
       'Қосымшаны жақсартуға көмектеседі: адамдар қай қадамда кетеді, SOS көмектесе ме. Атсыз, күнделіксіз және денсаулық деректерінсіз.';
-
-  @override
-  String get pwLegal =>
-      'Жазылым кезең аяқталуына кемінде 24 сағат қалғанда тоқтатылмаса, көрсетілген бағамен автоматты түрде ұзартылады. Төлем дүкен аккаунтынан алынады. Жазылымды дүкен аккаунтының баптауларында басқаруға немесе тоқтатуға болады.';
-
-  @override
-  String get pwTerms => 'Пайдалану шарттары';
-
-  @override
-  String get pwPrivacyPolicy => 'Құпиялық саясаты';
 
   @override
   String get setPrivacyPolicy => 'Құпиялық саясаты';
