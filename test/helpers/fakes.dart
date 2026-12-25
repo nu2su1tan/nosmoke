@@ -3,8 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'dart:async';
 
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:nosmoke/app/session.dart';
 import 'package:nosmoke/features/health_data/data/health_source.dart';
 import 'package:nosmoke/features/health_data/domain/health_metrics.dart';
@@ -132,9 +130,6 @@ class FakeHealthSource implements HealthSource {
 }
 
 /// HTTP-клиент, который никуда не ходит: любой запрос — «нет связи».
-http.Client offlineClient() =>
-    MockClient((_) async => throw http.ClientException('offline'));
-
 Services makeServices({
   FakeNotificationService? notifications,
   FakeDialer? dialer,
@@ -142,7 +137,6 @@ Services makeServices({
   FakeAnalytics? analytics,
   FakeHealthSource? health,
   FakeWidgetService? widgets,
-  http.Client Function()? httpClient,
 }) => Services(
   notifications: notifications ?? FakeNotificationService(),
   dialer: dialer ?? FakeDialer(),
@@ -150,7 +144,6 @@ Services makeServices({
   analytics: analytics ?? FakeAnalytics(),
   health: health ?? FakeHealthSource(),
   widgets: widgets ?? FakeWidgetService(),
-  httpClient: httpClient ?? offlineClient,
 );
 
 Profile makeProfile({

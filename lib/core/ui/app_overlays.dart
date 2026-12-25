@@ -65,32 +65,6 @@ class _SheetFrame extends StatelessWidget {
   }
 }
 
-/// Нативный диалог iOS. [content] — произвольное содержимое.
-Future<T?> showAppDialog<T>(
-  BuildContext context, {
-  required String title,
-  String? message,
-  Widget? content,
-  required List<CupertinoDialogAction> Function(BuildContext) actions,
-}) {
-  return showCupertinoDialog<T>(
-    context: context,
-    builder: (ctx) => CupertinoAlertDialog(
-      title: Text(title),
-      content: message != null || content != null
-          ? Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [if (message case final m?) Text(m), ?content],
-              ),
-            )
-          : null,
-      actions: actions(ctx),
-    ),
-  );
-}
-
 /// Подтверждение опасного действия через нативный action sheet.
 Future<bool> confirmDestructive(
   BuildContext context, {

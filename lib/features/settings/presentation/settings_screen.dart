@@ -14,12 +14,10 @@ import '../../../core/ui/haptics.dart';
 import '../../../core/ui/large_title_page.dart';
 import '../../../core/utils/formatters.dart';
 import '../../profile/domain/profile.dart';
-import '../../account/presentation/account_controller.dart';
-import '../../../app/features.dart';
-import '../../account/presentation/server_dialog.dart';
 import '../../profile/domain/currencies.dart';
 import '../../profile/presentation/currency_picker.dart';
 import 'friend_dialog.dart';
+import '../domain/app_language.dart';
 import 'settings_controller.dart';
 import '../../../l10n/tr.dart';
 
@@ -30,7 +28,8 @@ class SettingsScreen extends StatelessWidget {
     required this.settings,
     required this.onReset,
     required this.onProfileChanged,
-    required this.account,
+    this.language = AppLanguage.system,
+    required this.onLanguageChanged,
     this.analytics = const NoAnalytics(),
   });
 
@@ -38,7 +37,8 @@ class SettingsScreen extends StatelessWidget {
   final SettingsController settings;
   final Future<void> Function() onReset;
   final Future<void> Function(Profile profile) onProfileChanged;
-  final AccountController account;
+  final AppLanguage language;
+  final ValueChanged<AppLanguage> onLanguageChanged;
   final AnalyticsService analytics;
 
   Future<void> _pickLimit(BuildContext context, int current) async {
@@ -103,6 +103,31 @@ class SettingsScreen extends StatelessWidget {
     if (mode != null && mode != profile.quitMode) {
       await _update(profile.copyWith(quitMode: mode));
     }
+  }
+
+  String _languageName(AppLanguage l) => l.nativeName ?? tr.setLanguageSystem;
+
+  Future<void> _pickLanguage(BuildContext context) async {
+    final picked = await showCupertinoModalPopup<AppLanguage>(
+      context: context,
+      builder: (ctx) => CupertinoActionSheet(
+        title: Text(tr.setLanguageRow),
+        actions: [
+          for (final l in AppLanguage.values)
+            CupertinoActionSheetAction(
+              key: Key('language-${l.name}'),
+              isDefaultAction: l == language,
+              onPressed: () => Navigator.pop(ctx, l),
+              child: Text(_languageName(l)),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(tr.cancel),
+        ),
+      ),
+    );
+    if (picked != null && picked != language) onLanguageChanged(picked);
   }
 
   Future<void> _pickPrice(BuildContext context) async {
@@ -314,39 +339,6 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              if (communityEnabled)
-                ListenableBuilder(
-                  listenable: Listenable.merge([account, settings]),
-                  builder: (context, _) => AppSection(
-                    header: tr.setCommunity,
-                    footer: tr.setServerFooter,
-                    children: [
-                      AppRow(
-                        title: tr.setServer,
-                        subtitle: account.connected
-                            ? tr.setConnectedAs(account.account!.nick)
-                            : tr.setNotConnected,
-                        trailing: const _Value('', chevron: true),
-                        onTap: () => showServerDialog(context, account),
-                      ),
-                      if (account.connected)
-                        AppRow(
-                          title: tr.setDisconnect,
-                          subtitle: tr.setDisconnectSub,
-                          destructive: true,
-                          onTap: () async {
-                            final ok = await confirmDestructive(
-                              context,
-                              title: tr.setDisconnectQ,
-                              message: tr.setDisconnectMsg,
-                              confirmLabel: tr.delete,
-                            );
-                            if (ok) await account.deleteRemote();
-                          },
-                        ),
-                    ],
-                  ),
-                ),
               if (analytics.available || privacyPolicyUrl.isNotEmpty)
                 StatefulBuilder(
                   builder: (context, setState) => AppSection(
@@ -376,6 +368,17 @@ class SettingsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+              AppSection(
+                header: tr.setLanguage,
+                children: [
+                  AppRow(
+                    key: const Key('language-row'),
+                    title: tr.setLanguageRow,
+                    trailing: _Value(_languageName(language), chevron: true),
+                    onTap: () => _pickLanguage(context),
+                  ),
+                ],
+              ),
               AppSection(
                 header: tr.setData,
                 children: [

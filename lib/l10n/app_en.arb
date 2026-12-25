@@ -4,7 +4,6 @@
   "tabHome": "Home",
   "tabDiary": "Diary",
   "tabHealth": "Health",
-  "tabCommunity": "Community",
   "tabChallenges": "Rewards",
   "tabSettings": "Settings",
   "startupFailedTitle": "Couldn't load\nyour data",
@@ -104,24 +103,6 @@
       }
     }
   },
-  "agoJustNow": "just now",
-  "agoMinutes": "{n} min ago",
-  "@agoMinutes": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "agoHours": "{n} h ago",
-  "@agoHours": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "agoYesterday": "yesterday",
   "close": "Close",
   "cancel": "Cancel",
   "undo": "Undo",
@@ -131,15 +112,6 @@
   "yourReason": "Your reason",
   "support": "Support",
   "progToday": "Today",
-  "progMoreMessages": "And {n} more messages",
-  "@progMoreMessages": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "progMessageFromLoved": "Message from someone close",
   "progWeeklyTitle": "Weekly summary",
   "progWeeklySub": "Wins, triggers, savings",
   "progRelapseBtn": "I slipped",
@@ -300,22 +272,6 @@
   "setLimitCustom": "Set by you",
   "setCurrency": "Currency",
   "setCurrencyNone": "Not set",
-  "setCommunity": "Community and AI",
-  "setServerFooter": "The server is needed for the feed and close ones. Connection is anonymous: the app gets a random nickname.",
-  "setServer": "Server",
-  "setConnectedAs": "Connected as {nick}",
-  "@setConnectedAs": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      }
-    }
-  },
-  "setNotConnected": "Not connected",
-  "setDisconnect": "Disconnect and delete my data",
-  "setDisconnectSub": "Posts, links and summary will be deleted from the server",
-  "setDisconnectQ": "Disconnect the server?",
-  "setDisconnectMsg": "Your data on the server will be deleted.",
   "setData": "Data",
   "setReset": "Start over",
   "setResetSub": "Deletes your profile, diary and slips",
@@ -694,199 +650,16 @@
       }
     }
   },
-  "cmAsk": "Ask for support",
-  "cmAskBody": "Share your progress with friends and family. Their support helps you stay on track.",
-  "cmShareProgress": "Share my progress",
-  "cmTips": "Tips",
-  "cmLovedTitle": "Close ones",
-  "cmLovedBody": "Invite someone close: they'll see your smoke-free days and can send encouragement. Or become a supporter for a friend. This needs a server.",
-  "cmSosAt": "{nick} pressed SOS {when}",
-  "@cmSosAt": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "cmSosBody": "A good time to send a few warm words.",
-  "cmMyLoved": "My close ones",
-  "cmPrivacy": "Close ones only see smoke-free days and days in the program. Money, slips and the diary are not shared.",
-  "cmNoOne": "No one yet. Invite someone with a code.",
-  "cmSince": "Since {date}",
-  "@cmSince": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "cmDisconnect": "Disconnect {nick}",
-  "@cmDisconnect": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      }
-    }
-  },
-  "cmInvite": "Invite someone close",
-  "cmISupport": "I support",
-  "cmFriendStats": "{free} smoke-free · {prog} in the program",
-  "@cmFriendStats": {
-    "placeholders": {
-      "free": {
-        "type": "String"
-      },
-      "prog": {
-        "type": "String"
-      }
-    }
-  },
-  "cmCheer": "Cheer on",
-  "cmEnterCode": "Enter a friend's code",
-  "cmInviteCode": "Invite code",
-  "cmInviteCodeSub": "Valid for 7 days and works for one person.",
-  "cmSendCode": "Send code",
-  "cmInviteText": "I'm quitting smoking and asking you to support me. Install NoSmoke, open \"Community → Support → Enter a friend's code\" and enter the code: {code}",
-  "@cmInviteText": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "cmNowSupporting": "You're now supporting: {nick}",
-  "@cmNowSupporting": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      }
-    }
-  },
-  "cmFriendCode": "Friend's code",
-  "cmFriendCodeSub": "Enter the 6 characters from the invitation.",
-  "cmConnect": "Connect",
-  "cmSent": "Message sent",
-  "cmCheerTitle": "Cheer on: {nick}",
-  "@cmCheerTitle": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      }
-    }
-  },
-  "cmDaysFree": "{n} smoke-free",
-  "@cmDaysFree": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "cmOrWrite": "OR WRITE YOUR OWN",
-  "cmSend": "Send",
-  "cmFeedTitle": "Community feed",
-  "cmFeedBody": "People here share wins anonymously and support each other. The feed works through a server: connect it and it will appear.",
-  "cmYouAre": "You: {nick}",
-  "@cmYouAre": {
-    "placeholders": {
-      "nick": {
-        "type": "String"
-      }
-    }
-  },
-  "cmWrite": "Write",
-  "cmRules": "Anonymous. No links or insults. Violations can be hidden with a report.",
-  "cmQuiet": "Quiet so far. Be the first: share how your day is going.",
-  "cmFeed": "Feed",
-  "cmPostActions": "Post actions",
-  "cmReport": "Report",
-  "cmNewPost": "New post",
-  "cmNewPostSub": "Everyone will see it. Don't write personal data.",
-  "cmPostHint": "How is your smoke-free day going?",
-  "cmPublish": "Publish",
-  "cmComments": "Comments",
-  "cmNoComments": "No comments yet.",
-  "cmCommentHint": "Write a kind word",
-  "cmTitle": "Community",
   "cmTabChallenges": "Rewards",
-  "cmTabFeed": "Feed",
-  "cmTabSupport": "Support",
-  "cmConnectServer": "Connect server",
-  "tip1t": "Cravings pass on their own",
-  "tip1b": "A sharp craving lasts 3–5 minutes. Wait it out: drink water, breathe, keep your hands busy. The SOS button on the home screen will help.",
-  "tip2t": "Tell the people close to you",
-  "tip2b": "People who share their plan with friends or family are more likely to see it through. Share your progress and ask for support.",
-  "tip3t": "Know your triggers",
-  "tip3b": "Coffee, stress, alcohol, smoke breaks with company. Keep the diary and the app will show when risky times are coming.",
-  "tip4t": "Replace the ritual",
-  "tip4b": "The habit lives on ritual. Where you'd smoke, do something else: a walk, tea, a few breaths by the window.",
-  "tip5t": "A slip is not a failure",
-  "tip5b": "Most people don't quit on the first try. Log the slip, understand the cause and keep going. Your progress is not reset.",
-  "tip6t": "Talk to a doctor",
-  "tip6b": "Nicotine replacement therapy and a doctor's advice noticeably improve your chances, especially after many years of smoking.",
-  "shSoon": "I've decided to quit smoking and I'm starting soon. Support me!",
-  "shDays": "I haven't smoked for {n, plural, one{{n} day} other{{n} days}}!",
-  "@shDays": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "shOnWay": "I'm quitting smoking and I'm already {n, plural, one{{n} day} other{{n} days}} into the journey!",
-  "@shOnWay": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "shStats": "Cigarettes not smoked: {n}, saved: {amount}.",
-  "@shStats": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "shAsk": "Support me, it matters to me.",
-  "anon": "Anonymous",
-  "cheer1": "You're doing great!",
-  "cheer2": "I believe in you",
-  "cheer3": "I'm proud of you",
-  "cheer4": "Hang in there, the craving will pass",
-  "cheer5": "Call me if it's hard",
-  "errInvalidCode": "Code not found or already used.",
-  "errExpired": "The code has expired. Ask for a new one.",
-  "errOwnCode": "That's your own code.",
-  "errAlreadyLinked": "You're already connected.",
-  "errTooManySupporters": "This person already has the maximum number of supporters.",
-  "errRateLimited": "Too often. Wait a moment.",
-  "errNetwork": "No connection to the server.",
-  "errGeneric": "Something went wrong. Try again.",
-  "errEmpty": "Write at least a few words.",
-  "errTooLong": "Too long, shorten the text.",
-  "errLinks": "Links are not allowed in messages.",
-  "errInappropriate": "The message breaks community rules.",
-  "srvBadUrl": "Invalid server address.",
-  "srvNetwork": "Couldn't reach the server.",
-  "srvError": "The server returned an error.",
-  "srvTitle": "Community server",
-  "srvBody": "Needed for the feed and close ones. The connection is anonymous.",
-  "srvHint": "https://server-address",
-  "srvConnect": "Connect",
   "shCardTitle": "Your progress",
   "shCardSend": "Share",
   "shCardCaption": "Every smoke-free day counts. #NoSmoke",
   "shCardRow": "Share a progress card",
   "shCardRowSub": "A picture for your story or chat",
   "setPrivacy": "Privacy",
+  "setLanguage": "Language",
+  "setLanguageRow": "App language",
+  "setLanguageSystem": "System default",
   "setAnalytics": "Anonymous usage statistics",
   "setAnalyticsSub": "Helps us improve the app: which steps people drop off at, whether SOS helps. No names, no diary, no health data.",
   "setPrivacyPolicy": "Privacy policy",

@@ -11,6 +11,8 @@ import '../features/notifications/data/notification_service.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/profile/data/profile_store.dart';
 import '../features/profile/domain/profile.dart';
+import '../features/settings/data/language_store.dart';
+import '../features/settings/domain/app_language.dart';
 import 'session.dart';
 
 class NoSmokeApp extends StatefulWidget {
@@ -27,7 +29,11 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
   late final ProfileStore _store = widget.store ?? ProfileStore();
   late final Services _services =
       widget.services ?? Services(notifications: LocalNotificationService());
+  final _languageStore = LanguageStore();
+  AppLanguage _language = AppLanguage.system;
   Session? _session;
+  // Вкладка переживает смену сессии (правка плана в настройках).
+  int _tab = 0;
   bool _loading = true;
   bool _failed = false;
 
@@ -39,12 +45,14 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
 
   Future<void> _bootstrap() async {
     try {
+      final language = await _languageStore.load();
       final profile = await _store.load();
       final session = profile == null
           ? null
           : await Session.start(profile, _services);
       if (!mounted) return;
       setState(() {
+        _language = language;
         _session = session;
         _loading = false;
         _failed = false;
@@ -85,6 +93,17 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     }
   }
 
+  Future<void> _changeLanguage(AppLanguage language) async {
+    if (language == _language) return;
+    setState(() => _language = language);
+    await _languageStore.save(language);
+    // Тексты напоминаний зашиты в расписание: пересобираем их уже на новом
+    // языке, когда приложение его применит.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _session?.scheduler.refresh();
+    });
+  }
+
   /// Меняет план (валюту, цену, дату старта…): сохраняет профиль и
   /// пересоздаёт сессию с новым профилем.
   Future<void> _changeProfile(Profile updated) async {
@@ -105,6 +124,7 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     await old?.wipe();
     await _store.clear();
     if (!mounted) return;
+    _tab = 0;
     setState(() => _session = null);
     if (old != null) _disposeLater(old);
   }
@@ -127,10 +147,12 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
     return MaterialApp(
       onGenerateTitle: (c) => AppL10n.of(c).appTitle,
       debugShowCheckedModeBanner: false,
+      locale: _language.locale,
       theme: buildAppTheme(Brightness.light),
       darkTheme: buildAppTheme(Brightness.dark),
       themeMode: ThemeMode.system,
-      // Язык берём с устройства; если его нет в списке, будет английский.
+      // Язык по умолчанию берём с устройства; если его нет в списке, будет
+      // английский. В настройках его можно выбрать вручную.
       supportedLocales: AppL10n.supportedLocales,
       localizationsDelegates: AppL10n.localizationsDelegates,
       builder: (context, child) {
@@ -153,8 +175,12 @@ class _NoSmokeAppState extends State<NoSmokeApp> {
               // на контроллеры старой сессии.
               key: ObjectKey(session),
               session: session,
+              initialIndex: _tab,
+              onIndexChanged: (i) => _tab = i,
               onReset: _reset,
               onProfileChanged: _changeProfile,
+              language: _language,
+              onLanguageChanged: _changeLanguage,
             ),
     );
   }

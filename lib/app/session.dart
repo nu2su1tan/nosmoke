@@ -1,16 +1,10 @@
-import 'package:http/http.dart' as http;
-
 import '../core/services/phone_dialer.dart';
 import '../core/services/analytics_service.dart';
 import '../core/services/share_service.dart';
-import '../features/account/data/account_store.dart';
-import '../features/account/presentation/account_controller.dart';
 import '../features/challenges/data/challenge_store.dart';
 import '../features/challenges/presentation/challenge_controller.dart';
 import '../features/diary/data/diary_store.dart';
 import '../features/diary/presentation/diary_controller.dart';
-import '../features/feed/data/feed_repository.dart';
-import '../features/feed/presentation/feed_controller.dart';
 import '../features/goals/data/goal_store.dart';
 import '../features/goals/presentation/goal_controller.dart';
 import '../features/health_data/data/health_source.dart';
@@ -26,8 +20,6 @@ import '../features/settings/data/settings_store.dart';
 import '../features/settings/presentation/settings_controller.dart';
 import '../features/smoked/data/smoked_store.dart';
 import '../features/smoked/presentation/smoked_controller.dart';
-import '../features/supporters/data/supporters_repository.dart';
-import '../features/supporters/presentation/supporters_controller.dart';
 import 'live_sync.dart';
 
 /// Внешние сервисы приложения; в тестах подменяются заглушками.
@@ -39,7 +31,6 @@ class Services {
     this.analytics = const NoAnalytics(),
     HealthSource? health,
     WidgetService? widgets,
-    this.httpClient = http.Client.new,
   }) : health = health ?? PlatformHealthSource(),
        widgets = widgets ?? HomeWidgetService();
 
@@ -49,7 +40,6 @@ class Services {
   final AnalyticsService analytics;
   final HealthSource health;
   final WidgetService widgets;
-  final http.Client Function() httpClient;
 }
 
 /// Всё состояние, которое существует, пока профиль создан.
@@ -62,9 +52,6 @@ class Session {
     required this.goals,
     required this.settings,
     required this.challenges,
-    required this.account,
-    required this.feed,
-    required this.supporters,
     required this.healthData,
     required this.scheduler,
     required this.liveSync,
@@ -78,9 +65,6 @@ class Session {
   final GoalController goals;
   final SettingsController settings;
   final ChallengeController challenges;
-  final AccountController account;
-  final FeedController feed;
-  final SupportersController supporters;
   final HealthController healthData;
   final ReminderScheduler scheduler;
   final LiveSync liveSync;
@@ -101,10 +85,6 @@ class Session {
       SettingsStore(),
       services.notifications,
     );
-    final account = AccountController(
-      AccountStore(),
-      clientFactory: services.httpClient,
-    );
     final healthData = HealthController(services.health);
     await Future.wait([
       diary.load(),
@@ -112,20 +92,11 @@ class Session {
       smoked.load(),
       goals.load(),
       settings.load(),
-      account.load(),
       healthData.load(),
     ]);
     final challenges = ChallengeController(challengeStore(), diary, relapses);
     await challenges.load();
 
-    final feed = FeedController(() {
-      final api = account.api;
-      return api == null ? null : RemoteFeedRepository(api);
-    });
-    final supporters = SupportersController(() {
-      final api = account.api;
-      return api == null ? null : RemoteSupportersRepository(api);
-    });
     final scheduler = ReminderScheduler(
       profile: profile,
       diary: diary,
@@ -138,7 +109,6 @@ class Session {
       profile: profile,
       relapses: relapses,
       smoked: smoked,
-      supporters: supporters,
       widgets: services.widgets,
     );
     await scheduler.refresh();
@@ -152,9 +122,6 @@ class Session {
       goals: goals,
       settings: settings,
       challenges: challenges,
-      account: account,
-      feed: feed,
-      supporters: supporters,
       healthData: healthData,
       scheduler: scheduler,
       liveSync: liveSync,
@@ -170,15 +137,13 @@ class Session {
     smoked: smoked.items,
   );
 
-  /// Стирает все пользовательские данные, в том числе на сервере.
+  /// Стирает все пользовательские данные.
   Future<void> wipe() async {
     _wiping = true;
     // Сначала отписываем фоновые обновления, иначе очистка данных заново
     // запланирует напоминания и отправит сводку.
     scheduler.dispose();
     liveSync.dispose();
-    await account.deleteRemote();
-    await const SeenMarker().clear();
     await diary.clear();
     await relapses.clear();
     await smoked.clear();
@@ -198,9 +163,6 @@ class Session {
     smoked.dispose();
     goals.dispose();
     settings.dispose();
-    account.dispose();
-    feed.dispose();
-    supporters.dispose();
     healthData.dispose();
   }
 }

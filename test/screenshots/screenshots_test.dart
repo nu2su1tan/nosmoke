@@ -10,7 +10,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
-import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/features/diary/domain/craving_entry.dart';
 import 'package:nosmoke/features/profile/domain/profile.dart';
 import 'package:nosmoke/features/relapse/domain/relapse.dart';
@@ -139,7 +138,7 @@ void main() {
       await shot('${mode}_diary');
       await tab('Здоровье');
       await shot('${mode}_health');
-      await tab(communityEnabled ? 'Сообщество' : 'Награды');
+      await tab('Награды');
       await shot('${mode}_rewards');
       await tab('Настройки');
       await shot('${mode}_settings');

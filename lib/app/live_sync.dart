@@ -8,17 +8,15 @@ import '../features/profile/domain/profile.dart';
 import '../features/progress/domain/progress.dart';
 import '../features/relapse/presentation/relapse_controller.dart';
 import '../features/smoked/presentation/smoked_controller.dart';
-import '../features/supporters/presentation/supporters_controller.dart';
 
 /// Держит в актуальном состоянии то, что живёт вне экрана приложения:
-/// сводку для близких и виджет. Обновляется при срывах, записях «выкурил(а)»
+/// виджет. Обновляется при срывах, записях «выкурил(а)»
 /// и раз в [interval].
 class LiveSync {
   LiveSync({
     required this.profile,
     required this.relapses,
     required this.smoked,
-    required this.supporters,
     required this.widgets,
     this.interval = const Duration(minutes: 15),
   }) {
@@ -30,7 +28,6 @@ class LiveSync {
   final Profile profile;
   final RelapseController relapses;
   final SmokedController smoked;
-  final SupportersController supporters;
   final WidgetService widgets;
   final Duration interval;
 
@@ -48,7 +45,6 @@ class LiveSync {
       smoked: smoked.items,
     );
     try {
-      await supporters.syncProgress(s);
       final snap = buildWidgetSnapshot(profile, s, now);
       if (snap != _lastWidget) {
         _lastWidget = snap;

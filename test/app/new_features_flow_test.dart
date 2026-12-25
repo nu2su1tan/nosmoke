@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
-import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:nosmoke/features/health_data/data/health_source.dart';
 import 'package:nosmoke/features/health_data/domain/health_metrics.dart';
@@ -11,7 +10,6 @@ import 'package:nosmoke/features/profile/domain/profile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fakes.dart';
-import '../helpers/in_process_server.dart';
 
 void _tallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(900, 3200);
@@ -26,14 +24,8 @@ DateTime _daysAgo(int n) {
 }
 
 class _Env {
-  _Env({
-    required this.server,
-    required this.widgets,
-    required this.health,
-    required this.sharer,
-  });
+  _Env({required this.widgets, required this.health, required this.sharer});
 
-  final InProcessServer server;
   final FakeWidgetService widgets;
   final FakeHealthSource health;
   final FakeSharer sharer;
@@ -44,28 +36,15 @@ Future<_Env> _pump(
   WidgetTester tester, {
   Profile? profile,
   Map<String, Object> prefs = const {},
-  bool connected = false,
-  bool withCoach = true,
   FakeHealthSource? health,
 }) async {
   _tallScreen(tester);
-  final server = InProcessServer(withCoach: withCoach);
   final extra = <String, Object>{...prefs};
-  if (connected) {
-    final u = await server.registerUser();
-    extra['account_v1'] = jsonEncode({
-      'baseUrl': InProcessServer.baseUrl,
-      'userId': u.userId,
-      'token': u.token,
-      'nick': u.nick,
-    });
-  }
   SharedPreferences.setMockInitialValues({
     'profile_v1': (profile ?? makeProfile(quitDate: _daysAgo(3))).encode(),
     ...extra,
   });
   final env = _Env(
-    server: server,
     widgets: FakeWidgetService(),
     health: health ?? FakeHealthSource(),
     sharer: FakeSharer(),
@@ -73,7 +52,6 @@ Future<_Env> _pump(
   await tester.pumpWidget(
     NoSmokeApp(
       services: makeServices(
-        httpClient: server.clientFactory,
         widgets: env.widgets,
         health: env.health,
         sharer: env.sharer,
@@ -376,242 +354,6 @@ void main() {
     });
   });
 
-  group('6. community feed', () {
-    testWidgets('without a server it explains how to connect', (tester) async {
-      await _pump(tester);
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Лента'));
-      expect(find.text('Лента сообщества'), findsOneWidget);
-      expect(find.byKey(const Key('connect-server')), findsOneWidget);
-      await _dispose(tester);
-    });
-
-    testWidgets('connect from the prompt, then post, like and delete', (
-      tester,
-    ) async {
-      final env = await _pump(tester);
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Лента'));
-      await _tap(tester, find.byKey(const Key('connect-server')));
-      await tester.enterText(
-        find.byKey(const Key('server-url')),
-        InProcessServer.baseUrl,
-      );
-      await _tap(tester, find.text('Подключить'));
-      expect(env.server.db.users, hasLength(1));
-      expect(find.byKey(const Key('feed-compose')), findsOneWidget);
-
-      await _tap(tester, find.byKey(const Key('feed-compose')));
-      await tester.enterText(
-        find.byKey(const Key('compose-text')),
-        'Неделя без сигарет!',
-      );
-      await tester.pump();
-      await _tap(tester, find.text('Опубликовать'));
-      expect(find.text('Неделя без сигарет!'), findsOneWidget);
-      expect(env.server.db.posts, hasLength(1));
-
-      final id = env.server.db.posts.single['id'];
-      await _tap(tester, find.byKey(Key('like-$id')));
-      expect((env.server.db.posts.single['likes'] as List), hasLength(1));
-
-      await _tap(tester, find.byTooltip('Действия с постом'));
-      await _tap(tester, find.text('Удалить'));
-      expect(find.text('Неделя без сигарет!'), findsNothing);
-      expect(env.server.db.posts, isEmpty);
-      await _dispose(tester);
-    });
-
-    testWidgets('moderation error is shown under the field', (tester) async {
-      await _pump(tester, connected: true);
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Лента'));
-      await _tap(tester, find.byKey(const Key('feed-compose')));
-      await tester.enterText(
-        find.byKey(const Key('compose-text')),
-        'смотри http://spam.example',
-      );
-      await tester.pump();
-      await _tap(tester, find.text('Опубликовать'));
-      expect(find.text('Ссылки в сообщениях запрещены.'), findsOneWidget);
-      await _dispose(tester);
-    });
-
-    testWidgets('someone else\'s post can be reported and disappears', (
-      tester,
-    ) async {
-      final env = await _pump(tester, connected: true);
-      final other = await env.server.registerUser();
-      await env.server.as(
-        other.token,
-        'POST',
-        '/posts',
-        '{"text":"Чужой пост"}',
-      );
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Лента'));
-      expect(find.text('Чужой пост'), findsOneWidget);
-
-      await _tap(tester, find.byTooltip('Действия с постом'));
-      await _tap(tester, find.text('Пожаловаться'));
-      expect(find.text('Чужой пост'), findsNothing);
-      expect((env.server.db.posts.single['reports'] as List), hasLength(1));
-      await _dispose(tester);
-    });
-
-    testWidgets('comments', (tester) async {
-      final env = await _pump(tester, connected: true);
-      final other = await env.server.registerUser();
-      final post = await env.server.as(
-        other.token,
-        'POST',
-        '/posts',
-        '{"text":"Пост"}',
-      );
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Лента'));
-      await _tap(tester, find.byKey(Key('comments-${post['id']}')));
-      expect(find.text('Пока нет комментариев.'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('comment-text')), 'Держись!');
-      await tester.pump();
-      await _tap(tester, find.text('Отправить'));
-      expect(find.text('Держись!'), findsOneWidget);
-      await _dispose(tester);
-    });
-  }, skip: !communityEnabled);
-
-  group('7. close ones', () {
-    testWidgets('invite shows a code that works for a friend', (tester) async {
-      final env = await _pump(tester, connected: true);
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Поддержка'));
-      expect(
-        find.textContaining('Близкие видят только дни без сигарет'),
-        findsOneWidget,
-      );
-
-      await _tap(tester, find.byKey(const Key('invite-button')));
-      final code = tester
-          .widget<Text>(find.byKey(const Key('invite-code')))
-          .data!;
-      expect(code, hasLength(6));
-
-      await _tap(tester, find.text('Отправить код'));
-      expect(env.sharer.shared.single, contains(code));
-
-      final friend = await env.server.registerUser();
-      final res = await env.server.as(
-        friend.token,
-        'POST',
-        '/invites/accept',
-        jsonEncode({'code': code}),
-      );
-      expect(res['ownerNick'], isNotEmpty);
-      await _dispose(tester);
-    });
-
-    testWidgets(
-      'entering a friend\'s code; supporter sees progress and can cheer',
-      (tester) async {
-        final env = await _pump(tester, connected: true);
-        final friend = await env.server.registerUser();
-        final code =
-            (await env.server.as(friend.token, 'POST', '/invites'))['code']
-                as String;
-        await env.server.as(
-          friend.token,
-          'PUT',
-          '/progress',
-          jsonEncode({
-            'smokeFreeDays': 12,
-            'daysInProgram': 14,
-            'cigsAvoided': 200,
-          }),
-        );
-
-        await _tab(tester, 'Сообщество');
-        await _tap(tester, find.text('Поддержка'));
-        await _tap(tester, find.byKey(const Key('enter-code-button')));
-        await tester.enterText(find.byKey(const Key('code-field')), code);
-        await tester.pump();
-        await _tap(tester, find.text('Подключиться'));
-        expect(find.textContaining('Теперь ты поддерживаешь'), findsOneWidget);
-        expect(find.textContaining('12 дней без сигарет'), findsOneWidget);
-
-        await _tap(tester, find.text('Поддержать'));
-        await _tap(tester, find.widgetWithText(AppChip, 'Ты молодец!'));
-        final msgs =
-            (await env.server.as(friend.token, 'GET', '/messages'))['messages']
-                as List;
-        expect(msgs.single['text'], 'Ты молодец!');
-        await _dispose(tester);
-      },
-    );
-
-    testWidgets('a wrong code shows a readable error', (tester) async {
-      await _pump(tester, connected: true);
-      await _tab(tester, 'Сообщество');
-      await _tap(tester, find.text('Поддержка'));
-      await _tap(tester, find.byKey(const Key('enter-code-button')));
-      await tester.enterText(find.byKey(const Key('code-field')), 'ZZZZZZ');
-      await tester.pump();
-      await _tap(tester, find.text('Подключиться'));
-      expect(find.text('Код не найден или уже использован.'), findsOneWidget);
-      await _dispose(tester);
-    });
-
-    testWidgets(
-      'a cheer from a friend appears as a banner on the home screen',
-      (tester) async {
-        final env = await _pump(tester, connected: true);
-        final friend = await env.server.registerUser();
-        final account =
-            jsonDecode(
-                  (await SharedPreferences.getInstance()).getString(
-                    'account_v1',
-                  )!,
-                )
-                as Map<String, dynamic>;
-        // свяжем: друг принимает код владельца
-        final owner = (account['token'] as String);
-        final code = (await env.server.as(owner, 'POST', '/invites'))['code'];
-        await env.server.as(
-          friend.token,
-          'POST',
-          '/invites/accept',
-          jsonEncode({'code': code}),
-        );
-        await env.server.as(
-          friend.token,
-          'POST',
-          '/cheers',
-          jsonEncode({'ownerId': account['userId'], 'text': 'Горжусь тобой'}),
-        );
-
-        // открываем «Поддержка», чтобы подтянуть сообщения, и возвращаемся
-        await _tab(tester, 'Сообщество');
-        await _tap(tester, find.text('Поддержка'));
-        await _tab(tester, 'Главная');
-        expect(find.textContaining('Горжусь тобой'), findsOneWidget);
-
-        await tester.tap(find.byIcon(CupertinoIcons.xmark));
-        await _settle(tester);
-        expect(find.textContaining('Горжусь тобой'), findsNothing);
-        await _dispose(tester);
-      },
-    );
-
-    testWidgets('SOS tells supporters; progress summary is pushed at start', (
-      tester,
-    ) async {
-      final env = await _pump(tester, connected: true);
-      expect(env.server.requests, contains('PUT /progress'));
-      await _tap(tester, find.text('Хочу курить — помогите'));
-      expect(env.server.requests, contains('POST /sos'));
-      await _dispose(tester);
-    });
-  }, skip: !communityEnabled);
-
   group('9. health metrics', () {
     final quit = _daysAgo(20);
     final data = [
@@ -719,59 +461,7 @@ void main() {
     });
   });
 
-  group('settings: server, reset', () {
-    testWidgets('connect, toggle AI, disconnect and erase', (tester) async {
-      final env = await _pump(tester);
-      await _tab(tester, 'Настройки');
-      expect(find.text('Не подключён'), findsOneWidget);
-
-      await _tap(tester, find.text('Сервер'));
-      await tester.enterText(
-        find.byKey(const Key('server-url')),
-        InProcessServer.baseUrl,
-      );
-      await _tap(tester, find.text('Подключить'));
-      expect(find.textContaining('Подключён как'), findsOneWidget);
-
-      await _tap(tester, find.text('Отключить и удалить мои данные'));
-      await _tap(tester, find.text('Удалить'));
-      expect(env.server.db.users, isEmpty);
-      expect(find.text('Не подключён'), findsOneWidget);
-      await _dispose(tester);
-    }, skip: !communityEnabled);
-
-    testWidgets('a bad address shows an error and does not connect', (
-      tester,
-    ) async {
-      await _pump(tester);
-      await _tab(tester, 'Настройки');
-      await _tap(tester, find.text('Сервер'));
-      await tester.enterText(find.byKey(const Key('server-url')), 'ftp://nope');
-      await _tap(tester, find.text('Подключить'));
-      expect(find.text('Неверный адрес сервера.'), findsOneWidget);
-      await _dispose(tester);
-    }, skip: !communityEnabled);
-
-    testWidgets('an unreachable server shows a connection error', (
-      tester,
-    ) async {
-      _tallScreen(tester);
-      SharedPreferences.setMockInitialValues({
-        'profile_v1': makeProfile(quitDate: _daysAgo(3)).encode(),
-      });
-      await tester.pumpWidget(NoSmokeApp(services: makeServices()));
-      await _settle(tester);
-      await _tab(tester, 'Настройки');
-      await _tap(tester, find.text('Сервер'));
-      await tester.enterText(
-        find.byKey(const Key('server-url')),
-        'https://nowhere.test',
-      );
-      await _tap(tester, find.text('Подключить'));
-      expect(find.text('Не удалось связаться с сервером.'), findsOneWidget);
-      await _dispose(tester);
-    }, skip: !communityEnabled);
-
+  group('settings: reset', () {
     testWidgets('settings have no subscription section', (tester) async {
       await _pump(tester);
       await _tab(tester, 'Настройки');
@@ -779,12 +469,9 @@ void main() {
       await _dispose(tester);
     });
 
-    testWidgets('"start over" erases server data and every new local store', (
-      tester,
-    ) async {
-      final env = await _pump(
+    testWidgets('"start over" erases every local store', (tester) async {
+      await _pump(
         tester,
-        connected: true,
         prefs: {
           ..._diaryAtThisHour(3),
           'goal_v1': jsonEncode([
@@ -799,30 +486,13 @@ void main() {
           ]),
         },
       );
-      await env.server.as(
-        jsonDecode(
-              (await SharedPreferences.getInstance()).getString('account_v1')!,
-            )['token']
-            as String,
-        'POST',
-        '/posts',
-        '{"text":"пост"}',
-      );
       await _tab(tester, 'Настройки');
       await _tap(tester, find.text('Начать заново'));
       await _tap(tester, find.text('Удалить'));
 
       expect(find.text('Первый шаг уже сделан'), findsOneWidget);
-      expect(env.server.db.users, isEmpty);
-      expect(env.server.db.posts, isEmpty);
       final prefs = await SharedPreferences.getInstance();
-      for (final k in [
-        'profile_v1',
-        'account_v1',
-        'goal_v1',
-        'smoked_v1',
-        'diary_v1',
-      ]) {
+      for (final k in ['profile_v1', 'goal_v1', 'smoked_v1', 'diary_v1']) {
         expect(prefs.containsKey(k), isFalse, reason: k);
       }
       await _dispose(tester);

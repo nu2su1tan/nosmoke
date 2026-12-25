@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/live_sync.dart';
-import 'package:nosmoke/features/account/data/account_store.dart';
-import 'package:nosmoke/features/account/presentation/account_controller.dart';
 import 'package:nosmoke/features/home_widget/domain/widget_snapshot.dart';
 import 'package:nosmoke/features/profile/domain/profile.dart';
 import 'package:nosmoke/features/progress/domain/progress.dart';
@@ -10,12 +8,9 @@ import 'package:nosmoke/features/relapse/domain/relapse.dart';
 import 'package:nosmoke/features/relapse/presentation/relapse_controller.dart';
 import 'package:nosmoke/features/smoked/data/smoked_store.dart';
 import 'package:nosmoke/features/smoked/presentation/smoked_controller.dart';
-import 'package:nosmoke/features/supporters/data/supporters_repository.dart';
-import 'package:nosmoke/features/supporters/presentation/supporters_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fakes.dart';
-import '../../helpers/in_process_server.dart';
 
 void main() {
   group('buildWidgetSnapshot', () {
@@ -100,47 +95,31 @@ void main() {
 
   group('LiveSync', () {
     late FakeWidgetService widgets;
-    late InProcessServer server;
-    late AccountController account;
     late RelapseController relapses;
     late SmokedController smoked;
-    late SupportersController supporters;
 
-    LiveSync make() =>
-        LiveSync(
-          profile: makeProfile(
-            quitDate: DateTime.now().subtract(const Duration(days: 5)),
-          ),
-          relapses: relapses,
-          smoked: smoked,
-          supporters: supporters,
-          widgets: widgets,
-          interval: const Duration(hours: 1),
-        );
+    LiveSync make() => LiveSync(
+      profile: makeProfile(
+        quitDate: DateTime.now().subtract(const Duration(days: 5)),
+      ),
+      relapses: relapses,
+      smoked: smoked,
+      widgets: widgets,
+      interval: const Duration(hours: 1),
+    );
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
       widgets = FakeWidgetService();
-      server = InProcessServer();
-      account = AccountController(
-        AccountStore(),
-        clientFactory: server.clientFactory,
-      );
-      await account.connect(InProcessServer.baseUrl);
       relapses = RelapseController(relapseStore());
       smoked = SmokedController(smokedStore());
-      supporters = SupportersController(() {
-        final api = account.api;
-        return api == null ? null : RemoteSupportersRepository(api);
-      });
     });
 
-    test('pushes the widget and the supporters summary', () async {
+    test('pushes the widget', () async {
       final sync = make();
       await sync.sync();
       expect(widgets.updates, hasLength(1));
       expect(widgets.updates.single.value, '5');
-      expect(server.db.progress[account.account!.userId]!['smokeFreeDays'], 5);
       sync.dispose();
     });
 
@@ -168,23 +147,6 @@ void main() {
       await relapses.add(Relapse(at: DateTime.now()));
       await sync.sync();
       expect(widgets.updates, isEmpty);
-    });
-
-    test('works without a server', () async {
-      final offline = SupportersController(() => null);
-      final sync = LiveSync(
-        profile: makeProfile(
-          quitDate: DateTime.now().subtract(const Duration(days: 2)),
-        ),
-        relapses: relapses,
-        smoked: smoked,
-        supporters: offline,
-        widgets: widgets,
-        interval: const Duration(hours: 1),
-      );
-      await sync.sync();
-      expect(widgets.updates, hasLength(1));
-      sync.dispose();
     });
   });
 }

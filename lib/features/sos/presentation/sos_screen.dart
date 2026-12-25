@@ -86,8 +86,6 @@ class _SosScreenState extends State<SosScreen>
   @override
   void initState() {
     super.initState();
-    // Близкие увидят, что человеку сейчас тяжело (если сервер подключён).
-    widget.session.supporters.pingSos();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_left <= Duration.zero) return;
       setState(() => _left -= const Duration(seconds: 1));

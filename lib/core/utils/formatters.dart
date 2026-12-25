@@ -81,13 +81,3 @@ String formatLongDate(DateTime d) {
     return DateFormat.MMMMEEEEd('ru').format(d);
   }
 }
-
-/// «только что», «5 мин назад», «3 ч назад», «вчера», иначе дата.
-String formatAgo(DateTime t, DateTime now) {
-  final d = now.difference(t);
-  if (d.isNegative || d.inMinutes < 1) return tr.agoJustNow;
-  if (d.inMinutes < 60) return tr.agoMinutes(d.inMinutes);
-  if (d.inHours < 24) return tr.agoHours(d.inHours);
-  if (daysBetween(t, now) == 1) return tr.agoYesterday;
-  return formatDate(t);
-}

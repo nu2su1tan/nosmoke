@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../../app/features.dart';
 import '../../../app/session.dart';
 import '../../../core/ui/app_colors.dart';
 import '../../../core/ui/haptics.dart';
@@ -11,7 +10,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../achievements/data/achievements_store.dart';
 import '../../achievements/domain/achievements.dart';
 import '../../achievements/presentation/achievement_card.dart';
-import '../../community/presentation/community_screen.dart';
+import '../../achievements/presentation/rewards_screen.dart';
+import '../../settings/domain/app_language.dart';
 import '../../diary/presentation/diary_screen.dart';
 import '../../health/presentation/health_screen.dart';
 import '../../profile/domain/profile.dart';
@@ -19,17 +19,24 @@ import '../../progress/presentation/progress_screen.dart';
 import '../../settings/presentation/settings_screen.dart';
 import '../../sos/presentation/sos_screen.dart';
 
-/// Нативная нижняя панель: Главная, Дневник, Здоровье, Награды (или
-/// Сообщество, если включён сервер), Настройки.
+/// Нативная нижняя панель: Главная, Дневник, Здоровье, Награды, Настройки.
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     required this.session,
     required this.onReset,
     required this.onProfileChanged,
+    this.language = AppLanguage.system,
+    required this.onLanguageChanged,
+    this.initialIndex = 0,
+    this.onIndexChanged,
   });
 
   final Session session;
+  final AppLanguage language;
+  final ValueChanged<AppLanguage> onLanguageChanged;
+  final int initialIndex;
+  final ValueChanged<int>? onIndexChanged;
   final Future<void> Function() onReset;
   final Future<void> Function(Profile profile) onProfileChanged;
 
@@ -38,7 +45,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  int _index = 0;
+  late int _index = widget.initialIndex;
   StreamSubscription<Uri?>? _widgetClicks;
   final _achievementsStore = AchievementsStore();
   Set<String>? _seen;
@@ -112,6 +119,7 @@ class _HomeShellState extends State<HomeShell> {
     if (uri == null || !mounted) return;
     if (uri.host == 'sos') {
       setState(() => _index = 0);
+      widget.onIndexChanged?.call(0);
       openSos(context, session: widget.session);
     }
   }
@@ -129,13 +137,14 @@ class _HomeShellState extends State<HomeShell> {
           ProgressScreen(session: s),
           DiaryScreen(diary: s.diary),
           HealthScreen(session: s),
-          CommunityScreen(session: s),
+          RewardsScreen(session: s),
           SettingsScreen(
             profile: s.profile,
             settings: s.settings,
             onReset: widget.onReset,
             onProfileChanged: widget.onProfileChanged,
-            account: s.account,
+            language: widget.language,
+            onLanguageChanged: widget.onLanguageChanged,
             analytics: s.services.analytics,
           ),
         ],
@@ -153,6 +162,7 @@ class _HomeShellState extends State<HomeShell> {
           onTap: (i) {
             if (i != _index) Haptics.selection();
             setState(() => _index = i);
+            widget.onIndexChanged?.call(i);
           },
           items: [
             BottomNavigationBarItem(
@@ -171,17 +181,9 @@ class _HomeShellState extends State<HomeShell> {
               label: l.tabHealth,
             ),
             BottomNavigationBarItem(
-              icon: Icon(
-                communityEnabled
-                    ? CupertinoIcons.person_2
-                    : CupertinoIcons.rosette,
-              ),
-              activeIcon: Icon(
-                communityEnabled
-                    ? CupertinoIcons.person_2_fill
-                    : CupertinoIcons.rosette,
-              ),
-              label: communityEnabled ? l.tabCommunity : l.tabChallenges,
+              icon: Icon(CupertinoIcons.rosette),
+              activeIcon: Icon(CupertinoIcons.rosette),
+              label: l.tabChallenges,
             ),
             BottomNavigationBarItem(
               icon: Icon(CupertinoIcons.gear),

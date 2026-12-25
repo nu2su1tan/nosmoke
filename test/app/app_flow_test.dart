@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
-import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:nosmoke/core/ui/app_chip.dart';
 import 'package:nosmoke/features/home/presentation/home_shell.dart';
@@ -11,8 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/fakes.dart';
 
 /// Высокий экран, чтобы все элементы помещались без прокрутки.
-/// Вкладка с челленджами: без сообщества она называется «Челленджи».
-final _challengesTab = communityEnabled ? 'Сообщество' : 'Награды';
+/// Вкладка с наградами и челленджами.
+const _challengesTab = 'Награды';
 
 void _tallScreen(WidgetTester tester) {
   tester.view.physicalSize = const Size(900, 2600);
@@ -510,19 +509,4 @@ void main() {
     expect(find.text('1 из 10 раз'), findsOneWidget);
     await _dispose(tester);
   });
-
-  testWidgets('community: share progress and tips', (tester) async {
-    final env = await _pumpHome(tester);
-    await _openTab(tester, _challengesTab);
-    await tester.tap(find.text('Поддержка'));
-    await _settle(tester);
-
-    expect(find.text('Тяга проходит сама'), findsOneWidget);
-    await tester.tap(find.text('Поделиться прогрессом'));
-    await tester.pump();
-    expect(env.sharer.shared, hasLength(1));
-    expect(env.sharer.shared.single, contains('Я не курю уже 3 дня'));
-    expect(env.sharer.shared.single, contains('₸'));
-    await _dispose(tester);
-  }, skip: !communityEnabled);
 }

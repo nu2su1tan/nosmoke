@@ -21,9 +21,6 @@ class AppL10nKk extends AppL10n {
   String get tabHealth => 'Денсаулық';
 
   @override
-  String get tabCommunity => 'Қауымдастық';
-
-  @override
   String get tabChallenges => 'Марапаттар';
 
   @override
@@ -270,22 +267,6 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get agoJustNow => 'дәл қазір';
-
-  @override
-  String agoMinutes(int n) {
-    return '$n мин бұрын';
-  }
-
-  @override
-  String agoHours(int n) {
-    return '$n сағ бұрын';
-  }
-
-  @override
-  String get agoYesterday => 'кеше';
-
-  @override
   String get close => 'Жабу';
 
   @override
@@ -311,14 +292,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get progToday => 'Бүгін';
-
-  @override
-  String progMoreMessages(int n) {
-    return 'Тағы $n хабарлама';
-  }
-
-  @override
-  String get progMessageFromLoved => 'Жақыныңнан хабарлама';
 
   @override
   String get progWeeklyTitle => 'Апта қорытындысы';
@@ -548,37 +521,6 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get setCurrencyNone => 'Көрсетілмеген';
-
-  @override
-  String get setCommunity => 'Қауымдастық және ЖИ';
-
-  @override
-  String get setServerFooter =>
-      'Сервер лента мен жақындар үшін қажет. Қосылу анонимді: қосымша кездейсоқ лақап ат алады.';
-
-  @override
-  String get setServer => 'Сервер';
-
-  @override
-  String setConnectedAs(String nick) {
-    return 'Қосылған: $nick';
-  }
-
-  @override
-  String get setNotConnected => 'Қосылмаған';
-
-  @override
-  String get setDisconnect => 'Ажыратып, деректерімді жою';
-
-  @override
-  String get setDisconnectSub =>
-      'Жазбалар, байланыстар және жиынтық серверден жойылады';
-
-  @override
-  String get setDisconnectQ => 'Серверді ажырату керек пе?';
-
-  @override
-  String get setDisconnectMsg => 'Серверде сенің деректерің жойылады.';
 
   @override
   String get setData => 'Деректер';
@@ -1152,324 +1094,7 @@ class AppL10nKk extends AppL10n {
   }
 
   @override
-  String get cmAsk => 'Қолдау сұра';
-
-  @override
-  String get cmAskBody =>
-      'Прогрессіңмен достарың мен жақындарыңа бөліс. Олардың қолдауы жолдан таймауға көмектеседі.';
-
-  @override
-  String get cmShareProgress => 'Прогреспен бөлісу';
-
-  @override
-  String get cmTips => 'Кеңестер';
-
-  @override
-  String get cmLovedTitle => 'Жақындар';
-
-  @override
-  String get cmLovedBody =>
-      'Жақын адамды шақыр: ол сенің темекісіз күндеріңді көріп, жігер беретін хабарлама жібере алады. Немесе досыңа қолдау бол. Ол үшін сервер қажет.';
-
-  @override
-  String cmSosAt(String nick, String when) {
-    return '$nick SOS басты: $when';
-  }
-
-  @override
-  String get cmSosBody => 'Бірнеше жылы сөз жазатын сәт.';
-
-  @override
-  String get cmMyLoved => 'Менің жақындарым';
-
-  @override
-  String get cmPrivacy =>
-      'Жақындар тек темекісіз күндер мен бағдарламадағы күндерді көреді. Ақша, қайта тартулар және күнделік берілмейді.';
-
-  @override
-  String get cmNoOne => 'Әзірге ешкім жоқ. Жақыныңды код арқылы шақыр.';
-
-  @override
-  String cmSince(String date) {
-    return '$date бастап';
-  }
-
-  @override
-  String cmDisconnect(String nick) {
-    return '$nick ажырату';
-  }
-
-  @override
-  String get cmInvite => 'Жақынды шақыру';
-
-  @override
-  String get cmISupport => 'Мен қолдаймын';
-
-  @override
-  String cmFriendStats(String free, String prog) {
-    return '$free темекісіз · бағдарламада $prog';
-  }
-
-  @override
-  String get cmCheer => 'Қолдау';
-
-  @override
-  String get cmEnterCode => 'Досыңның кодын енгіз';
-
-  @override
-  String get cmInviteCode => 'Шақыру коды';
-
-  @override
-  String get cmInviteCodeSub => '7 күн жарамды және бір адамға арналған.';
-
-  @override
-  String get cmSendCode => 'Кодты жіберу';
-
-  @override
-  String cmInviteText(String code) {
-    return 'Мен темекіні тастап жатырмын және сенен қолдау сұраймын. NoSmoke орнатып, «Қауымдастық → Қолдау → Досыңның кодын енгіз» бөлімін аш та, кодты енгіз: $code';
-  }
-
-  @override
-  String cmNowSupporting(String nick) {
-    return 'Енді сен қолдайсың: $nick';
-  }
-
-  @override
-  String get cmFriendCode => 'Досыңның коды';
-
-  @override
-  String get cmFriendCodeSub => 'Шақырудағы 6 таңбаны енгіз.';
-
-  @override
-  String get cmConnect => 'Қосылу';
-
-  @override
-  String get cmSent => 'Хабарлама жіберілді';
-
-  @override
-  String cmCheerTitle(String nick) {
-    return 'Қолдау: $nick';
-  }
-
-  @override
-  String cmDaysFree(String n) {
-    return '$n темекісіз';
-  }
-
-  @override
-  String get cmOrWrite => 'НЕМЕСЕ ӨЗІҢ ЖАЗ';
-
-  @override
-  String get cmSend => 'Жіберу';
-
-  @override
-  String get cmFeedTitle => 'Қауымдастық лентасы';
-
-  @override
-  String get cmFeedBody =>
-      'Мұнда адамдар жетістіктерімен анонимді түрде бөлісіп, бір-бірін қолдайды. Лента сервер арқылы жұмыс істейді: оны қос, сонда пайда болады.';
-
-  @override
-  String cmYouAre(String nick) {
-    return 'Сен: $nick';
-  }
-
-  @override
-  String get cmWrite => 'Жазу';
-
-  @override
-  String get cmRules =>
-      'Анонимді. Сілтемелер мен қорлаусыз. Ережені бұзғандарды шағыммен жасыруға болады.';
-
-  @override
-  String get cmQuiet =>
-      'Әзірге тыныш. Бірінші бол: күнің қалай өтіп жатқанын жаз.';
-
-  @override
-  String get cmFeed => 'Лента';
-
-  @override
-  String get cmPostActions => 'Жазбамен әрекеттер';
-
-  @override
-  String get cmReport => 'Шағымдану';
-
-  @override
-  String get cmNewPost => 'Жаңа жазба';
-
-  @override
-  String get cmNewPostSub => 'Оны бәрі көреді. Жеке деректерді жазба.';
-
-  @override
-  String get cmPostHint => 'Темекісіз күнің қалай өтіп жатыр?';
-
-  @override
-  String get cmPublish => 'Жариялау';
-
-  @override
-  String get cmComments => 'Пікірлер';
-
-  @override
-  String get cmNoComments => 'Әзірге пікір жоқ.';
-
-  @override
-  String get cmCommentHint => 'Қолдау сөзін жаз';
-
-  @override
-  String get cmTitle => 'Қауымдастық';
-
-  @override
   String get cmTabChallenges => 'Марапаттар';
-
-  @override
-  String get cmTabFeed => 'Лента';
-
-  @override
-  String get cmTabSupport => 'Қолдау';
-
-  @override
-  String get cmConnectServer => 'Серверге қосылу';
-
-  @override
-  String get tip1t => 'Құштарлық өзі өтіп кетеді';
-
-  @override
-  String get tip1b =>
-      'Қатты құштарлық 3–5 минут созылады. Күте тұр: су іш, дем ал, қолыңды бос қалдырма. Басты экрандағы SOS түймесі көмектеседі.';
-
-  @override
-  String get tip2t => 'Жақындарыңа айт';
-
-  @override
-  String get tip2b =>
-      'Жоспарымен достарына немесе отбасына бөлісетін адамдар істі соңына жиі жеткізеді. Прогреспен бөлісіп, қолдау сұра.';
-
-  @override
-  String get tip3t => 'Триггерлеріңді біл';
-
-  @override
-  String get tip3b =>
-      'Кофе, стресс, алкоголь, компаниядағы темекі үзілістері. Күнделік жүргіз, қосымша қауіпті уақыттың қашан келетінін көрсетеді.';
-
-  @override
-  String get tip4t => 'Рәсімді ауыстыр';
-
-  @override
-  String get tip4b =>
-      'Әдет рәсімге сүйенеді. Темекі тартатын орында басқа нәрсе істе: серуен, шай, терезе жанында бірнеше рет дем алу.';
-
-  @override
-  String get tip5t => 'Қайта тарту — сәтсіздік емес';
-
-  @override
-  String get tip5b =>
-      'Көпшілік бірінші әрекетте тастамайды. Қайта тартуды жазып, себебін түсініп, жалғастыр. Прогресс нөлденбейді.';
-
-  @override
-  String get tip6t => 'Дәрігермен сөйлес';
-
-  @override
-  String get tip6b =>
-      'Никотинді алмастыру терапиясы мен дәрігер кеңесі сәттілік мүмкіндігін айтарлықтай арттырады, әсіресе темекі тартқаныңа көп жыл болса.';
-
-  @override
-  String get shSoon =>
-      'Мен темекіні тастауды шештім және жақында бастаймын. Мені қолда!';
-
-  @override
-  String shDays(int n) {
-    return 'Мен $n күн темекі тартқаным жоқ!';
-  }
-
-  @override
-  String shOnWay(int n) {
-    return 'Мен темекіні тастап жатырмын, жолда қазірдің өзінде $n күн болдым!';
-  }
-
-  @override
-  String shStats(int n, String amount) {
-    return 'Тартылмаған темекі: $n, үнемделді: $amount.';
-  }
-
-  @override
-  String get shAsk => 'Мені қолда, бұл мен үшін маңызды.';
-
-  @override
-  String get anon => 'Аноним';
-
-  @override
-  String get cheer1 => 'Жарайсың!';
-
-  @override
-  String get cheer2 => 'Саған сенемін';
-
-  @override
-  String get cheer3 => 'Сенімен мақтанамын';
-
-  @override
-  String get cheer4 => 'Шыда, құштарлық өтіп кетеді';
-
-  @override
-  String get cheer5 => 'Қиын болса, маған қоңырау шал';
-
-  @override
-  String get errInvalidCode => 'Код табылмады немесе қолданылып қойған.';
-
-  @override
-  String get errExpired => 'Кодтың мерзімі өтті. Жаңасын сұра.';
-
-  @override
-  String get errOwnCode => 'Бұл сенің өз кодың.';
-
-  @override
-  String get errAlreadyLinked => 'Сендер қазірдің өзінде байланыстысыңдар.';
-
-  @override
-  String get errTooManySupporters =>
-      'Бұл адамның жақындарының саны шекке жетті.';
-
-  @override
-  String get errRateLimited => 'Тым жиі. Біраз күте тұр.';
-
-  @override
-  String get errNetwork => 'Сервермен байланыс жоқ.';
-
-  @override
-  String get errGeneric => 'Бірдеңе дұрыс болмады. Қайталап көр.';
-
-  @override
-  String get errEmpty => 'Кемінде бірнеше сөз жаз.';
-
-  @override
-  String get errTooLong => 'Тым ұзын, мәтінді қысқарт.';
-
-  @override
-  String get errLinks => 'Хабарламаларда сілтемелерге тыйым салынған.';
-
-  @override
-  String get errInappropriate => 'Хабарлама қауымдастық ережесін бұзады.';
-
-  @override
-  String get srvBadUrl => 'Сервер мекенжайы дұрыс емес.';
-
-  @override
-  String get srvNetwork => 'Серверге қосылу мүмкін болмады.';
-
-  @override
-  String get srvError => 'Сервер қателікпен жауап берді.';
-
-  @override
-  String get srvTitle => 'Қауымдастық сервері';
-
-  @override
-  String get srvBody => 'Лента мен жақындар үшін қажет. Қосылу анонимді.';
-
-  @override
-  String get srvHint => 'https://сервер-мекенжайы';
-
-  @override
-  String get srvConnect => 'Қосылу';
 
   @override
   String get shCardTitle => 'Сенің прогрессің';
@@ -1488,6 +1113,15 @@ class AppL10nKk extends AppL10n {
 
   @override
   String get setPrivacy => 'Құпиялылық';
+
+  @override
+  String get setLanguage => 'Тіл';
+
+  @override
+  String get setLanguageRow => 'Қолданба тілі';
+
+  @override
+  String get setLanguageSystem => 'Жүйе бойынша';
 
   @override
   String get setAnalytics => 'Анонимді статистика';

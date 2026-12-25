@@ -140,11 +140,22 @@ class LocalNotificationService implements NotificationService {
 
   tz.TZDateTime _nextInstance(int hour, int minute, [int? weekday]) {
     final now = tz.TZDateTime.now(tz.local);
-    var d = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
-    if (!d.isAfter(now)) d = d.add(const Duration(days: 1));
+    // Сдвигаем календарные дни, а не Duration: при переводе часов сутки
+    // бывают по 23 и 25 часов, и напоминание уехало бы на час.
+    tz.TZDateTime at(int dayOffset) => tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day + dayOffset,
+      hour,
+      minute,
+    );
+    var offset = 0;
+    var d = at(offset);
+    if (!d.isAfter(now)) d = at(++offset);
     if (weekday != null) {
       while (d.weekday != weekday) {
-        d = d.add(const Duration(days: 1));
+        d = at(++offset);
       }
     }
     return d;

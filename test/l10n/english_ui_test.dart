@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
-import 'package:nosmoke/app/features.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -124,7 +123,7 @@ void main() {
     await _tap(tester, find.text('Metrics'));
     _noCyrillic(tester, 'health metrics');
 
-    await _tab(tester, communityEnabled ? 'Community' : 'Rewards');
+    await _tab(tester, 'Rewards');
     _noCyrillic(tester, 'rewards');
 
     await _tab(tester, 'Settings');

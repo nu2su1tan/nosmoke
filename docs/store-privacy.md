@@ -1,8 +1,7 @@
 # Анкеты о приватности в сторах
 
 Ответы для App Store Connect (App Privacy) и Google Play (Data safety).
-Исходят из того, что сборка идёт с `FIREBASE=true`, а `COMMUNITY` и `PAYWALL`
-выключены. Включите сообщество — анкеты нужно пересмотреть (на сервер уходят данные).
+Исходят из того, что сборка идёт с `FIREBASE=true`. Других сетевых функций в приложении нет.
 
 Перед отправкой сверьтесь с актуальными страницами Google:
 «Firebase — data disclosure for Apple's App Store» и «Google Play Data safety — Firebase».

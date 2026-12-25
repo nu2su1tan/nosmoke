@@ -40,7 +40,6 @@ class ProgressScreen extends StatelessWidget {
         s.smoked,
         s.diary,
         s.goals,
-        s.supporters,
         s.settings,
       ]),
       builder: (context, _) => TickBuilder(
@@ -49,7 +48,6 @@ class ProgressScreen extends StatelessWidget {
           final profile = s.profile;
           final t = context.type;
           final risk = upcomingRisk(s.diary.insights, now);
-          final unread = s.supporters.unread;
           final inRamp = snap.started && !snap.streakActive;
           return LargeTitlePage(
             title: tr.progToday,
@@ -76,14 +74,6 @@ class ProgressScreen extends StatelessWidget {
                         title: risk.title,
                         body: risk.body,
                         onTap: () => _openSos(context),
-                      ),
-                    if (unread.isNotEmpty)
-                      AppBanner(
-                        title: '${unread.first.nick}: «${unread.first.text}»',
-                        body: unread.length > 1
-                            ? tr.progMoreMessages(unread.length - 1)
-                            : tr.progMessageFromLoved,
-                        onClose: s.supporters.markRead,
                       ),
                     if (isMaintenance(snap)) _MaintenanceCard(now: now),
                     if (snap.started) _Stats(s: snap, profile: profile),

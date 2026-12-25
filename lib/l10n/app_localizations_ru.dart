@@ -21,9 +21,6 @@ class AppL10nRu extends AppL10n {
   String get tabHealth => 'Здоровье';
 
   @override
-  String get tabCommunity => 'Сообщество';
-
-  @override
   String get tabChallenges => 'Награды';
 
   @override
@@ -283,22 +280,6 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get agoJustNow => 'только что';
-
-  @override
-  String agoMinutes(int n) {
-    return '$n мин назад';
-  }
-
-  @override
-  String agoHours(int n) {
-    return '$n ч назад';
-  }
-
-  @override
-  String get agoYesterday => 'вчера';
-
-  @override
   String get close => 'Закрыть';
 
   @override
@@ -324,14 +305,6 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get progToday => 'Сегодня';
-
-  @override
-  String progMoreMessages(int n) {
-    return 'И ещё сообщений: $n';
-  }
-
-  @override
-  String get progMessageFromLoved => 'Сообщение от близкого';
 
   @override
   String get progWeeklyTitle => 'Итоги недели';
@@ -561,37 +534,6 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get setCurrencyNone => 'Не задана';
-
-  @override
-  String get setCommunity => 'Сообщество и ИИ';
-
-  @override
-  String get setServerFooter =>
-      'Сервер нужен для ленты и близких. Подключение анонимное: приложение получает случайный псевдоним.';
-
-  @override
-  String get setServer => 'Сервер';
-
-  @override
-  String setConnectedAs(String nick) {
-    return 'Подключён как $nick';
-  }
-
-  @override
-  String get setNotConnected => 'Не подключён';
-
-  @override
-  String get setDisconnect => 'Отключить и удалить мои данные';
-
-  @override
-  String get setDisconnectSub =>
-      'Посты, связи и сводка будут удалены с сервера';
-
-  @override
-  String get setDisconnectQ => 'Отключить сервер?';
-
-  @override
-  String get setDisconnectMsg => 'Твои данные на сервере будут удалены.';
 
   @override
   String get setData => 'Данные';
@@ -1189,339 +1131,7 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
-  String get cmAsk => 'Попроси поддержки';
-
-  @override
-  String get cmAskBody =>
-      'Поделись прогрессом с друзьями и близкими. Их поддержка помогает не сорваться.';
-
-  @override
-  String get cmShareProgress => 'Поделиться прогрессом';
-
-  @override
-  String get cmTips => 'Советы';
-
-  @override
-  String get cmLovedTitle => 'Близкие';
-
-  @override
-  String get cmLovedBody =>
-      'Пригласи близкого человека: он увидит твои дни без сигарет и сможет присылать ободрение. Или стань поддержкой для друга. Для этого нужен сервер.';
-
-  @override
-  String cmSosAt(String nick, String when) {
-    return 'SOS от $nick · $when';
-  }
-
-  @override
-  String get cmSosBody => 'Самое время написать пару тёплых слов.';
-
-  @override
-  String get cmMyLoved => 'Мои близкие';
-
-  @override
-  String get cmPrivacy =>
-      'Близкие видят только дни без сигарет и дни в программе. Деньги, срывы и дневник не передаются.';
-
-  @override
-  String get cmNoOne => 'Пока никого. Пригласи близкого по коду.';
-
-  @override
-  String cmSince(String date) {
-    return 'С $date';
-  }
-
-  @override
-  String cmDisconnect(String nick) {
-    return 'Отключить $nick';
-  }
-
-  @override
-  String get cmInvite => 'Пригласить близкого';
-
-  @override
-  String get cmISupport => 'Я поддерживаю';
-
-  @override
-  String cmFriendStats(String free, String prog) {
-    return '$free без сигарет · в программе $prog';
-  }
-
-  @override
-  String get cmCheer => 'Поддержать';
-
-  @override
-  String get cmEnterCode => 'Ввести код друга';
-
-  @override
-  String get cmInviteCode => 'Код приглашения';
-
-  @override
-  String get cmInviteCodeSub => 'Действует 7 дней и подходит одному человеку.';
-
-  @override
-  String get cmSendCode => 'Отправить код';
-
-  @override
-  String cmInviteText(String code) {
-    return 'Я бросаю курить и прошу тебя поддержать меня. Установи NoSmoke, открой «Сообщество → Поддержка → Ввести код друга» и введи код: $code';
-  }
-
-  @override
-  String cmNowSupporting(String nick) {
-    return 'Теперь ты поддерживаешь: $nick';
-  }
-
-  @override
-  String get cmFriendCode => 'Код друга';
-
-  @override
-  String get cmFriendCodeSub => 'Введи 6 символов из приглашения.';
-
-  @override
-  String get cmConnect => 'Подключиться';
-
-  @override
-  String get cmSent => 'Сообщение отправлено';
-
-  @override
-  String cmCheerTitle(String nick) {
-    return 'Поддержать: $nick';
-  }
-
-  @override
-  String cmDaysFree(String n) {
-    return '$n без сигарет';
-  }
-
-  @override
-  String get cmOrWrite => 'ИЛИ НАПИШИ СВОЁ';
-
-  @override
-  String get cmSend => 'Отправить';
-
-  @override
-  String get cmFeedTitle => 'Лента сообщества';
-
-  @override
-  String get cmFeedBody =>
-      'Здесь люди анонимно делятся успехами и поддерживают друг друга. Лента работает через сервер: подключи его, и она появится.';
-
-  @override
-  String cmYouAre(String nick) {
-    return 'Ты: $nick';
-  }
-
-  @override
-  String get cmWrite => 'Написать';
-
-  @override
-  String get cmRules =>
-      'Анонимно. Без ссылок и оскорблений. Нарушения можно скрыть жалобой.';
-
-  @override
-  String get cmQuiet =>
-      'Пока тихо. Напиши первым: поделись, как проходит твой день.';
-
-  @override
-  String get cmFeed => 'Лента';
-
-  @override
-  String get cmPostActions => 'Действия с постом';
-
-  @override
-  String get cmReport => 'Пожаловаться';
-
-  @override
-  String get cmNewPost => 'Новая запись';
-
-  @override
-  String get cmNewPostSub => 'Её увидят все. Не пиши личные данные.';
-
-  @override
-  String get cmPostHint => 'Как проходит твой день без сигарет?';
-
-  @override
-  String get cmPublish => 'Опубликовать';
-
-  @override
-  String get cmComments => 'Комментарии';
-
-  @override
-  String get cmNoComments => 'Пока нет комментариев.';
-
-  @override
-  String get cmCommentHint => 'Напиши поддерживающее слово';
-
-  @override
-  String get cmTitle => 'Сообщество';
-
-  @override
   String get cmTabChallenges => 'Награды';
-
-  @override
-  String get cmTabFeed => 'Лента';
-
-  @override
-  String get cmTabSupport => 'Поддержка';
-
-  @override
-  String get cmConnectServer => 'Подключить сервер';
-
-  @override
-  String get tip1t => 'Тяга проходит сама';
-
-  @override
-  String get tip1b =>
-      'Острая тяга длится 3–5 минут. Пережди её: выпей воды, подыши, займи руки. Кнопка SOS на главном экране поможет.';
-
-  @override
-  String get tip2t => 'Расскажи близким';
-
-  @override
-  String get tip2b =>
-      'Люди, которые делятся планом с друзьями или семьёй, чаще доводят дело до конца. Поделись прогрессом и попроси поддержки.';
-
-  @override
-  String get tip3t => 'Знай свои триггеры';
-
-  @override
-  String get tip3b =>
-      'Кофе, стресс, алкоголь, перекуры в компании. Веди дневник, и приложение покажет, когда тебя ждёт опасное время.';
-
-  @override
-  String get tip4t => 'Замени ритуал';
-
-  @override
-  String get tip4b =>
-      'Привычка держится на ритуале. На месте перекура сделай что-то другое: прогулка, чай, несколько вдохов у окна.';
-
-  @override
-  String get tip5t => 'Срыв — не провал';
-
-  @override
-  String get tip5b =>
-      'Большинство людей бросают не с первой попытки. Запиши срыв, пойми причину и продолжай. Прогресс не обнуляется.';
-
-  @override
-  String get tip6t => 'Поговори с врачом';
-
-  @override
-  String get tip6b =>
-      'Никотинзаместительная терапия и консультация врача заметно повышают шансы, особенно при большом стаже.';
-
-  @override
-  String get shSoon =>
-      'Решение принято: бросаю курить и скоро начинаю. Поддержи меня!';
-
-  @override
-  String shDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n дней',
-      many: '$n дней',
-      few: '$n дня',
-      one: '$n день',
-    );
-    return 'Я не курю уже $_temp0!';
-  }
-
-  @override
-  String shOnWay(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n дней',
-      many: '$n дней',
-      few: '$n дня',
-      one: '$n день',
-    );
-    return 'Я бросаю курить, и я уже $_temp0 в пути!';
-  }
-
-  @override
-  String shStats(int n, String amount) {
-    return 'Не выкурено сигарет: $n, сэкономлено: $amount.';
-  }
-
-  @override
-  String get shAsk => 'Поддержи меня, мне это важно.';
-
-  @override
-  String get anon => 'Аноним';
-
-  @override
-  String get cheer1 => 'Ты молодец!';
-
-  @override
-  String get cheer2 => 'Я в тебя верю';
-
-  @override
-  String get cheer3 => 'Горжусь тобой';
-
-  @override
-  String get cheer4 => 'Держись, тяга пройдёт';
-
-  @override
-  String get cheer5 => 'Позвони мне, если тяжело';
-
-  @override
-  String get errInvalidCode => 'Код не найден или уже использован.';
-
-  @override
-  String get errExpired => 'Срок действия кода истёк. Попроси новый.';
-
-  @override
-  String get errOwnCode => 'Это твой собственный код.';
-
-  @override
-  String get errAlreadyLinked => 'Вы уже связаны.';
-
-  @override
-  String get errTooManySupporters => 'У этого человека уже максимум близких.';
-
-  @override
-  String get errRateLimited => 'Слишком часто. Подожди немного.';
-
-  @override
-  String get errNetwork => 'Нет связи с сервером.';
-
-  @override
-  String get errGeneric => 'Что-то пошло не так. Попробуй ещё раз.';
-
-  @override
-  String get errEmpty => 'Напиши хотя бы пару слов.';
-
-  @override
-  String get errTooLong => 'Слишком длинно, сократи текст.';
-
-  @override
-  String get errLinks => 'Ссылки в сообщениях запрещены.';
-
-  @override
-  String get errInappropriate => 'Сообщение нарушает правила сообщества.';
-
-  @override
-  String get srvBadUrl => 'Неверный адрес сервера.';
-
-  @override
-  String get srvNetwork => 'Не удалось связаться с сервером.';
-
-  @override
-  String get srvError => 'Сервер ответил ошибкой.';
-
-  @override
-  String get srvTitle => 'Сервер сообщества';
-
-  @override
-  String get srvBody => 'Нужен для ленты и близких. Подключение анонимное.';
-
-  @override
-  String get srvHint => 'https://адрес-сервера';
-
-  @override
-  String get srvConnect => 'Подключить';
 
   @override
   String get shCardTitle => 'Твой прогресс';
@@ -1540,6 +1150,15 @@ class AppL10nRu extends AppL10n {
 
   @override
   String get setPrivacy => 'Конфиденциальность';
+
+  @override
+  String get setLanguage => 'Язык';
+
+  @override
+  String get setLanguageRow => 'Язык приложения';
+
+  @override
+  String get setLanguageSystem => 'Как в системе';
 
   @override
   String get setAnalytics => 'Анонимная статистика';

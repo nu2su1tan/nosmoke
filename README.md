@@ -1,36 +1,56 @@
 # NoSmoke
 
 Помощник, чтобы бросить курить: счётчик дней без сигарет, SOS при тяге,
-дневник, таймлайн здоровья, достижения. iOS и Android, языки: ru, kk, en.
+дневник, таймлайн здоровья, достижения и челленджи. iOS и Android.
+
+Все данные хранятся только на устройстве: ни аккаунтов, ни собственного
+сервера, ни рекламы.
+
+## Возможности
+
+- Счётчик дней без сигарет, сэкономленные деньги, не выкуренные сигареты, время жизни.
+- Два режима отказа: сразу или постепенно (лимит снижается по неделям).
+- SOS при тяге: дыхание, таймер, звонок другу, запись в дневник.
+- Дневник тяги с подсказками по триггерам и напоминание перед «опасным» часом.
+- Срывы, цели накоплений, достижения, челленджи, итоги недели с карточкой для шаринга.
+- Здоровье: таймлайн изменений в организме, шаги и пульс покоя из Apple Health / Health Connect.
+- Режим «Помогаю близкому бросить» (калькулятор и советы).
+- Виджет на Android, локальные напоминания.
+- Языки: русский, казахский, английский. По умолчанию язык системы,
+  сменить можно в Настройки → Язык.
 
 ## Разработка
 
 ```sh
 flutter pub get
-flutter test
+flutter analyze
+flutter test                                        # unit- и widget-тесты
+flutter test integration_test -d <устройство>       # smoke-тест на симуляторе/телефоне
 flutter run
 ```
 
-Сервер сообщества — в `server/` (см. `server/README.md`).
+Структура: `lib/app` (сессия, запуск), `lib/core` (UI-кит, тема, сервисы),
+`lib/features/<фича>` (`data` / `domain` / `presentation`), `lib/l10n` (строки
+в `.arb`; после правки `.arb` выполнить `flutter gen-l10n`).
+Тесты: `test/` (быстрые, без устройства), `integration_test/` (на настоящих
+плагинах; системные диалоги разрешений он не нажимает).
 
 ## Флаги сборки
 
 | Флаг | Назначение |
 |---|---|
 | `--dart-define=PRIVACY_URL=https://nu2su1tan.github.io/nosmoke/privacy-policy` | Ссылка на политику конфиденциальности (обязательна для сторов) |
-| `--dart-define=TERMS_URL=https://…` | Условия использования (по умолчанию — стандартный EULA Apple) |
 | `--dart-define=FIREBASE=true` | Включить Firebase Analytics (см. `docs/analytics.md`) |
-| `--dart-define=COMMUNITY=true` | Включить ленту и близких (нужен сервер) |
-| `--dart-define=PAYWALL=true` | Включить платную подписку (сначала создать подписки в сторах, см. «Релиз») |
 
 ## Релиз
 
 Чек-лист перед публикацией:
 
-1. Поднять `version` в `pubspec.yaml` (`1.0.0+1` → имя + номер сборки; номер всегда растёт).
+1. Поднять `version` в `pubspec.yaml` (имя + номер сборки: `1.0.0+3` → номер всегда растёт, в сторах он должен быть уникальным).
 2. Политика конфиденциальности публикуется GitHub Pages из `docs/`: https://nu2su1tan.github.io/nosmoke/privacy-policy — этот адрес передавать в `PRIVACY_URL`. Ответы для анкет приватности — `docs/store-privacy.md`.
-3. Создать подписки `nosmoke_premium_monthly` и `nosmoke_premium_yearly` в App Store Connect и Google Play Console.
-4. Тексты для сторов — `docs/store-listing.md`.
+3. Тексты для сторов — `docs/store-listing.md`.
+4. Перед отправкой: `flutter analyze`, `flutter test` и smoke-тест на устройстве; вручную проверить
+   запросы разрешений (Health, уведомления), звонок другу и шаринг.
 
 ### Android
 
@@ -62,7 +82,7 @@ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols \
 ### iOS
 
 В Xcode у App ID `kz.nosmoke.app` должна быть включена возможность HealthKit
-(entitlements уже в `ios/Runner/Runner.entitlements`) и In-App Purchase.
+(entitlements уже в `ios/Runner/Runner.entitlements`).
 
 ```sh
 flutter build ipa --release --obfuscate --split-debug-info=build/symbols \

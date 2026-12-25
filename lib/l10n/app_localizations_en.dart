@@ -21,9 +21,6 @@ class AppL10nEn extends AppL10n {
   String get tabHealth => 'Health';
 
   @override
-  String get tabCommunity => 'Community';
-
-  @override
   String get tabChallenges => 'Rewards';
 
   @override
@@ -277,22 +274,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get agoJustNow => 'just now';
-
-  @override
-  String agoMinutes(int n) {
-    return '$n min ago';
-  }
-
-  @override
-  String agoHours(int n) {
-    return '$n h ago';
-  }
-
-  @override
-  String get agoYesterday => 'yesterday';
-
-  @override
   String get close => 'Close';
 
   @override
@@ -318,14 +299,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get progToday => 'Today';
-
-  @override
-  String progMoreMessages(int n) {
-    return 'And $n more messages';
-  }
-
-  @override
-  String get progMessageFromLoved => 'Message from someone close';
 
   @override
   String get progWeeklyTitle => 'Weekly summary';
@@ -556,37 +529,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get setCurrencyNone => 'Not set';
-
-  @override
-  String get setCommunity => 'Community and AI';
-
-  @override
-  String get setServerFooter =>
-      'The server is needed for the feed and close ones. Connection is anonymous: the app gets a random nickname.';
-
-  @override
-  String get setServer => 'Server';
-
-  @override
-  String setConnectedAs(String nick) {
-    return 'Connected as $nick';
-  }
-
-  @override
-  String get setNotConnected => 'Not connected';
-
-  @override
-  String get setDisconnect => 'Disconnect and delete my data';
-
-  @override
-  String get setDisconnectSub =>
-      'Posts, links and summary will be deleted from the server';
-
-  @override
-  String get setDisconnectQ => 'Disconnect the server?';
-
-  @override
-  String get setDisconnectMsg => 'Your data on the server will be deleted.';
 
   @override
   String get setData => 'Data';
@@ -1177,338 +1119,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get cmAsk => 'Ask for support';
-
-  @override
-  String get cmAskBody =>
-      'Share your progress with friends and family. Their support helps you stay on track.';
-
-  @override
-  String get cmShareProgress => 'Share my progress';
-
-  @override
-  String get cmTips => 'Tips';
-
-  @override
-  String get cmLovedTitle => 'Close ones';
-
-  @override
-  String get cmLovedBody =>
-      'Invite someone close: they\'ll see your smoke-free days and can send encouragement. Or become a supporter for a friend. This needs a server.';
-
-  @override
-  String cmSosAt(String nick, String when) {
-    return '$nick pressed SOS $when';
-  }
-
-  @override
-  String get cmSosBody => 'A good time to send a few warm words.';
-
-  @override
-  String get cmMyLoved => 'My close ones';
-
-  @override
-  String get cmPrivacy =>
-      'Close ones only see smoke-free days and days in the program. Money, slips and the diary are not shared.';
-
-  @override
-  String get cmNoOne => 'No one yet. Invite someone with a code.';
-
-  @override
-  String cmSince(String date) {
-    return 'Since $date';
-  }
-
-  @override
-  String cmDisconnect(String nick) {
-    return 'Disconnect $nick';
-  }
-
-  @override
-  String get cmInvite => 'Invite someone close';
-
-  @override
-  String get cmISupport => 'I support';
-
-  @override
-  String cmFriendStats(String free, String prog) {
-    return '$free smoke-free · $prog in the program';
-  }
-
-  @override
-  String get cmCheer => 'Cheer on';
-
-  @override
-  String get cmEnterCode => 'Enter a friend\'s code';
-
-  @override
-  String get cmInviteCode => 'Invite code';
-
-  @override
-  String get cmInviteCodeSub => 'Valid for 7 days and works for one person.';
-
-  @override
-  String get cmSendCode => 'Send code';
-
-  @override
-  String cmInviteText(String code) {
-    return 'I\'m quitting smoking and asking you to support me. Install NoSmoke, open \"Community → Support → Enter a friend\'s code\" and enter the code: $code';
-  }
-
-  @override
-  String cmNowSupporting(String nick) {
-    return 'You\'re now supporting: $nick';
-  }
-
-  @override
-  String get cmFriendCode => 'Friend\'s code';
-
-  @override
-  String get cmFriendCodeSub => 'Enter the 6 characters from the invitation.';
-
-  @override
-  String get cmConnect => 'Connect';
-
-  @override
-  String get cmSent => 'Message sent';
-
-  @override
-  String cmCheerTitle(String nick) {
-    return 'Cheer on: $nick';
-  }
-
-  @override
-  String cmDaysFree(String n) {
-    return '$n smoke-free';
-  }
-
-  @override
-  String get cmOrWrite => 'OR WRITE YOUR OWN';
-
-  @override
-  String get cmSend => 'Send';
-
-  @override
-  String get cmFeedTitle => 'Community feed';
-
-  @override
-  String get cmFeedBody =>
-      'People here share wins anonymously and support each other. The feed works through a server: connect it and it will appear.';
-
-  @override
-  String cmYouAre(String nick) {
-    return 'You: $nick';
-  }
-
-  @override
-  String get cmWrite => 'Write';
-
-  @override
-  String get cmRules =>
-      'Anonymous. No links or insults. Violations can be hidden with a report.';
-
-  @override
-  String get cmQuiet =>
-      'Quiet so far. Be the first: share how your day is going.';
-
-  @override
-  String get cmFeed => 'Feed';
-
-  @override
-  String get cmPostActions => 'Post actions';
-
-  @override
-  String get cmReport => 'Report';
-
-  @override
-  String get cmNewPost => 'New post';
-
-  @override
-  String get cmNewPostSub =>
-      'Everyone will see it. Don\'t write personal data.';
-
-  @override
-  String get cmPostHint => 'How is your smoke-free day going?';
-
-  @override
-  String get cmPublish => 'Publish';
-
-  @override
-  String get cmComments => 'Comments';
-
-  @override
-  String get cmNoComments => 'No comments yet.';
-
-  @override
-  String get cmCommentHint => 'Write a kind word';
-
-  @override
-  String get cmTitle => 'Community';
-
-  @override
   String get cmTabChallenges => 'Rewards';
-
-  @override
-  String get cmTabFeed => 'Feed';
-
-  @override
-  String get cmTabSupport => 'Support';
-
-  @override
-  String get cmConnectServer => 'Connect server';
-
-  @override
-  String get tip1t => 'Cravings pass on their own';
-
-  @override
-  String get tip1b =>
-      'A sharp craving lasts 3–5 minutes. Wait it out: drink water, breathe, keep your hands busy. The SOS button on the home screen will help.';
-
-  @override
-  String get tip2t => 'Tell the people close to you';
-
-  @override
-  String get tip2b =>
-      'People who share their plan with friends or family are more likely to see it through. Share your progress and ask for support.';
-
-  @override
-  String get tip3t => 'Know your triggers';
-
-  @override
-  String get tip3b =>
-      'Coffee, stress, alcohol, smoke breaks with company. Keep the diary and the app will show when risky times are coming.';
-
-  @override
-  String get tip4t => 'Replace the ritual';
-
-  @override
-  String get tip4b =>
-      'The habit lives on ritual. Where you\'d smoke, do something else: a walk, tea, a few breaths by the window.';
-
-  @override
-  String get tip5t => 'A slip is not a failure';
-
-  @override
-  String get tip5b =>
-      'Most people don\'t quit on the first try. Log the slip, understand the cause and keep going. Your progress is not reset.';
-
-  @override
-  String get tip6t => 'Talk to a doctor';
-
-  @override
-  String get tip6b =>
-      'Nicotine replacement therapy and a doctor\'s advice noticeably improve your chances, especially after many years of smoking.';
-
-  @override
-  String get shSoon =>
-      'I\'ve decided to quit smoking and I\'m starting soon. Support me!';
-
-  @override
-  String shDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '$n day',
-    );
-    return 'I haven\'t smoked for $_temp0!';
-  }
-
-  @override
-  String shOnWay(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n days',
-      one: '$n day',
-    );
-    return 'I\'m quitting smoking and I\'m already $_temp0 into the journey!';
-  }
-
-  @override
-  String shStats(int n, String amount) {
-    return 'Cigarettes not smoked: $n, saved: $amount.';
-  }
-
-  @override
-  String get shAsk => 'Support me, it matters to me.';
-
-  @override
-  String get anon => 'Anonymous';
-
-  @override
-  String get cheer1 => 'You\'re doing great!';
-
-  @override
-  String get cheer2 => 'I believe in you';
-
-  @override
-  String get cheer3 => 'I\'m proud of you';
-
-  @override
-  String get cheer4 => 'Hang in there, the craving will pass';
-
-  @override
-  String get cheer5 => 'Call me if it\'s hard';
-
-  @override
-  String get errInvalidCode => 'Code not found or already used.';
-
-  @override
-  String get errExpired => 'The code has expired. Ask for a new one.';
-
-  @override
-  String get errOwnCode => 'That\'s your own code.';
-
-  @override
-  String get errAlreadyLinked => 'You\'re already connected.';
-
-  @override
-  String get errTooManySupporters =>
-      'This person already has the maximum number of supporters.';
-
-  @override
-  String get errRateLimited => 'Too often. Wait a moment.';
-
-  @override
-  String get errNetwork => 'No connection to the server.';
-
-  @override
-  String get errGeneric => 'Something went wrong. Try again.';
-
-  @override
-  String get errEmpty => 'Write at least a few words.';
-
-  @override
-  String get errTooLong => 'Too long, shorten the text.';
-
-  @override
-  String get errLinks => 'Links are not allowed in messages.';
-
-  @override
-  String get errInappropriate => 'The message breaks community rules.';
-
-  @override
-  String get srvBadUrl => 'Invalid server address.';
-
-  @override
-  String get srvNetwork => 'Couldn\'t reach the server.';
-
-  @override
-  String get srvError => 'The server returned an error.';
-
-  @override
-  String get srvTitle => 'Community server';
-
-  @override
-  String get srvBody =>
-      'Needed for the feed and close ones. The connection is anonymous.';
-
-  @override
-  String get srvHint => 'https://server-address';
-
-  @override
-  String get srvConnect => 'Connect';
 
   @override
   String get shCardTitle => 'Your progress';
@@ -1527,6 +1138,15 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get setPrivacy => 'Privacy';
+
+  @override
+  String get setLanguage => 'Language';
+
+  @override
+  String get setLanguageRow => 'App language';
+
+  @override
+  String get setLanguageSystem => 'System default';
 
   @override
   String get setAnalytics => 'Anonymous usage statistics';

@@ -22,6 +22,7 @@ import '../../helper/presentation/helper_screen.dart';
 import '../../profile/domain/currencies.dart';
 import '../../profile/presentation/currency_picker.dart';
 import '../../profile/domain/profile.dart';
+import 'welcome_hero.dart';
 
 /// Шаги онбординга. Один вопрос — один экран: на маленьком телефоне ничего
 /// не прячется под кнопкой, и каждый ответ получает внимание.
@@ -300,44 +301,86 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                // На невысоком экране место нужнее для того, что даст приложение.
+                // Иллюстрация занимает всё свободное место над текстом; на
+                // невысоком экране свободного места нет, и она не рисуется.
+                const Expanded(child: WelcomeHero()),
                 if (!compact) ...[
-                  Text('NOSMOKE', style: t.label),
-                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: c.positive,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'NOSMOKE',
+                        style: t.label.copyWith(letterSpacing: 2, color: c.ink),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
                 ],
                 Text(
                   l.onbWelcomeTitle,
                   style: t.display.copyWith(
-                    fontSize: compact ? 34 : 52,
-                    letterSpacing: compact ? -1.2 : -2.4,
-                    height: 1,
+                    fontSize: compact ? 32 : 42,
+                    letterSpacing: compact ? -1.2 : -2,
+                    height: 1.02,
                   ),
                 ),
-                SizedBox(height: compact ? 12 : 20),
+                SizedBox(height: compact ? 10 : 14),
                 Text(l.onbWelcomeBody, style: t.callout),
-                SizedBox(height: compact ? 16 : 24),
+                SizedBox(height: compact ? 14 : 20),
                 // Что даст приложение — до того, как мы начнём спрашивать.
-                for (final (icon, text) in [
-                  (CupertinoIcons.exclamationmark_circle, l.onbProp1),
-                  (CupertinoIcons.chart_bar, l.onbProp2),
-                  (CupertinoIcons.lock, l.onbProp3),
+                for (final (icon, tint, text) in [
+                  (
+                    CupertinoIcons.exclamationmark_circle_fill,
+                    c.accent,
+                    l.onbProp1,
+                  ),
+                  (CupertinoIcons.chart_bar_alt_fill, c.positive, l.onbProp2),
+                  (CupertinoIcons.lock_fill, c.ink, l.onbProp3),
                 ])
                   Padding(
-                    padding: EdgeInsets.only(bottom: compact ? 8 : 12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(icon, size: 20, color: c.ink),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            text,
-                            style: compact
-                                ? t.callout.copyWith(color: c.ink)
-                                : t.body,
-                          ),
+                    padding: EdgeInsets.only(bottom: compact ? 6 : 8),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: c.fill,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: compact ? 8 : 10,
                         ),
-                      ],
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: tint.withValues(alpha: 0.14),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(icon, size: 18, color: tint),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                text,
+                                style: t.callout.copyWith(
+                                  color: c.ink,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 const SizedBox(height: 4),
