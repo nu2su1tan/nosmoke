@@ -1,11 +1,14 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
+import 'package:nosmoke/l10n/app_localizations.dart';
 import 'package:nosmoke/core/ui/app_button.dart';
 import 'package:nosmoke/core/ui/app_segmented.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/fonts.dart';
 
 /// QA: проходим все экраны при разных языках, размерах экрана и масштабе
 /// шрифта. Любая ошибка вёрстки (overflow) или исключение валит тест.
@@ -106,8 +109,29 @@ void _flush(String where) {
   _pending.clear();
 }
 
+/// Ищет подписи, обрезанные многоточием: текст, который пользователь не
+/// сможет прочитать, хотя ошибки вёрстки нет.
+void _scanTruncated(WidgetTester tester, String where) {
+  final seen = <String>{};
+  void visit(Element e) {
+    final ro = e.renderObject;
+    if (ro is RenderParagraph && ro.didExceedMaxLines) {
+      final text = ro.text.toPlainText().replaceAll('\n', ' ');
+      if (seen.add(text)) {
+        _found.add(
+          'TRUNCATED "${text.length > 50 ? '${text.substring(0, 50)}…' : text}" at $where ($_case)',
+        );
+      }
+    }
+    e.visitChildren(visit);
+  }
+
+  tester.binding.rootElement?.visitChildren(visit);
+}
+
 void _noErrors(WidgetTester tester, String where) {
   _flush(where);
+  _scanTruncated(tester, where);
   tester.takeException();
 }
 
@@ -121,15 +145,25 @@ Future<void> _tapTab(WidgetTester tester, int index, String where) async {
 }
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await loadTestFonts();
+  });
   tearDownAll(() {
-    final g = <String, int>{};
+    // Одинаковые находки с разных экранов сворачиваем: важно, какой текст
+    // и в каких условиях (язык, экран, масштаб) не поместился.
+    final g = <String, Set<String>>{};
     for (final f in _found) {
-      final k = f.replaceAll(RegExp(r' \([^)]*\)$'), '');
-      g[k] = (g[k] ?? 0) + 1;
+      final m = RegExp(r'^(.*?)(?: at [^(]*)? \(([^)]*)\)$').firstMatch(f);
+      final key = (m?.group(1) ?? f).replaceAll(
+        RegExp(r' \[after [^\]]*\]'),
+        '',
+      );
+      (g[key] ??= {}).add(m?.group(2) ?? '?');
     }
     // ignore: avoid_print
     print(
-      'QA-REPORT\n${(g.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).map((e) => '${e.value}x ${e.key}').join('\n')}',
+      'QA-REPORT\n${g.entries.map((e) => '${e.key}\n    ${(e.value.toList()..sort()).join(' | ')}').join('\n')}',
     );
   });
 
@@ -271,6 +305,78 @@ void main() {
         );
         await _settle(tester);
         _noErrors(tester, 'health sub-tab $i');
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    // Шиты, диалоги и вторичные экраны: тот же набор проверок.
+    _qa('sheets: ${c.name}', c.name, (tester) async {
+      final d = tester.platformDispatcher;
+      d.localesTestValue = [c.locale];
+      d.localeTestValue = c.locale;
+      d.textScaleFactorTestValue = c.scale;
+      addTearDown(d.clearAllTestValues);
+      tester.view.physicalSize = c.size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final l = lookupAppL10n(c.locale);
+      SharedPreferences.setMockInitialValues({
+        'profile_v1': makeProfile(
+          quitDate: DateTime.now().subtract(const Duration(days: 12)),
+          motivationText: 'My family',
+        ).encode(),
+      });
+      await tester.pumpWidget(NoSmokeApp(services: makeServices()));
+      await _settle(tester);
+
+      // Открывает экран по тексту, проверяет его и закрывает «назад»/жестом.
+      Future<void> visit(String label, String where, {bool back = true}) async {
+        final f = find.text(label);
+        if (f.evaluate().isEmpty) {
+          _found.add('MISSING "$label" at $where ($_case)');
+          return;
+        }
+        await tester.ensureVisible(f.first);
+        await tester.tap(f.first, warnIfMissed: false);
+        await _settle(tester);
+        _noErrors(tester, where);
+        final sc = find.byType(Scrollable);
+        if (sc.evaluate().isNotEmpty) {
+          await tester.drag(
+            sc.last,
+            const Offset(0, -3000),
+            warnIfMissed: false,
+          );
+          await _settle(tester);
+          _noErrors(tester, '$where scrolled');
+        }
+        if (back) {
+          // закрыть шит, диалог или экран: возвращаемся на корневой маршрут
+          final nav = Navigator.of(
+            tester.element(find.byType(CupertinoTabBar, skipOffstage: false)),
+            rootNavigator: true,
+          );
+          nav.popUntil((r) => r.isFirst);
+          await _settle(tester);
+        }
+      }
+
+      await visit(l.progWeeklyTitle, 'weekly report');
+      await visit(l.goalSet, 'goal sheet');
+      await visit(l.shCardRow, 'share card');
+      await _tapTab(tester, 1, 'diary tab');
+      await visit(l.diaryAdd, 'diary entry sheet');
+      await _tapTab(tester, 4, 'settings tab');
+      for (final (label, where) in [
+        (l.setPackPrice, 'price sheet'),
+        (l.setFriend, 'friend dialog'),
+        (l.setMode, 'mode sheet'),
+        (l.setCurrency, 'currency picker'),
+        (l.setLanguageRow, 'language sheet'),
+        (l.setReset, 'reset dialog'),
+      ]) {
+        await visit(label, where);
       }
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));

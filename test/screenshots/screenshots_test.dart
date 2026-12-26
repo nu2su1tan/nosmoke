@@ -7,7 +7,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nosmoke/app/app.dart';
 import 'package:nosmoke/features/diary/domain/craving_entry.dart';
@@ -16,45 +15,14 @@ import 'package:nosmoke/features/relapse/domain/relapse.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/fakes.dart';
-
-Future<void> _loadFonts() async {
-  const base = '/System/Library/Fonts/Supplemental';
-  Future<ByteData> bytes(String f) async =>
-      ByteData.sublistView(await File('$base/$f').readAsBytes());
-  final regular = await bytes('Arial.ttf');
-  final bold = await bytes('Arial Bold.ttf');
-  // Иконки Cupertino (в тестах шрифты пакетов сами не подгружаются).
-  final icons = ByteData.sublistView(
-    await File(
-      '/Users/nursultan/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.9/assets/CupertinoIcons.ttf',
-    ).readAsBytes(),
-  );
-  await (FontLoader(
-    'packages/cupertino_icons/CupertinoIcons',
-  )..addFont(Future.value(icons))).load();
-  for (final family in [
-    'Ahem', // шрифт по умолчанию в тестах, если у стиля не задано семейство
-    'Roboto',
-    '.SF Pro Text',
-    '.SF Pro Display',
-    '.SF UI Text',
-    '.SF UI Display',
-    'CupertinoSystemText',
-    'CupertinoSystemDisplay',
-  ]) {
-    final l = FontLoader(family)
-      ..addFont(Future.value(regular))
-      ..addFont(Future.value(bold));
-    await l.load();
-  }
-}
+import '../helpers/fonts.dart';
 
 void main() {
   useRussianLocale();
   final dir = Platform.environment['SHOTS_DIR'];
 
   testWidgets('screenshots', skip: dir == null, (tester) async {
-    await tester.runAsync(_loadFonts);
+    await tester.runAsync(loadTestFonts);
     Directory(dir!).createSync(recursive: true);
     // Высокий экран, чтобы на снимке главной помещались все блоки.
     tester.view.physicalSize = const Size(390 * 3, 1500 * 3);

@@ -35,7 +35,13 @@ class LargeTitlePage extends StatelessWidget {
         ),
         slivers: [
           CupertinoSliverNavigationBar(
-            largeTitle: Text(title),
+            // Длинное слово (казахский, крупный шрифт) уменьшается, а не
+            // обрезается многоточием.
+            largeTitle: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(title, maxLines: 1),
+            ),
             trailing: trailing,
             automaticallyImplyLeading: false,
             transitionBetweenRoutes: false,

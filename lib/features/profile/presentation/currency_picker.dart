@@ -96,6 +96,10 @@ class _CurrencyPickerScreenState extends State<CurrencyPickerScreen> {
               key: const Key('currency-search'),
               controller: _search,
               placeholder: l.curSearch,
+              placeholderStyle: TextStyle(
+                fontSize: 15,
+                color: context.colors.inkTertiary,
+              ),
               onChanged: (v) => setState(() => _query = v),
             ),
           ),

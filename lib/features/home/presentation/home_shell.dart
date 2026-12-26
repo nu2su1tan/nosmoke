@@ -149,48 +149,60 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-      // Панель вкладок имеет фиксированную высоту: подписи при крупном шрифте
-      // системы ограничиваем, иначе они вылезают за пределы панели.
+      // Панель вкладок имеет фиксированную высоту, а подписи в пятой части
+      // ширины экрана: как в системных приложениях iOS, они не растут вместе
+      // с шрифтом системы, а на узком экране (iPhone SE) чуть мельче.
       bottomNavigationBar: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.15,
-        child: CupertinoTabBar(
-          currentIndex: _index,
-          backgroundColor: c.bg.withValues(alpha: 0.92),
-          activeColor: c.ink,
-          inactiveColor: c.inkTertiary,
-          border: Border(top: BorderSide(color: c.hairline, width: 0.5)),
-          onTap: (i) {
-            if (i != _index) Haptics.selection();
-            setState(() => _index = i);
-            widget.onIndexChanged?.call(i);
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.house),
-              activeIcon: Icon(CupertinoIcons.house_fill),
-              label: l.tabHome,
+        maxScaleFactor: 1.0,
+        child: CupertinoTheme(
+          data: CupertinoTheme.of(context).copyWith(
+            textTheme: CupertinoTextThemeData(
+              tabLabelTextStyle: TextStyle(
+                fontSize: MediaQuery.sizeOf(context).width < 340 ? 9 : 10,
+                letterSpacing: -0.2,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-            BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.book),
-              activeIcon: Icon(CupertinoIcons.book_fill),
-              label: l.tabDiary,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.heart),
-              activeIcon: Icon(CupertinoIcons.heart_fill),
-              label: l.tabHealth,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.rosette),
-              activeIcon: Icon(CupertinoIcons.rosette),
-              label: l.tabChallenges,
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(CupertinoIcons.gear),
-              activeIcon: Icon(CupertinoIcons.gear_solid),
-              label: l.tabSettings,
-            ),
-          ],
+          ),
+          child: CupertinoTabBar(
+            currentIndex: _index,
+            backgroundColor: c.bg.withValues(alpha: 0.92),
+            activeColor: c.ink,
+            inactiveColor: c.inkTertiary,
+            border: Border(top: BorderSide(color: c.hairline, width: 0.5)),
+            onTap: (i) {
+              if (i != _index) Haptics.selection();
+              setState(() => _index = i);
+              widget.onIndexChanged?.call(i);
+            },
+            items: [
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.house),
+                activeIcon: Icon(CupertinoIcons.house_fill),
+                label: l.tabHome,
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.book),
+                activeIcon: Icon(CupertinoIcons.book_fill),
+                label: l.tabDiary,
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.heart),
+                activeIcon: Icon(CupertinoIcons.heart_fill),
+                label: l.tabHealth,
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.rosette),
+                activeIcon: Icon(CupertinoIcons.rosette),
+                label: l.tabChallenges,
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.gear),
+                activeIcon: Icon(CupertinoIcons.gear_solid),
+                label: l.tabSettings,
+              ),
+            ],
+          ),
         ),
       ),
     );

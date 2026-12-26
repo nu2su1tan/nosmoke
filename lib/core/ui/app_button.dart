@@ -75,9 +75,12 @@ class AppButton extends StatelessWidget {
           const SizedBox(width: 8),
         ],
         Flexible(
+          // Длинная подпись (казахский, крупный шрифт) переносится на
+          // вторую и третью строки, а кнопка вырастает, вместо обрезки многоточием.
           child: Text(
             label,
-            maxLines: 1,
+            maxLines: 3,
+            textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
             style: context.type.button.copyWith(
               color: fg,
@@ -99,11 +102,14 @@ class AppButton extends StatelessWidget {
               }
             : null,
         child: Container(
-          height:
-              height ??
-              (compact ? 38 : (style == AppButtonStyle.text ? 44 : 54)),
+          constraints: BoxConstraints(
+            minHeight:
+                height ??
+                (compact ? 38 : (style == AppButtonStyle.text ? 44 : 54)),
+          ),
           padding: EdgeInsets.symmetric(
-            horizontal: style == AppButtonStyle.text ? 8 : (compact ? 18 : 24),
+            horizontal: style == AppButtonStyle.text ? 8 : (compact ? 16 : 20),
+            vertical: 8,
           ),
           decoration: ShapeDecoration(
             color: bg,

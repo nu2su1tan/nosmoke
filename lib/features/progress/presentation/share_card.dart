@@ -194,7 +194,11 @@ class _ImageShareSheetState extends State<_ImageShareSheet> {
         // Карточка фиксированной ширины; на узком экране уменьшается целиком.
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: RepaintBoundary(key: _boundary, child: widget.card),
+          // Картинка для чата не должна зависеть от размера шрифта системы:
+          // она строится по макету и масштабируется целиком.
+          child: MediaQuery.withNoTextScaling(
+            child: RepaintBoundary(key: _boundary, child: widget.card),
+          ),
         ),
         const SizedBox(height: 20),
         AppButton(
